@@ -279,7 +279,7 @@ def main(argv=None):
     p.add_argument("spec")
     p.add_argument("-o", "--out", required=True)
     p.add_argument("--validate", action="store_true", help="validate against the OASIS AKN 3.0 XSD")
-    p.add_argument("--schema", help="path to akomantoso30.xsd (default: work/schemas/)")
+    p.add_argument("--schema", help="path to akomantoso30.xsd (default: schemas/ in the source tree)")
     p.set_defaults(fn=cmd_akn)
 
     p = sub.add_parser("compose", help="check a spec against the federation(s) it declares")

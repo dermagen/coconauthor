@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coconauthor User Manual</title>
+<style>
+  :root {
+    --ink: #111;
+    --muted: #555;
+    --rule: #bbb;
+    --shade: #f3f3f3;
+    --serif: "Cambria", "Georgia", "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: #fff; }
+  body { margin: 0 auto; max-width: 48rem; padding: 2rem 1.5rem 5rem; color: var(--ink);
+         font-family: var(--serif); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3, h4, caption, th, .titlepage, .toc { font-family: var(--sans); }
+  h1 { font-size: 1.9rem; margin: 2.5rem 0 1rem; border-bottom: 2px solid var(--ink); padding-bottom: .3rem; }
+  h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+  h3 { font-size: 1.08rem; margin: 1.5rem 0 .4rem; }
+  h4 { font-size: .98rem; margin: 1.2rem 0 .3rem; }
+  p { margin: 0 0 .75rem; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 .75rem; padding-left: 1.6rem; }
+  li { margin: .15rem 0; }
+  code { font-family: var(--mono); font-size: .88em; }
+  pre { font-family: var(--mono); font-size: .8rem; line-height: 1.4; background: var(--shade);
+        border-left: 3px solid var(--rule); padding: .6rem .8rem; margin: .4rem 0 1rem;
+        white-space: pre-wrap; word-break: break-word; }
+  table { width: 100%; border-collapse: collapse; margin: .4rem 0 1.1rem; font-size: .86rem; }
+  caption { caption-side: top; text-align: left; font-weight: 700; font-size: .85rem; padding-bottom: .3rem; }
+  th, td { border: 1px solid var(--rule); padding: .3rem .45rem; vertical-align: top; text-align: left; }
+  th { background: #e6e6e6; font-weight: 600; font-size: .84rem; }
+  td code { white-space: nowrap; }
+  td.wrap code { white-space: normal; }
+  .note, .warning { border: 1px solid var(--rule); padding: .5rem .8rem; margin: .6rem 0 1rem; font-size: .93rem; }
+  .note::before { content: "Note. "; font-weight: 700; font-family: var(--sans); }
+  .warning::before { content: "Important. "; font-weight: 700; font-family: var(--sans); }
+  .figlabel { font-family: var(--sans); font-size: .78rem; font-weight: 700; color: var(--muted); margin: .8rem 0 .1rem; }
+  .titlepage { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
+  .titlepage h1 { font-size: 2.6rem; border: 0; margin: 0 0 .4rem; }
+  .titlepage .sub { font-size: 1.15rem; color: var(--muted); margin-bottom: 2.5rem; }
+  .titlepage .meta { font-size: .9rem; line-height: 1.7; }
+  .toc ol { list-style: none; padding-left: 0; }
+  .toc ol ol { padding-left: 1.4rem; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc li { margin: .1rem 0; font-size: .92rem; }
+  .part { font-family: var(--sans); font-size: 1.5rem; font-weight: 700; margin: 3rem 0 0; color: var(--muted);
+          text-transform: uppercase; letter-spacing: .08em; }
+  dl { margin: 0 0 1rem; }
+  dt { font-family: var(--sans); font-weight: 600; font-size: .92rem; margin-top: .5rem; }
+  dd { margin: .1rem 0 0 1.4rem; }
+  a { color: #1a4f8a; }
+  @media print {
+    @page { size: A4; margin: 20mm 18mm 22mm 18mm;
+            @bottom-center { content: counter(page); font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; color: #555; }
+            @top-right { content: "Coconauthor User Manual"; font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #888; } }
+    @page :first { @bottom-center { content: none; } @top-right { content: none; } }
+    body { max-width: none; padding: 0; font-size: 10.2pt; }
+    .titlepage { min-height: 240mm; page-break-after: always; }
+    .toc { page-break-after: always; }
+    h1 { page-break-before: always; }
+    .part { page-break-before: always; }
+    .part + h1 { page-break-before: avoid; }
+    h1, h2, h3, h4 { page-break-after: avoid; }
+    pre, table, .note, .warning { page-break-inside: avoid; }
+    pre { font-size: 7.9pt; }
+    table { font-size: 8.4pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="titlepage">
+  <h1>Coconauthor User Manual</h1>
+  <div class="sub">Formal specifications for codes of conduct</div>
+  <div class="meta">
+    Applies to: <code>cococ</code> 0.1.0 and the Coconauthor specification language, version 0.1<br>
+    Document date: December 2026<br>
+    Licence: CC0 1.0 Universal (public domain dedication)
+  </div>
+</section>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><strong>Part I. Getting started</strong>
+      <ol>
+        <li><a href="#s1">1. Introduction</a></li>
+        <li><a href="#s2">2. Installation</a></li>
+        <li><a href="#s3">3. A first specification</a></li>
+      </ol></li>
+    <li><strong>Part II. Writing specifications</strong>
+      <ol>
+        <li><a href="#s4">4. Language fundamentals</a></li>
+        <li><a href="#s5">5. Describing the community</a></li>
+        <li><a href="#s6">6. Responses and how they are chosen</a></li>
+        <li><a href="#s7">7. Bodies, roles and appeals</a></li>
+        <li><a href="#s8">8. Procedures, channels and transparency</a></li>
+        <li><a href="#s9">9. Jurisdiction</a></li>
+        <li><a href="#s10">10. Automated agents and AI tools</a></li>
+        <li><a href="#s11">11. Profiles, strictness and waivers</a></li>
+        <li><a href="#s12">12. Federations</a></li>
+      </ol></li>
+    <li><strong>Part III. Reference</strong>
+      <ol>
+        <li><a href="#s13">13. Command reference</a></li>
+        <li><a href="#s14">14. Diagnostics reference</a></li>
+        <li><a href="#s15">15. Generated artefacts</a></li>
+        <li><a href="#s16">16. Verification and trust</a></li>
+        <li><a href="#s17">17. Workflows</a></li>
+      </ol></li>
+    <li><strong>Appendices</strong>
+      <ol>
+        <li><a href="#appA">A. Grammar</a></li>
+        <li><a href="#appB">B. Statement and attribute index</a></li>
+        <li><a href="#appC">C. Limits</a></li>
+        <li><a href="#appD">D. Glossary</a></li>
+      </ol></li>
+  </ol>
+</nav>
+
+<!-- ================================================================== PART I -->
+<div class="part">Part I. Getting started</div>
+
+<h1 id="s1">1. Introduction</h1>
+
+<h2>1.1 Purpose</h2>
+<p>Coconauthor is a system for writing a code of conduct as a formal specification and deriving all related documents from it. A specification describes the procedural part of a code of conduct: which behaviours are encouraged or restricted, which bodies decide cases, which response follows from which kind of incident, how responses may be appealed, which deadlines apply, and which body has jurisdiction over which case.</p>
+<p>The command-line tool <code>cococ</code> reads a specification, checks it for internal consistency, generates the document suite, and can produce machine-checkable proofs of the properties it has verified. Specifications are stored in text files with the extension <code>.coco</code>.</p>
+
+<h2>1.2 Scope</h2>
+<p>Coconauthor formalises the machinery of a code of conduct. It does not formalise judgement. Whether a particular act constitutes harassment, or how severe it is, is decided by people. The system takes such an assessment (a severity level and a set of circumstances) as input and computes everything that follows from it.</p>
+<p>The following are within scope:</p>
+<ul>
+  <li>the response ladder and the rules that select a response;</li>
+  <li>decision-making bodies, their composition, quorum and conflict-of-interest robustness;</li>
+  <li>appeal rights and appeal deadlines;</li>
+  <li>procedures with deadlines, and the consistency of those deadlines;</li>
+  <li>reporting channels and their guarantees;</li>
+  <li>jurisdiction: the assignment of each case to exactly one body;</li>
+  <li>accountability for automated agents;</li>
+  <li>the consistency of several codes of conduct that are nested in one another.</li>
+</ul>
+<p>The following are outside scope: the interpretation of behaviour, the conduct of investigations, the storage of case records, and legal advice.</p>
+
+<h2>1.3 Components</h2>
+<table>
+  <caption>Table 1.1 Components</caption>
+  <tr><th>Component</th><th>Function</th><th>Required</th></tr>
+  <tr><td>Specification language</td><td>Text format for specifications (<code>.coco</code> files).</td><td>Yes</td></tr>
+  <tr><td>Reference checker</td><td>Decides all invariants exactly and reports counterexamples. Part of <code>cococ</code>; uses only the Python standard library.</td><td>Yes</td></tr>
+  <tr><td>Document generator</td><td>Produces the Markdown document suite, a JSON model and a manifest.</td><td>Yes</td></tr>
+  <tr><td>Z3 cross-check</td><td>Independent re-check of selected invariants with the Z3 SMT solver.</td><td>Optional</td></tr>
+  <tr><td>Lean certificates</td><td>Lean 4 files that restate the model and prove the verified properties; checked by the Lean kernel.</td><td>Optional</td></tr>
+  <tr><td>Akoma Ntoso export</td><td>XML export in the OASIS LegalDocML (Akoma Ntoso 3.0) format, with schema validation.</td><td>Optional</td></tr>
+  <tr><td>Composition checker</td><td>Checks a specification against the specifications of bodies above it (federations).</td><td>Optional</td></tr>
+</table>
+
+<h2>1.4 Conventions</h2>
+<ul>
+  <li><code>monospace</code> denotes literal text: keywords, file names, commands and output.</li>
+  <li>In syntax descriptions, <code>UPPER CASE</code> denotes a value supplied by the user, square brackets <code>[ ]</code> denote an optional element, and a vertical bar <code>|</code> separates alternatives. Where square brackets are part of the language (lists), this is stated.</li>
+  <li><em>Must</em> denotes a requirement checked by <code>cococ</code>. <em>Should</em> denotes a recommendation.</li>
+  <li>Diagnostic codes (for example <code>I3</code>) refer to Section 14.</li>
+  <li>Command examples assume that the working directory is the root of the Coconauthor source tree.</li>
+</ul>
+
+<h2>1.5 Terminology</h2>
+<p>The principal terms are defined below. A complete glossary is given in Appendix D.</p>
+<dl>
+  <dt>Specification</dt><dd>A <code>.coco</code> file describing one code of conduct.</dd>
+  <dt>Suite</dt><dd>The set of documents generated from a specification.</dd>
+  <dt>Tier</dt><dd>One step of the response ladder, such as a warning or a suspension. Tiers are ordered by rank.</dd>
+  <dt>Incident</dt><dd>An assessed case, consisting of a severity level and a set of factors (circumstances).</dd>
+  <dt>Prescription</dt><dd>The function that maps an incident to the minimum tier.</dd>
+  <dt>Body</dt><dd>A group that decides cases or hears appeals, such as a working group or an appeals panel.</dd>
+  <dt>Invariant</dt><dd>A property that every valid specification must satisfy, identified by a code (<code>I1</code> to <code>I15</code>).</dd>
+  <dt>Lint</dt><dd>A best-practice recommendation (<code>G1</code> to <code>G9</code>).</dd>
+  <dt>Waiver</dt><dd>A recorded statement that a specification deliberately lacks a property.</dd>
+</dl>
+
+<h1 id="s2">2. Installation</h1>
+
+<h2>2.1 Requirements</h2>
+<table>
+  <caption>Table 2.1 Software requirements</caption>
+  <tr><th>Software</th><th>Version</th><th>Used for</th><th>Required</th></tr>
+  <tr><td>Python</td><td>3.11 or later</td><td>All core functions</td><td>Yes</td></tr>
+  <tr><td><code>z3-solver</code> (Python package)</td><td>any recent</td><td><code>--z3</code> cross-check</td><td>No</td></tr>
+  <tr><td><code>lxml</code> (Python package)</td><td>any recent</td><td>Fast Akoma Ntoso schema validation</td><td>No</td></tr>
+  <tr><td><code>xmllint</code></td><td>any</td><td>Schema validation when <code>lxml</code> is absent</td><td>No</td></tr>
+  <tr><td>Lean 4 (via <code>elan</code>)</td><td>4.x, core library only</td><td>Checking certificates</td><td>No</td></tr>
+  <tr><td>GNU Make</td><td>any</td><td>Convenience targets</td><td>No</td></tr>
+</table>
+<p>The core checker and the document generator use only the Python standard library. No installation step is necessary to use them.</p>
+
+<h2>2.2 Running without installation</h2>
+<p>From the root of the source tree, invoke the package as a module:</p>
+<pre>python3 -m cococ --version
+python3 -m cococ check examples/acme.coco</pre>
+<p>To run <code>cococ</code> from another directory, add the source tree to <code>PYTHONPATH</code>.</p>
+
+<h2>2.3 Installing the optional components</h2>
+<p>The script <code>setup.sh</code> installs the optional components without administrator rights.</p>
+<pre>bash setup.sh --z3      # Python virtual environment with z3-solver and lxml
+bash setup.sh --lean    # elan and the stable Lean 4 toolchain in ~/.elan
+bash setup.sh --all     # both</pre>
+<p>The virtual environment is created in <code>~/.venvs/cococ</code>. Set the environment variable <code>COCOC_VENV</code> to use a different location. The Lean toolchain is installed by <code>elan</code> into <code>~/.elan</code>; the installer does not modify shell start-up files.</p>
+
+<h2>2.4 The helper script <code>dev.sh</code></h2>
+<p><code>dev.sh</code> runs a command from the root of the source tree with the virtual environment's Python (if present) and Lean on the search path. The first argument <code>cococ</code> is a shorthand for running the tool.</p>
+<pre>bash dev.sh cococ check examples/acme.coco
+bash dev.sh make all</pre>
+<p>On Windows with the Windows Subsystem for Linux, run the same commands through <code>wsl -- bash dev.sh …</code> from the repository folder.</p>
+
+<h2>2.5 Verifying the installation</h2>
+<p>Run the test suite and the full build:</p>
+<pre>bash dev.sh make test
+bash dev.sh make all</pre>
+<p>Tests that need Z3, a schema validator or Lean are skipped when the component is not installed. <code>make all</code> runs the tests, builds the example suites, checks all Lean certificates, validates the Akoma Ntoso exports and checks the project's own code of conduct for drift.</p>
+
+<h1 id="s3">3. A first specification</h1>
+<p>This chapter introduces the basic workflow with a minimal specification. Later chapters describe each part of the language in detail.</p>
+
+<h2>3.1 The minimal specification</h2>
+<p>The specification below describes a small project with two bodies, two behaviours, a two-step response ladder, one procedure and one reporting channel. Save it as <code>minimal.coco</code>.</p>
+<div class="figlabel">Listing 3.1 minimal.coco</div>
+<pre>coco 0.1
+project tiny "Tiny Project" {
+  version "1.0"
+  effective 2026-12-07
+  contact "conduct@tiny.example"
+}
+severity 1..2
+role maintainer "Maintainer"
+role outsider "Outside reviewer"
+body maintainers "Maintainers" { members 3; quorum 2; drawn_from [maintainer] }
+body reviewers "Outside reviewers" { members 3; quorum 2; drawn_from [outsider] }
+scope spaces online covered "All project spaces."
+scope rep representation covered "When representing the project."
+behavior kindness encouraged "Be kind."
+behavior insults restricted severity 1 "Insults: remarks that demean a person."
+tier warning rank 0 "Warning" { action "A private written warning." ; repair "An apology." ; appeal none }
+tier ban rank 1 "Ban" { duration permanent ; action "Removal from the project." ; repair "None." ; appeal reviewers within 14d }
+prescribe { base warning ; decided_by maintainers ; when severity >= 2 => ban }
+process report "Handling a Report" {
+  owner maintainers
+  step received "Report received"
+  step answered "Reporter receives a reply" by maintainers { within 7d of received }
+}
+channel email "Email" { address "conduct@tiny.example" ; handled_by maintainers ; process report ; confidential }</pre>
+<p>Each line is a <em>statement</em>. A statement begins with a keyword (<code>project</code>, <code>body</code>, <code>tier</code> and so on) and may have a block in braces. Statements inside a block are separated by newlines or semicolons.</p>
+
+<h2>3.2 Checking the specification</h2>
+<pre>python3 -m cococ check minimal.coco</pre>
+<p>The checker reports seven warnings and accepts the specification:</p>
+<pre>minimal.coco: warning [G2] no clause tagged 'anti_retaliation': the suite lacks an anti-retaliation clause
+minimal.coco: warning [G3] no clause tagged 'false_reports': the suite lacks a false/bad-faith report clause
+minimal.coco: warning [G4] no clause tagged 'confidentiality': the suite lacks a confidentiality clause
+minimal.coco: warning [G5] no transparency reporting is declared
+minimal.coco: warning [G6] no restricted behavior is tagged 'digital_safety' (doxxing, deepfakes, brigading)
+minimal.coco: warning [G8] no values statement ('value' declarations)
+minimal.coco: warning [G9] the code does not address automated agents or AI tools: ...
+minimal.coco: consistent — 0 error(s), 7 warning(s)</pre>
+<p>Warnings with a <code>G</code> code are best-practice lints. They do not prevent the generation of documents. Errors do. The exit status is 0 if there are no errors and 1 otherwise. With <code>--strict</code>, every warning is treated as an error.</p>
+
+<h2>3.3 Generating the documents</h2>
+<pre>python3 -m cococ build minimal.coco -o out</pre>
+<p>The command checks the specification again and, if there are no errors, writes the suite to the directory <code>out</code>:</p>
+<table>
+  <caption>Table 3.1 Files written by <code>cococ build</code></caption>
+  <tr><th>File</th><th>Content</th></tr>
+  <tr><td><code>CODE_OF_CONDUCT.md</code></td><td>Pledge, values, behaviours, scope, reporting channels, overview of responses, clauses.</td></tr>
+  <tr><td><code>ENFORCEMENT.md</code></td><td>Response ladder, decision rules, decision table, typical severity of each behaviour.</td></tr>
+  <tr><td><code>REPORTING.md</code></td><td>Channels, procedures with computed deadlines, reporting clauses.</td></tr>
+  <tr><td><code>WORKING_GROUP_MANUAL.md</code></td><td>Bodies, jurisdiction, escalation, authority and appeals, deadlines, known gaps.</td></tr>
+  <tr><td><code>TRANSPARENCY_REPORT_TEMPLATE.md</code></td><td>Template for the periodic transparency report.</td></tr>
+  <tr><td><code>model.json</code></td><td>Canonical JSON representation of the specification.</td></tr>
+  <tr><td><code>manifest.json</code></td><td>Content hashes of the model, the source and every generated file.</td></tr>
+  <tr><td><code>Certificate.lean</code></td><td>Lean 4 certificate (only with <code>--lean</code>).</td></tr>
+  <tr><td><code>akn.xml</code></td><td>Akoma Ntoso collection (only with <code>--akn</code>).</td></tr>
+</table>
+<p>The following excerpts show generated content. The response ladder in <code>ENFORCEMENT.md</code>:</p>
+<pre>| Step | Response | Duration | Decided by | Appeal |
+|---|---|---|---|---|
+| 1 | [Warning](#tier-warning) | — | Maintainers | not appealable |
+| 2 | [Ban](#tier-ban) | permanent | Maintainers | Outside reviewers, within 14 days |</pre>
+<p>The procedure in <code>REPORTING.md</code>, with deadlines computed from the specification:</p>
+<pre>## Handling a Report
+
+This procedure is run by the Maintainers.
+
+All times are counted in calendar days from: *Report received*.
+
+| Step | Who | Latest |
+|---|---|---|
+| Report received |  | day 0 |
+| Reporter receives a reply | Maintainers | day 7 |</pre>
+<p>Every generated document begins with a comment that identifies the generator and the model hash, and states that the file must not be edited by hand.</p>
+
+<h2>3.4 Querying the rules</h2>
+<p>The command <code>explain</code> computes the response for an assessed incident and shows which rules applied:</p>
+<pre>$ python3 -m cococ explain minimal.coco --severity 2
+incident: severity 2; factors: none
+minimum response: Ban [ban, rank 1]
+  base: warning
+  line 18: when severity >= 2 => ban   &lt;- decisive
+appeal: Outside reviewers, within 14 days</pre>
+
+<h2>3.5 Next steps</h2>
+<p>To remove the remaining warnings, add values (Section 5.3), the clauses recommended by lints G2 to G4 (Section 5.6), transparency reporting (Section 8.7), a behaviour tagged <code>digital_safety</code> (Section 5.5), and provisions for automated agents (Chapter 10). A complete specification that produces no warnings on the strictest profile is provided as <code>conduct/coconauthor.coco</code> in the source tree; it is the project's own code of conduct.</p>
+
+<!-- ================================================================== PART II -->
+<div class="part">Part II. Writing specifications</div>
+
+<h1 id="s4">4. Language fundamentals</h1>
+
+<h2>4.1 Source files</h2>
+<p>A specification is a UTF-8 text file, conventionally with the extension <code>.coco</code>. One file describes one code of conduct. Each file must contain exactly one <code>project</code> declaration. Declarations may appear in any order; references between them are resolved after the whole file has been read.</p>
+
+<h2>4.2 Statements and blocks</h2>
+<p>A file is a sequence of statements. A statement consists of a keyword, zero or more arguments and an optional block:</p>
+<pre>KEYWORD ARGUMENT ... [ { STATEMENT ... } ]</pre>
+<p>A statement ends at a newline, at a semicolon, or at the closing brace of the enclosing block. The two forms below are equivalent:</p>
+<pre>body team "Team" {
+  members 3
+  quorum 2
+}
+
+body team "Team" { members 3; quorum 2 }</pre>
+<div class="warning">Each attribute statement takes a fixed number of arguments. Writing two attributes on one line without a semicolon, such as <code>members 3 quorum 2</code>, is reported as an error (<code>'members' takes 1 argument(s), got 3</code>) rather than silently ignored.</div>
+
+<h2>4.3 Lexical elements</h2>
+<table>
+  <caption>Table 4.1 Lexical elements</caption>
+  <tr><th>Element</th><th>Form</th><th>Example</th></tr>
+  <tr><td>Identifier</td><td>A letter or underscore, followed by letters, digits, underscores or hyphens.</td><td><code>working_group</code>, <code>tier-2</code></td></tr>
+  <tr><td>String</td><td>Text in double quotes. A backslash escapes the next character; <code>\n</code> and <code>\t</code> denote a newline and a tab.</td><td><code>"Be kind."</code></td></tr>
+  <tr><td>Long string</td><td>Text between <code>"""</code> and <code>"""</code>. May span lines. Common leading indentation and leading and trailing blank lines are removed.</td><td>see Listing 4.1</td></tr>
+  <tr><td>Integer</td><td>Decimal digits.</td><td><code>3</code></td></tr>
+  <tr><td>Decimal</td><td>Digits, a full stop and digits. Used only for the language version.</td><td><code>0.1</code></td></tr>
+  <tr><td>Date</td><td><code>YYYY-MM-DD</code></td><td><code>2026-12-07</code></td></tr>
+  <tr><td>Range</td><td>Two integers separated by <code>..</code></td><td><code>1..4</code></td></tr>
+  <tr><td>Duration</td><td>An integer followed by a unit (Table 4.2).</td><td><code>30d</code>, <code>3bd</code></td></tr>
+  <tr><td>List</td><td>Items in square brackets, separated by commas or white space. May span lines.</td><td><code>[maintainer, moderator]</code></td></tr>
+  <tr><td>Operator</td><td><code>&gt;=</code> <code>&gt;</code> <code>&lt;=</code> <code>&lt;</code> <code>==</code> <code>!=</code></td><td><code>severity &gt;= 2</code></td></tr>
+  <tr><td>Arrow</td><td><code>=&gt;</code></td><td><code>when repeated =&gt; warning</code></td></tr>
+  <tr><td>Comment</td><td><code>#</code> to the end of the line.</td><td><code># cooling-off period</code></td></tr>
+</table>
+<div class="figlabel">Listing 4.1 A long string</div>
+<pre>pledge """
+  We will keep our spaces safe and fair for every participant,
+  whatever their background, identity or experience.
+"""</pre>
+
+<h2>4.4 Durations</h2>
+<table>
+  <caption>Table 4.2 Duration units</caption>
+  <tr><th>Unit</th><th>Meaning</th><th>Calendar days used in deadlines (<code>within</code>)</th><th>Calendar days used in waiting periods (<code>not_before</code>)</th></tr>
+  <tr><td><code>d</code></td><td>calendar days</td><td><i>n</i></td><td><i>n</i></td></tr>
+  <tr><td><code>w</code></td><td>weeks</td><td>7<i>n</i></td><td>7<i>n</i></td></tr>
+  <tr><td><code>bd</code></td><td>business days</td><td><i>n</i> + 2&#8968;<i>n</i>/5&#8969; (longest possible span)</td><td><i>n</i> (shortest possible span)</td></tr>
+  <tr><td><code>h</code></td><td>hours</td><td>&#8968;<i>n</i>/24&#8969;; in <code>within</code> the value must be a multiple of 24</td><td>&#8970;<i>n</i>/24&#8971;</td></tr>
+  <tr><td><code>y</code></td><td>years (used for terms of office)</td><td>365<i>n</i></td><td>365<i>n</i></td></tr>
+</table>
+<p>Business days are interpreted at their most permissive span: the longest span in deadlines and the shortest in waiting periods. A conflict between deadlines that the checker reports therefore exists for every possible alignment of weekends. Public holidays are not modelled. Documents show the original unit (for example, “3 business days”) and, in tables of computed deadlines, the worst-case calendar day.</p>
+
+<h2>4.5 Identifiers and name spaces</h2>
+<p>Each kind of declaration has its own name space: factors, facts, roles, bodies, scopes, behaviours, tiers, processes, channels, clauses, values and actors. An identifier must be unique within its name space; the same identifier may be used in different name spaces (for example, a value and a behaviour may both be called <code>respect</code>). Step identifiers must be unique within their process. The following words are reserved and cannot name a factor or a fact: <code>severity</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>true</code>, <code>involves</code>.</p>
+
+<h2>4.6 The language version</h2>
+<p>A specification may begin with a version statement:</p>
+<pre>coco 0.1</pre>
+<p>If present, the version must be one that the compiler supports. This manual describes version 0.1.</p>
+
+<h1 id="s5">5. Describing the community</h1>
+<p>This chapter describes the declarations that state who the code applies to and what it expects: the project, the pledge and values, the scope, the behaviours and the clauses.</p>
+
+<h2>5.1 Project</h2>
+<pre>project ID ["NAME"] {
+  ATTRIBUTE VALUE
+  ...
+}</pre>
+<p>The project declaration is mandatory and must occur exactly once. <code>NAME</code> is used in document titles; it defaults to <code>ID</code>.</p>
+<table>
+  <caption>Table 5.1 Project attributes</caption>
+  <tr><th>Attribute</th><th>Value</th><th>Purpose</th></tr>
+  <tr><td><code>version</code></td><td>string</td><td>Version of the code of conduct, shown in every document.</td></tr>
+  <tr><td><code>effective</code></td><td>date</td><td>Date from which the code applies. Required for the Akoma Ntoso export.</td></tr>
+  <tr><td><code>contact</code></td><td>string</td><td>General contact address.</td></tr>
+  <tr><td><code>lineage</code></td><td>string</td><td>Sources the code is adapted from; printed in the attribution section.</td></tr>
+  <tr><td><code>url</code></td><td>string</td><td>Web address of the project.</td></tr>
+  <tr><td><code>profile</code></td><td><code>basic</code> | <code>gold</code></td><td>Checking profile (Section 11.1). Default <code>basic</code>.</td></tr>
+  <tr><td><code>country</code></td><td>string, 2 lowercase letters</td><td>ISO 3166-1 code used in Akoma Ntoso identifiers. Default <code>"xx"</code> (user-assigned).</td></tr>
+  <tr><td><code>language</code></td><td>string, 3 lowercase letters</td><td>ISO 639-2 code used in Akoma Ntoso identifiers. Default <code>"eng"</code>.</td></tr>
+  <tr><td><code>note</code></td><td>string</td><td>Notice printed at the top of every document; used, for example, to mark an unofficial model.</td></tr>
+  <tr><td><code>source</code></td><td>string; may be repeated</td><td>Documents the specification was derived from; listed in a “Sources” section.</td></tr>
+</table>
+
+<h2>5.2 Pledge</h2>
+<pre>pledge "TEXT"</pre>
+<p>The pledge is printed at the start of the Code of Conduct. A long string is normally used.</p>
+
+<h2>5.3 Values</h2>
+<pre>value ID "TITLE" "TEXT"</pre>
+<p>Each value is printed as an item in the “Our Values” section. Lint <code>G8</code> reports a specification without values.</p>
+
+<h2>5.4 Scope</h2>
+<pre>scope ID [KIND] [covered | excluded] "TEXT"</pre>
+<p><code>KIND</code> is one of <code>online</code>, <code>event</code>, <code>representation</code>, <code>private</code> and <code>other</code> (default <code>other</code>). A scope is <code>covered</code> unless marked <code>excluded</code>. Covered scopes are listed under “This Code of Conduct applies”; excluded scopes under “It does not apply to”.</p>
+<p>Invariant <code>I7</code> requires that at least one scope is covered and that, if any covered scope is of kind <code>online</code> or <code>event</code>, a covered scope of kind <code>representation</code> also exists. People who represent the project in public are then within scope wherever they act.</p>
+
+<h2>5.5 Behaviours</h2>
+<pre>behavior ID encouraged "TEXT"
+behavior ID restricted [severity N] [min_tier TIER] [tags [TAG, ...]] "TEXT" [ { example "TEXT" ... } ]</pre>
+<p>Each behaviour is either <code>encouraged</code> or <code>restricted</code>. For restricted behaviours, the text should have the form <code>"Title: description"</code>; the part before the first colon is printed in bold and used in tables.</p>
+<table>
+  <caption>Table 5.2 Behaviour arguments</caption>
+  <tr><th>Argument</th><th>Meaning</th></tr>
+  <tr><td><code>severity N</code></td><td>Typical severity of the behaviour on the severity scale (Section 6.1). Omit it if the severity is assessed case by case.</td></tr>
+  <tr><td><code>min_tier TIER</code></td><td>Floor: the minimum response for a first, non-aggravated occurrence. Requires <code>severity</code>. Checked by invariant <code>I2</code>.</td></tr>
+  <tr><td><code>tags [...]</code></td><td>Free-form categories. They are used as categories in the transparency template. The tags <code>digital_safety</code> (lint <code>G6</code>) and <code>ai</code> (lint <code>G9</code>) are recognised by the checker.</td></tr>
+  <tr><td><code>example</code></td><td>An example of the behaviour, printed below it. May be repeated.</td></tr>
+</table>
+<p>Invariant <code>I1</code> forbids a behaviour from being both encouraged and restricted, and forbids a severity or floor on an encouraged behaviour. Invariant <code>I2</code> requires at least one restricted behaviour, requires every stated severity to lie on the scale, and requires every floor to be met by the prescription (Section 6.5).</p>
+<div class="figlabel">Listing 5.1 Restricted behaviours</div>
+<pre>behavior harassment restricted severity 3 tags [interpersonal]
+  "Harassment: continuing to contact, follow or target someone after they have asked you to stop."
+behavior doxxing restricted severity 4 min_tier suspension tags [digital_safety, privacy]
+  "Doxxing: publishing private information about someone without their consent." {
+  example "Posting a contributor's home address found through a people-search site."
+}</pre>
+
+<h2>5.6 Clauses</h2>
+<pre>clause ID "TITLE" [tags [TAG, ...]] [in [DOCUMENT, ...]] "TEXT"</pre>
+<p>A clause is a section of free text, such as a confidentiality policy. It is printed verbatim, as a section of its own, in each document listed after <code>in</code>. The document keys are <code>code</code>, <code>enforcement</code>, <code>reporting</code> and <code>manual</code>. If <code>in</code> is omitted, the clause appears in the Code of Conduct only.</p>
+<table>
+  <caption>Table 5.3 Clause tags recognised by the checker</caption>
+  <tr><th>Tag</th><th>Lint satisfied</th><th>Expected content</th></tr>
+  <tr><td><code>anti_retaliation</code></td><td><code>G2</code></td><td>Protection of reporters and witnesses from retaliation.</td></tr>
+  <tr><td><code>false_reports</code></td><td><code>G3</code></td><td>Treatment of reports made in bad faith, and protection of good-faith reports.</td></tr>
+  <tr><td><code>confidentiality</code></td><td><code>G4</code></td><td>Who sees reports, and when identities may be disclosed.</td></tr>
+  <tr><td><code>conflict_of_interest</code></td><td>(none)</td><td>Recusal rules. Recommended; not checked.</td></tr>
+</table>
+<p>Clause texts, behaviour texts, tier texts and the pledge are not interpreted. The manifest records a content hash for each of them (Section 15.3).</p>
+
+<h1 id="s6">6. Responses and how they are chosen</h1>
+<p>This chapter describes the severity scale, the circumstances that aggravate an incident, the response ladder, and the rules that select a response. Together they define the <em>prescription</em>: the function from an assessed incident to the minimum response.</p>
+
+<h2>6.1 Severity scale</h2>
+<pre>severity LOW..HIGH [ { level N "LABEL" ... } ]</pre>
+<p>The scale is a range of integers. If no scale is declared, <code>1..4</code> is used. Labels are optional and are printed in the enforcement guide.</p>
+<pre>severity 1..4 {
+  level 1 "minor: inappropriate, but not aimed at anyone"
+  level 2 "moderate: aimed at a person or group, or disruptive"
+  level 3 "serious: sustained, or causing real harm"
+  level 4 "severe: endangers someone or exposes them to harm"
+}</pre>
+
+<h2>6.2 Factors</h2>
+<pre>factor ID "DESCRIPTION" [implies FACTOR | implies [FACTOR, ...]]
+factor ID neutral "DESCRIPTION"</pre>
+<p>A factor is a yes-or-no circumstance of an incident, such as “the behaviour continued after a warning”. Factors are <em>aggravating</em>: an incident with an additional factor is considered worse.</p>
+<p><code>implies</code> declares that one factor can only hold if another holds. For example, a person can only have been suspended before if they have been warned before:</p>
+<pre>factor warned    "The behavior continued after a correction or warning"
+factor suspended "The behavior continued after a suspension" implies warned</pre>
+<p>Incidents that violate an implication are excluded from all checks and from the decision table.</p>
+<p>A <code>neutral</code> factor is a circumstance that must never change the response, in either direction. It is described in Section 10.2. A neutral factor cannot take part in implications.</p>
+
+<h2>6.3 Tiers</h2>
+<pre>tier ID rank N ["TITLE"] {
+  ATTRIBUTE VALUE
+  ...
+}</pre>
+<p>Tiers form the response ladder. The rank orders them: a higher rank is a heavier response. A tier with rank greater than 0 is <em>punitive</em>; punitive tiers must be appealable (Section 7.4).</p>
+<table>
+  <caption>Table 6.1 Tier attributes</caption>
+  <tr><th>Attribute</th><th>Value</th><th>Purpose</th></tr>
+  <tr><td><code>duration</code></td><td>duration | <code>permanent</code></td><td>Length of the response, if limited in time.</td></tr>
+  <tr><td><code>action</code></td><td>string</td><td>What the response consists of.</td></tr>
+  <tr><td><code>repair</code></td><td>string</td><td>What the person can do to repair the harm. Lint <code>G1</code> requires it on every tier.</td></tr>
+  <tr><td><code>reintegration</code></td><td>string</td><td>How the person returns to the community.</td></tr>
+  <tr><td><code>appeal</code></td><td><code>BODY within DURATION</code> | <code>none</code></td><td>Where this response is appealed, for every deciding body (Section 7.4).</td></tr>
+  <tr><td><code>decided_by</code></td><td>body | <code>handler</code></td><td>Which body decides this response. Overrides the prescription's default.</td></tr>
+  <tr><td><code>consult</code></td><td>body</td><td>A body that must be consulted before this response is imposed.</td></tr>
+  <tr><td><code>agent_action</code></td><td>string</td><td>What the response means for an automated agent's account (Section 10.3).</td></tr>
+</table>
+<p>Invariant <code>I10</code> requires that ranks are distinct, that durations do not decrease as the rank increases, and that only the highest tiers are permanent. It warns if the lowest rank is not 0, and if a tier can never be prescribed.</p>
+
+<h2>6.4 Prescription rules</h2>
+<pre>prescribe {
+  base TIER
+  decided_by BODY | handler
+  when CONDITION =&gt; TIER
+  ...
+}</pre>
+<p><code>base</code> is the response to an incident to which no rule applies. <code>decided_by</code> names the body that decides responses; the value <code>handler</code> means “the body that has jurisdiction over the case” (Section 9.4).</p>
+<p>The prescribed tier for an incident is the <strong>highest-ranked</strong> tier among the base tier and the tiers of all rules whose condition holds. Because the maximum is used, the order of the rules has no effect on the result.</p>
+<p>A condition is built from the following elements. <code>not</code> binds most strongly, then <code>and</code>, then <code>or</code>; parentheses group.</p>
+<table>
+  <caption>Table 6.2 Condition elements</caption>
+  <tr><th>Element</th><th>Holds when</th></tr>
+  <tr><td><code>severity OP N</code></td><td>The assessed severity compares as stated (<code>OP</code> is one of <code>&gt;=</code> <code>&gt;</code> <code>&lt;=</code> <code>&lt;</code> <code>==</code> <code>!=</code>).</td></tr>
+  <tr><td><code>FACTOR</code></td><td>The factor is present.</td></tr>
+  <tr><td><code>true</code></td><td>Always.</td></tr>
+  <tr><td><code>not C</code>, <code>C and D</code>, <code>C or D</code>, <code>( C )</code></td><td>The usual logical meaning.</td></tr>
+</table>
+<div class="figlabel">Listing 6.1 A prescription</div>
+<pre>prescribe {
+  base correction
+  decided_by cwg
+  when severity &gt;= 2 =&gt; warning
+  when severity &gt;= 3 =&gt; limited
+  when warned =&gt; warning
+  when warned and severity &gt;= 2 =&gt; limited
+  when threat =&gt; suspension
+  when threat and severity &gt;= 4 =&gt; ban
+}</pre>
+
+<h2>6.5 Monotonicity and floors</h2>
+<p>Invariant <code>I3</code> requires the prescription to be <em>monotone</em>: an incident that is at least as severe and has at least the same factors must never receive a lighter response. A violation is reported with a counterexample:</p>
+<pre>broken.coco:52: error [I3] ladder not monotone: incident (severity 2, factors: none) gets 'suspension'
+  but the worse incident ('repeated' becomes true) gets only 'timeout'</pre>
+<p>A condition is <em>positive</em> if it contains no <code>not</code> and compares the severity only with <code>&gt;=</code> or <code>&gt;</code>. If every condition is positive, the prescription is monotone by construction. If some conditions are not positive but the prescription is still monotone, the checker emits an informational diagnostic: the property holds, but a change elsewhere could break it. Specifications should use positive conditions.</p>
+<p>Invariant <code>I2</code> checks floors: for each restricted behaviour with a severity and a <code>min_tier</code>, the prescription for that severity with no factors must be at least the floor.</p>
+<pre>broken.coco:33: error [I2] 'threats' (severity 3) must be met with at least 'ban', but a first,
+  non-aggravated occurrence is prescribed 'suspension'</pre>
+
+<h2>6.6 Generated content</h2>
+<p>The enforcement guide lists the ladder, the rules in words, and a complete decision table that evaluates the prescription for every consistent combination of severity and factors. Neutral factors are omitted from the table, because they cannot change the result. If there are at most eight combinations of factors, the table has one row per severity level; otherwise it has one row per combination and one column per severity level. The guide also lists the typical severity and minimum response of each restricted behaviour.</p>
+<p>The command <code>cococ explain</code> evaluates the prescription for one incident (Section 13.3).</p>
+
+<h1 id="s7">7. Bodies, roles and appeals</h1>
+
+<h2>7.1 Roles</h2>
+<pre>role ID "TITLE"</pre>
+<p>Roles describe the groups from which bodies draw their members, such as maintainers or external reviewers. They are used to check the independence of appeal bodies.</p>
+
+<h2>7.2 Bodies</h2>
+<pre>body ID ["TITLE"] {
+  ATTRIBUTE VALUE
+  ...
+}</pre>
+<table>
+  <caption>Table 7.1 Body attributes</caption>
+  <tr><th>Attribute</th><th>Value</th><th>Purpose</th></tr>
+  <tr><td><code>members</code></td><td>integer</td><td>Number of members (the minimum, if it varies).</td></tr>
+  <tr><td><code>quorum</code></td><td>integer</td><td>Members needed to decide.</td></tr>
+  <tr><td><code>alternates</code></td><td>integer</td><td>Standing alternates who can replace recused members.</td></tr>
+  <tr><td><code>drawn_from</code></td><td>list of roles</td><td>Roles from which members are drawn.</td></tr>
+  <tr><td><code>decision</code></td><td>word</td><td>Decision rule: <code>consensus</code>, <code>majority</code>, <code>two_thirds</code>, <code>unanimous</code>, <code>consensus_then_majority</code>, <code>consensus_then_two_thirds</code>, or another word, which is printed as written.</td></tr>
+  <tr><td><code>appointed_by</code></td><td>body</td><td>Body that appoints the members.</td></tr>
+  <tr><td><code>term</code></td><td>duration</td><td>Term of office, for example <code>2y</code>.</td></tr>
+  <tr><td><code>max_per_employer</code></td><td>integer</td><td>Maximum number of members who may share an employer.</td></tr>
+  <tr><td><code>escalates_to</code></td><td>body</td><td>Body to which matters beyond this body's authority, or concerning its own members, are escalated.</td></tr>
+  <tr><td><code>external</code></td><td>(flag)</td><td>The body is outside the community's own governance (for example, a foundation's legal team or a professional mediator).</td></tr>
+  <tr><td><code>text</code></td><td>string</td><td>Description printed in the working-group manual.</td></tr>
+</table>
+
+<h2>7.3 Composition checks</h2>
+<p>The following checks apply to every body that is not <code>external</code>:</p>
+<ul>
+  <li><strong><code>I5</code> quorum and recusal.</strong> The body must have at least one member and a stated quorum, with 1 &le; quorum &le; members. Quorum must remain reachable if one member recuses for a conflict of interest: members + alternates &minus; 1 &ge; quorum. A body without <code>drawn_from</code> receives a warning.</li>
+  <li><strong><code>I11</code> capture resistance.</strong> If <code>max_per_employer</code> is stated, it must be smaller than the quorum, so that members from one employer cannot decide alone. A cycle in <code>appointed_by</code> (a body that appoints itself, directly or indirectly) is reported as a warning.</li>
+  <li><strong><code>I6</code> escalation.</strong> <code>escalates_to</code> must not form a cycle.</li>
+</ul>
+<p>External bodies are exempt from these checks: they are governed by their own rules.</p>
+
+<h2>7.4 Appeals</h2>
+<p>An appeal is described in one of two ways.</p>
+<p><strong>On the tier.</strong> The attribute <code>appeal BODY within DURATION</code> on a tier applies to that response, whichever body decided it. <code>appeal none</code> declares the response not appealable.</p>
+<p><strong>As an appeal path.</strong> A top-level statement declares that decisions of one body may be appealed to another:</p>
+<pre>appeal from BODY to BODY [within DURATION] ["GROUNDS"]</pre>
+<p>Appeal paths are used when the appeal depends on who decided, which is typical when several bodies can decide (Chapter 9). An appeal stated on a tier takes precedence over an appeal path.</p>
+<div class="figlabel">Listing 7.1 Appeal paths</div>
+<pre>appeal from moderators to cwg within 14d "any party may ask the Working Group to review"
+appeal from cwg to appeals within 30d "any party directly involved may appeal"
+appeal from council to appeals within 30d</pre>
+<p>Invariant <code>I4</code> requires the following for every tier:</p>
+<ol>
+  <li>at least one body decides it;</li>
+  <li>if it is punitive, it is not declared <code>appeal none</code>;</li>
+  <li>for every non-external body that can decide it: an appeal exists, the appeal goes to a different body, and a filing window is stated.</li>
+</ol>
+<p>In addition, the checker reports an appeal body that draws on any of the same roles as the deciding body. This is a warning under the <code>basic</code> profile and an error under <code>gold</code>.</p>
+
+<h1 id="s8">8. Procedures, channels and transparency</h1>
+
+<h2>8.1 Processes and steps</h2>
+<pre>process ID ["TITLE"] {
+  owner BODY
+  step ID ["TITLE"] [by BODY_OR_ROLE] [ { CONSTRAINT ... } ]
+  ...
+}</pre>
+<p>A process is an ordered list of steps. The first step is the time origin (day 0) and cannot carry constraints. Every later step happens at or after the first.</p>
+
+<h2>8.2 Time constraints</h2>
+<table>
+  <caption>Table 8.1 Time constraints</caption>
+  <tr><th>Constraint</th><th>Meaning</th></tr>
+  <tr><td><code>within D of STEP [per "SOURCE"]</code></td><td>This step happens no earlier than <code>STEP</code> and no later than <code>D</code> after it.</td></tr>
+  <tr><td><code>after STEP</code></td><td>This step happens no earlier than <code>STEP</code>.</td></tr>
+  <tr><td><code>not_before D after STEP [per "SOURCE"]</code></td><td>This step happens no earlier than <code>D</code> after <code>STEP</code> (a waiting period).</td></tr>
+</table>
+<div class="figlabel">Listing 8.1 A process</div>
+<pre>process report "Handling a Report" {
+  owner cwg
+  step received "Report received"
+  step acknowledged "Reporter receives an acknowledgement" by cwg { within 2bd of received }
+  step interim "Interim safety measures, if needed" by cwg { within 24h of received }
+  step investigated "Investigation completed" by cwg { after acknowledged; within 21d of received }
+  step decided "Decision taken" by cwg { after investigated; within 30d of received }
+  step notified "Reporter and reported person informed" by cwg { within 3d of decided }
+}</pre>
+
+<h2>8.3 Consistency of deadlines</h2>
+<p>Each constraint is translated into an inequality between the times of two steps. Invariant <code>I8</code> requires that all inequalities of a process can be satisfied together. If they cannot, the checker reports the smallest set of clauses that conflict, and the shortfall in days:</p>
+<pre>broken.coco:66: error [I8] deadlines in process 'report' contradict each other (cycle slack -3 days):
+  decided within 7 days of received; decided after investigated;
+  investigated not before 10 days after acknowledged; acknowledged at or after received</pre>
+<p>For each step, the checker computes the earliest and the latest day on which it can occur. These values appear in the reporting guide, the working-group manual and the transparency template; they are derived, not entered. <code>I8</code> warns about any step with no latest day, because no deadline can be stated for it.</p>
+
+<h2>8.4 Recording the source of a commitment</h2>
+<p>When a specification models existing documents, the same deadline may be stated in more than one place. The clause <code>per "SOURCE"</code> records which document states a <code>within</code> or <code>not_before</code> constraint. If two <code>within</code> constraints bound the same step from the same reference with different durations, <code>I8</code> warns that the sources disagree and names the binding (strictest) value:</p>
+<pre>step acknowledged "Receipt confirmed" by cocwg {
+  within 1d of received per "Working Group Manual"
+  within 7d of received per "Reporting Guide"
+}</pre>
+
+<h2>8.5 Reporting channels</h2>
+<pre>channel ID ["TITLE"] {
+  address "ADDRESS"
+  handled_by BODY
+  process PROCESS
+  confidential
+  anonymous
+}</pre>
+<p>Invariant <code>I9</code> requires at least one channel and, for each channel, a handling body and a process. A channel without <code>confidential</code> is reported by a lint. A warning is issued if the handling body is not the owner of the process.</p>
+<p>The Code of Conduct lists every channel with its first-response time: the latest day of the second step of the channel's process. Lint <code>G7</code> reports a process whose first response has no deadline.</p>
+
+<h2>8.6 Clauses for reporting</h2>
+<p>Clauses intended for reporters, such as confidentiality and anti-retaliation provisions, should include <code>reporting</code> in their <code>in</code> list (Section 5.6).</p>
+
+<h2>8.7 Transparency</h2>
+<pre>transparency {
+  cadence WORD
+  publisher BODY
+  anonymized
+  contents ["ITEM", ...]
+}</pre>
+<p>The block declares periodic transparency reporting. <code>cadence</code> is a word such as <code>annual</code> or <code>semiannual</code>. Lint <code>G5</code> requires a cadence and the <code>anonymized</code> flag. The transparency template is generated from the channels, tiers, behaviour tags and process deadlines.</p>
+
+<h1 id="s9">9. Jurisdiction</h1>
+<p>A project with several deciding bodies (for example, moderators, an event team and a working group) must state which body handles which case. The <code>jurisdiction</code> block does this. This chapter describes how to declare it and what the checker guarantees.</p>
+
+<h2>9.1 Facts</h2>
+<pre>fact ID "DESCRIPTION"</pre>
+<p>A fact is a yes-or-no property of a case that affects jurisdiction, for example “the incident happened at a project event”. Facts are distinct from factors: factors affect the response, facts affect who decides.</p>
+
+<h2>9.2 Routes</h2>
+<pre>jurisdiction {
+  route when CONDITION =&gt; BODY
+  ...
+  default BODY
+}</pre>
+<p>A case is handled by the body of the <strong>first</strong> route whose condition holds; if none holds, by the default body. A specification may contain at most one <code>jurisdiction</code> block. Conditions use facts, the element <code>involves BODY</code> (Section 9.3), <code>true</code>, <code>not</code>, <code>and</code>, <code>or</code> and parentheses. Severity cannot be used in routes.</p>
+<div class="figlabel">Listing 9.1 Jurisdiction</div>
+<pre>fact at_event     "The incident happened at, or around, a project event"
+fact minor_online "A minor infraction confined to one online space"
+fact escalated    "A party asked for the Conduct Working Group to take the case"
+
+jurisdiction {
+  route when involves cwg and involves council =&gt; mediator
+  route when involves cwg =&gt; council
+  route when at_event and not escalated and not involves events =&gt; events
+  route when minor_online and not escalated and not involves moderators =&gt; moderators
+  default cwg
+}</pre>
+
+<h2>9.3 Body-level conflicts: <code>involves</code></h2>
+<p>For every body <code>B</code>, the condition <code>involves B</code> means that <code>B</code> cannot act impartially <em>as a body</em>, because too many of its members are parties to the case or must recuse. A conflict of a single member is handled by recusal and is covered by invariant <code>I5</code> (Section 7.3). It is not modelled with <code>involves</code>.</p>
+
+<h2>9.4 Deciding bodies and appeals</h2>
+<p>When a tier or the prescription is <code>decided_by handler</code>, the deciding body of a case is the body that has jurisdiction over it. The set of possible deciders of such a tier is the set of all bodies that some case is routed to. Invariant <code>I4</code> then requires an appeal for each of these deciders, which is normally provided by appeal paths (Section 7.4). <code>decided_by handler</code> requires a <code>jurisdiction</code> block.</p>
+
+<h2>9.5 Guarantees</h2>
+<p>Invariant <code>I12</code> is checked over every combination of facts and <code>involves</code> conditions:</p>
+<ul>
+  <li><strong>Totality.</strong> Every case has a handling body. Without a default, a case that matches no route is reported.</li>
+  <li><strong>No judge in their own case.</strong> No case for which <code>involves B</code> holds is routed to <code>B</code>. External bodies are exempt.</li>
+  <li><strong>Reachability.</strong> A route that never applies, because earlier routes catch every case it covers, is reported as a warning.</li>
+</ul>
+<p>The working-group manual lists the routes in order, defines each fact, and states the guarantees that hold. A guarantee is omitted if it has been waived (Section 11.3).</p>
+<p>The number of facts plus bodies must not exceed 16. The Lean certificate includes the <code>I12</code> theorems if this number does not exceed 12 (Appendix C).</p>
+
+<h1 id="s10">10. Automated agents and AI tools</h1>
+<p>A specification can state who is accountable for automated agents (bots, scripts and AI assistants that act in project spaces), how the use of AI tools affects responses, and what each response means for an agent.</p>
+
+<h2>10.1 Actors and accountability</h2>
+<pre>actor ID "TITLE" accountable
+actor ID "TITLE" { answerable ACTOR; text "DESCRIPTION" }</pre>
+<p>An actor is a kind of participant. An accountable actor (a person or an organisation) answers for its own behaviour. Any other actor must be answerable through another actor. An actor cannot be both accountable and answerable through another.</p>
+<div class="figlabel">Listing 10.1 Actors</div>
+<pre>actor person "Person" accountable
+actor organization "Organisation" accountable
+actor agent "Automated agent" {
+  answerable operator
+  text "A bot, script or AI agent acting in project spaces."
+}
+actor operator "Agent operator" { answerable person }</pre>
+<p>Invariant <code>I13</code> requires that the chain of <code>answerable</code> links from every actor ends at an accountable actor. A chain that ends elsewhere is an <code>I13</code> error. A chain that returns to an actor already visited is an <code>I6</code> error, because no one would be accountable.</p>
+
+<h2>10.2 Neutral factors</h2>
+<pre>factor ai_assisted neutral "The behavior was produced with an AI tool or carried out through an automated agent"</pre>
+<p>Invariant <code>I14</code> requires that switching a neutral factor on or off never changes the prescribed response, for any incident. A rule that mentions a neutral factor in a way that changes the outcome is reported with a witness:</p>
+<pre>error [I14] neutral factor 'ai_assisted' changes the response: severity 1, repeated gets 'warn'
+  without it but 'note' with it</pre>
+<p><code>I14</code> cannot be waived. Used together with <code>I13</code>, it states that using an AI tool is neither an excuse nor an aggravating circumstance: whoever answers for a contribution is responsible for it. A community that wants AI use to aggravate the response should declare an ordinary factor instead; <code>I3</code> then ensures that it never decreases the response.</p>
+
+<h2>10.3 Responses for agents</h2>
+<p>If the specification declares at least one actor that is not accountable, invariant <code>I15</code> requires every punitive tier to state, with <code>agent_action</code>, what the response means for an agent's account (for example: paused, rate-limited, tokens revoked, blocked). The response itself is addressed to the accountable actor.</p>
+
+<h2>10.4 Related behaviours and lint G9</h2>
+<p>Restricted behaviours concerning AI and agents should carry the tag <code>ai</code>. Lint <code>G9</code> reports a specification that declares neither a non-accountable actor nor a restricted behaviour tagged <code>ai</code>. Typical behaviours are the submission of unreviewed AI output, undisclosed automation, and automated flooding.</p>
+<p>The Code of Conduct contains a section “Automated Agents and AI Tools” that lists the actors and their chains of accountability, the neutral factors, and the related behaviours. The enforcement guide prints each tier's <code>agent_action</code>.</p>
+
+<h1 id="s11">11. Profiles, strictness and waivers</h1>
+
+<h2>11.1 Profiles</h2>
+<p>The project attribute <code>profile</code> selects how lints are reported:</p>
+<table>
+  <caption>Table 11.1 Profiles</caption>
+  <tr><th>Profile</th><th>Lints (<code>G1</code>–<code>G9</code>, appeal independence, channel confidentiality)</th></tr>
+  <tr><td><code>basic</code> (default)</td><td>Reported as warnings.</td></tr>
+  <tr><td><code>gold</code></td><td>Reported as errors.</td></tr>
+</table>
+
+<h2>11.2 Strict mode</h2>
+<p>The option <code>--strict</code> of <code>check</code> and <code>build</code> turns every warning into an error, including warnings that are not lints (for example, a step with no deadline, or an unreachable tier).</p>
+
+<h2>11.3 Waivers</h2>
+<pre>waive CODE [for SUBJECT] "REASON"</pre>
+<p>A waiver records that the specification deliberately lacks a property. It is intended for specifications that model an existing code, which may have no appeal process or no stated quorum. Only diagnostics that report incompleteness can be waived. Diagnostics that report a contradiction cannot.</p>
+<table>
+  <caption>Table 11.2 Waivable codes</caption>
+  <tr><th>Waivable</th><th>Not waivable</th></tr>
+  <tr><td class="wrap"><code>I4</code> <code>I5</code> <code>I7</code> <code>I9</code> <code>I11</code> <code>I12</code> <code>I13</code> <code>I15</code> <code>G1</code>–<code>G9</code></td>
+      <td class="wrap"><code>I1</code> <code>I2</code> <code>I3</code> <code>I6</code> <code>I8</code> <code>I10</code> <code>I14</code></td></tr>
+</table>
+<p>Without <code>for</code>, a waiver applies to every diagnostic with the given code. With <code>for SUBJECT</code>, it applies only to diagnostics about that subject. The subject is the identifier of the entity concerned:</p>
+<table>
+  <caption>Table 11.3 Waiver subjects</caption>
+  <tr><th>Code</th><th>Subject</th></tr>
+  <tr><td><code>I4</code>, <code>I15</code>, <code>G1</code></td><td>tier</td></tr>
+  <tr><td><code>I5</code>, <code>I11</code></td><td>body</td></tr>
+  <tr><td><code>I9</code></td><td>channel</td></tr>
+  <tr><td><code>I12</code></td><td>body (conflict of interest); the totality diagnostic has no subject</td></tr>
+  <tr><td><code>I13</code></td><td>actor</td></tr>
+  <tr><td><code>G7</code></td><td>process</td></tr>
+  <tr><td><code>I7</code>, <code>G2</code>–<code>G6</code>, <code>G8</code>, <code>G9</code></td><td>none (waive without <code>for</code>)</td></tr>
+</table>
+<p>A waived diagnostic has the level <em>waived</em>. It is still printed, together with its reason. Waivers have the following effects on the outputs:</p>
+<ul>
+  <li>The working-group manual contains a section “Known Gaps” that lists every waiver with its reason.</li>
+  <li>Statements in the documents that depend on a waived property are omitted (for example, “No appeal is ever heard by the body that made the decision under appeal”).</li>
+  <li>The Lean certificate omits the claims concerned.</li>
+  <li>The Akoma Ntoso model records the waivers.</li>
+</ul>
+<p>A waiver that matches no diagnostic produces the warning <code>W</code>, so that waivers do not outlive the gaps they describe. Waiving a code that cannot be waived is an elaboration error.</p>
+<div class="figlabel">Listing 11.1 Waivers in a model of an existing code</div>
+<pre>waive I5 for board "The sources state no size or quorum for the board's handling of conduct cases."
+waive I4 "Reconsideration by the board has no stated time limit."
+waive G5 "No transparency reporting is published."</pre>
+
+<h2>11.4 Modelling an existing code of conduct</h2>
+<p>When a specification models a code of conduct published by another organisation:</p>
+<ol>
+  <li>set the project attribute <code>note</code> to a notice that the documents are an unofficial model, and list the documents used with <code>source</code>;</li>
+  <li>paraphrase texts rather than copying them, and respect the licence of the original;</li>
+  <li>record each property that the original lacks with a waiver whose reason quotes or summarises the original;</li>
+  <li>record differing statements of the same deadline with <code>per</code>;</li>
+  <li>where the original leaves severity to judgement, omit <code>severity</code> from behaviours.</li>
+</ol>
+<p>The directory <code>examples/industry</code> contains models built in this way.</p>
+
+<h1 id="s12">12. Federations</h1>
+<p>Codes of conduct are often nested. A project may be hosted by a foundation, which may in turn belong to an umbrella organisation. Each level has its own code and its own bodies. The composition checker verifies that a specification agrees with the specifications above it about who handles each case and which appeals exist.</p>
+
+<h2>12.1 Declaring a federation</h2>
+<pre>federation NAME "PATH" {
+  as PARENT_BODY | as none
+  map CHILD_ITEM =&gt; PARENT_ITEM
+  ...
+  assume [not] PARENT_FACT
+  ...
+}</pre>
+<p>The declaration is placed in the child specification. <code>PATH</code> is the parent specification, relative to the child's file. The elements have the following meaning:</p>
+<table>
+  <caption>Table 12.1 Federation elements</caption>
+  <tr><th>Element</th><th>Meaning</th></tr>
+  <tr><td><code>as PARENT_BODY</code></td><td>The child as a whole plays this body of the parent (for example, the parent's “project responders”).</td></tr>
+  <tr><td><code>as none</code></td><td>The parent's documents do not name the child.</td></tr>
+  <tr><td><code>map A =&gt; B</code></td><td>The child's fact or body <code>A</code> corresponds to the parent's fact or body <code>B</code>. For bodies, <code>involves A</code> corresponds to <code>involves B</code>. Several child items may map to one parent item; the parent item then holds if any of them holds.</td></tr>
+  <tr><td><code>assume [not] F</code></td><td>The parent fact <code>F</code> is true (or false) for every case that originates in the child.</td></tr>
+</table>
+<p>Both specifications must have a <code>jurisdiction</code> block. A parent may itself declare a federation; the declarations then form a <em>chain</em>.</p>
+<div class="figlabel">Listing 12.1 A project within its foundation</div>
+<pre>federation cncf "cncf.coco" {
+  as project
+  map cocc =&gt; project
+  map cncf_cocc =&gt; cocc
+  map lf =&gt; lf
+  map multi_project =&gt; multi_project
+  map cncf_event =&gt; lf_event
+  assume project_team
+}</pre>
+
+<h2>12.2 Pairwise agreement</h2>
+<p>For each pair of child and parent, the checker enumerates <em>joint cases</em>. A joint case assigns a value to every case variable of the child and to every parent variable that is neither mapped nor assumed. Parent variables of the latter kind are <em>free</em>: the child's documents say nothing about them, so agreement must hold for both of their values.</p>
+<p>For each joint case, the child's handler is projected into the parent's vocabulary: a non-external child body becomes the <code>as</code> body, and a mapped external body becomes its image. The projection is compared with the parent's handler:</p>
+<table>
+  <caption>Table 12.2 Pairwise verdicts</caption>
+  <tr><th>Situation</th><th>Verdict</th><th>Code</th></tr>
+  <tr><td>Both name the same handler, or the child keeps the case and the parent names no handler</td><td>agree</td><td>&mdash;</td></tr>
+  <tr><td>The child hands the case to a parent body that is not external, and the parent routes it elsewhere</td><td>forward (the receiving body applies the parent's rules)</td><td>&mdash;</td></tr>
+  <tr><td>The child keeps the case by an explicit route; the parent assigns it elsewhere</td><td>conflict</td><td><code>F1</code> error</td></tr>
+  <tr><td>The child keeps the case by its default route; the parent assigns it elsewhere</td><td>gap: the child does not state the transfer</td><td><code>F2</code> warning</td></tr>
+  <tr><td>The child hands the case off; the parent says the child must keep it</td><td>conflict (the case would be returned)</td><td><code>F1</code> error</td></tr>
+  <tr><td>The child sends the case to a body the parent does not know</td><td>conflict (the case leaves the federation)</td><td><code>F1</code> error</td></tr>
+  <tr><td>The child hands the case to an external parent body to which the parent does not route it</td><td>conflict</td><td><code>F1</code> error</td></tr>
+  <tr><td>The child hands the case to the parent, whose documents name no handler</td><td>gap in the parent</td><td><code>F4</code> warning</td></tr>
+</table>
+<p>Findings are grouped by the child route that causes them. Each finding is reported with a minimal example case: the combination with the fewest true variables.</p>
+<p>In addition, for every appeal path in the parent that starts at the <code>as</code> body, the child should grant the same appeal for its punitive decisions. If it states none, <code>F3</code> is reported as a warning; if it names a different body or a different window, <code>F3</code> is an error.</p>
+
+<h2>12.3 Chains</h2>
+<p>For a chain of more than one federation, the checker also follows every case that originates in the first specification through its hand-offs. At each level the case is translated into that level's vocabulary, with that level's unknown facts left free, and routed. A case is <em>resolved</em> when it reaches a non-external body, or an external body of the top level. Otherwise it ends in one of the outcomes below:</p>
+<table>
+  <caption>Table 12.3 Chain outcomes</caption>
+  <tr><th>Outcome</th><th>Meaning</th><th>Code</th></tr>
+  <tr><td>bounce</td><td>The next level sends the case back to the level below.</td><td><code>C1</code> error</td></tr>
+  <tr><td>unaccepted</td><td>The case is handed to a body whose own specification names no handler for it.</td><td><code>C2</code> warning</td></tr>
+  <tr><td>escapes</td><td>The case is handed to an external body that the next level does not know.</td><td><code>C3</code> error</td></tr>
+</table>
+<p>Errors in the binding itself, such as a missing parent file, an unknown body in a <code>map</code>, or a cycle of federation declarations, are reported as <code>F0</code>.</p>
+
+<h2>12.4 Running the composition checker</h2>
+<pre>python3 -m cococ compose examples/industry/kubernetes.coco --md report.md --lean Composition</pre>
+<p>The command checks every edge reachable from the given specification and every chain. It prints the findings and a summary line per edge and per chain:</p>
+<pre>examples/industry/kubernetes.coco within cncf: DISAGREE — 4096 joint cases (1216 agree, 448 forwarded);
+  1 conflict(s), 3 gap(s)
+examples/industry/cncf.coco within lf: DISAGREE — 4096 joint cases (3072 agree, 0 forwarded);
+  1 conflict(s), 4 gap(s)
+chain kubernetes.coco -&gt; cncf.coco -&gt; linux-foundation.coco: 16384 joint cases, 7296 resolved;
+  1 conflict(s), 3 gap(s)</pre>
+<p>The exit status is 1 if any error was found. <code>--md</code> writes a Markdown report with the mapping, the case counts and all findings. <code>--lean</code> writes Lean certificates (Section 16.4). The number of joint variables is limited to 20 for checking and to 14 for certificates (Appendix C).</p>
+
+<!-- ================================================================== PART III -->
+<div class="part">Part III. Reference</div>
+
+<h1 id="s13">13. Command reference</h1>
+
+<h2>13.1 General</h2>
+<pre>cococ [-h] [--version] COMMAND [OPTIONS] ...</pre>
+<p><code>cococ</code> is invoked as <code>python3 -m cococ</code> from the root of the source tree, or through <code>dev.sh</code>. Diagnostics are written to standard error and summaries to standard output. Every diagnostic line has the form described in Section 14.1.</p>
+<table>
+  <caption>Table 13.1 Exit status</caption>
+  <tr><th>Status</th><th>Meaning</th></tr>
+  <tr><td>0</td><td>Success: no errors; documents written; no drift; certificate checked.</td></tr>
+  <tr><td>1</td><td>The specification has errors; a validation failed; drift was found; a federation has conflicts.</td></tr>
+  <tr><td>2</td><td>Invalid arguments (for example, a severity outside the scale); <code>compose</code> on a specification without a federation; a composition certificate failed in Lean.</td></tr>
+  <tr><td>other</td><td><code>lean --run</code> returns the exit status of <code>lean</code>.</td></tr>
+</table>
+
+<h2>13.2 <code>check</code></h2>
+<pre>cococ check SPEC [--z3] [--strict] [--json]</pre>
+<p>Parses the specification, resolves references, and decides every invariant and lint. The summary line has the form:</p>
+<pre>SPEC: consistent — E error(s), W warning(s)[, N documented gap(s) waived]
+SPEC: INCONSISTENT — E error(s), W warning(s)</pre>
+<table>
+  <caption>Table 13.2 Options of <code>check</code></caption>
+  <tr><th>Option</th><th>Effect</th></tr>
+  <tr><td><code>--z3</code></td><td>Re-checks invariants <code>I2</code>, <code>I3</code> and <code>I8</code> with Z3 and compares the results (Section 16.2). Requires the <code>z3-solver</code> package.</td></tr>
+  <tr><td><code>--strict</code></td><td>Treats warnings as errors.</td></tr>
+  <tr><td><code>--json</code></td><td>Prints one JSON object instead of human-readable output: <code>ok</code> (Boolean), <code>diagnostics</code> (list), <code>model_sha256</code>. Each diagnostic has the fields <code>code</code>, <code>level</code>, <code>message</code>, <code>line</code>, <code>related</code>, <code>witness</code>, <code>subject</code> and <code>waiver</code>.</td></tr>
+</table>
+
+<h2>13.3 <code>explain</code></h2>
+<pre>cococ explain SPEC --severity N [--factor F] ...</pre>
+<p>Computes the prescribed response for one incident and lists the rules that apply. Rules whose tier equals the result are marked <code>&lt;- decisive</code>. If the resulting tier has an appeal attribute, the appeal is shown. The command works whenever the specification parses, even if invariants fail, so it can be used to investigate a failed check. The exit status is 2 if the severity is outside the scale or a factor is unknown.</p>
+<pre>$ python3 -m cococ explain examples/acme.coco --severity 3 --factor repeated --factor pattern
+incident: severity 3; factors: repeated, pattern
+minimum response: Suspension [suspension, rank 3]
+  base: correction
+  line 165: when severity &gt;= 2 =&gt; warning
+  line 166: when severity &gt;= 3 =&gt; limited
+  line 167: when repeated =&gt; warning
+  line 168: when (severity &gt;= 2 and repeated) =&gt; limited
+  line 169: when (severity &gt;= 3 and repeated) =&gt; suspension   &lt;- decisive
+  line 170: when (severity &gt;= 3 and pattern) =&gt; suspension   &lt;- decisive
+appeal: Independent Appeals Panel, within 30 days</pre>
+
+<h2>13.4 <code>build</code></h2>
+<pre>cococ build SPEC -o DIR [--lean] [--akn] [--z3] [--strict]</pre>
+<p>Checks the specification and, if there are no errors, writes the suite to <code>DIR</code> (Table 3.1). The directory is created if necessary; existing files with the same names are overwritten. <code>--lean</code> adds <code>Certificate.lean</code>; <code>--akn</code> adds <code>akn.xml</code> (the project must have an <code>effective</code> date). <code>--z3</code> and <code>--strict</code> act as for <code>check</code>. If the specification has errors, nothing is written and the exit status is 1.</p>
+
+<h2>13.5 <code>lean</code></h2>
+<pre>cococ lean SPEC -o FILE [--run]</pre>
+<p>Writes the Lean certificate for a specification without errors. With <code>--run</code>, the command runs <code>lean</code> (from the search path, or <code>~/.elan/bin/lean</code>) on the file and prints <code>lean: certificate CHECKED</code> or <code>lean: certificate FAILED</code>. A certificate is not written for a specification with errors.</p>
+
+<h2>13.6 <code>akn</code></h2>
+<pre>cococ akn SPEC -o FILE [--validate] [--schema XSD]</pre>
+<p>Writes the Akoma Ntoso export. With <code>--validate</code>, the file is validated against the OASIS Akoma Ntoso 3.0 schema (by default <code>schemas/akomantoso30.xsd</code> in the source tree; <code>--schema</code> selects another file), and every <code>refersTo</code> and internal link is checked to resolve. Validation uses <code>lxml</code> if available and <code>xmllint</code> otherwise. The output ends with:</p>
+<pre>Akoma Ntoso 3.0 schema: VALID
+references and links: all resolve</pre>
+
+<h2>13.7 <code>verify</code></h2>
+<pre>cococ verify SPEC DIR</pre>
+<p>Regenerates the suite in memory and compares it byte for byte with the files in <code>DIR</code>. <code>akn.xml</code> is included in the comparison if it exists in <code>DIR</code>. <code>Certificate.lean</code> is not compared; check it with <code>lean</code>. Each file is reported as <code>ok</code>, <code>DRIFTED</code> or <code>MISSING</code>, followed by <code>no drift</code> or the number of files out of sync. The exit status is 1 if any file differs.</p>
+
+<h2>13.8 <code>compose</code></h2>
+<pre>cococ compose SPEC [--md FILE] [--lean STEM] [--run]</pre>
+<p>Checks the specification against every federation reachable from it (Chapter 12). With <code>--lean</code>, a certificate is written for each edge as <code>STEM_CHILD_FEDERATION.lean</code> and for each chain as <code>STEM_chain_IDS.lean</code>. If there is a single edge and no chain, the certificate is written to exactly the given name. With <code>--run</code>, each certificate is checked with <code>lean</code>.</p>
+
+<h1 id="s14">14. Diagnostics reference</h1>
+
+<h2>14.1 Format</h2>
+<pre>FILE[:LINE]: LEVEL [CODE] MESSAGE
+    waived: REASON
+    involved lines: N, M, ...</pre>
+<p>The second and third lines appear only when applicable. Diagnostics that concern the whole specification have no line number.</p>
+<table>
+  <caption>Table 14.1 Levels</caption>
+  <tr><th>Level</th><th>Effect</th></tr>
+  <tr><td><code>error</code></td><td>The specification is rejected: no documents, certificate or export are produced.</td></tr>
+  <tr><td><code>warning</code></td><td>Reported; does not prevent output. An error under <code>--strict</code>.</td></tr>
+  <tr><td><code>info</code></td><td>Information only.</td></tr>
+  <tr><td><code>waived</code></td><td>A diagnostic covered by a waiver. Reported with the waiver's reason.</td></tr>
+</table>
+
+<h2>14.2 Invariants</h2>
+<table>
+  <caption>Table 14.2 Invariant diagnostics</caption>
+  <tr><th>Code</th><th>Property</th><th>Typical messages</th><th>Waivable</th><th>Remedy</th></tr>
+  <tr><td><code>I1</code></td><td>Behaviours are either encouraged or restricted</td><td>declared both encouraged and restricted; encouraged behavior carries a severity/min_tier</td><td>No</td><td>Remove the duplicate; remove severity from encouraged behaviours.</td></tr>
+  <tr><td><code>I2</code></td><td>Coverage and floors</td><td>severity outside the scale; must be met with at least …; no restricted behaviors</td><td>No</td><td>Correct the severity or floor, or add a rule.</td></tr>
+  <tr><td><code>I3</code></td><td>Monotonicity</td><td>ladder not monotone (with counterexample); info: monotone only semantically</td><td>No</td><td>Remove <code>not</code> and upper bounds from conditions; add rules for the worse case.</td></tr>
+  <tr><td><code>I4</code></td><td>Appeals</td><td>no deciding body; no appeal path; appeals go to the deciding body itself; no filing window; appeal body not independent</td><td>Yes</td><td>Add <code>appeal</code> attributes or appeal paths with a window to a different, independent body.</td></tr>
+  <tr><td><code>I5</code></td><td>Quorum and recusal</td><td>no members; states no quorum; quorum must be in 1..N; cannot reach quorum if one member recuses; not drawn from roles (warning)</td><td>Yes</td><td>Add members or alternates, or lower the quorum.</td></tr>
+  <tr><td><code>I6</code></td><td>Acyclicity</td><td>escalation cycle; answerability cycle</td><td>No</td><td>Break the cycle.</td></tr>
+  <tr><td><code>I7</code></td><td>Scope</td><td>no scope is covered; scope not closed under representation</td><td>Yes</td><td>Add a covered scope of kind <code>representation</code>.</td></tr>
+  <tr><td><code>I8</code></td><td>Deadlines</td><td>process has no steps; first step cannot carry constraints; deadlines contradict each other (with the conflicting clauses); step has no deadline (warning); sources disagree (warning)</td><td>No</td><td>Relax a deadline or a waiting period; add a <code>within</code> constraint.</td></tr>
+  <tr><td><code>I9</code></td><td>Reporting channels</td><td>no reporting channel; no handling body; not bound to a process; no confidentiality guarantee (lint); handler is not the process owner (warning)</td><td>Yes</td><td>Complete the channel.</td></tr>
+  <tr><td><code>I10</code></td><td>Ladder</td><td>no tiers; tiers share a rank; durations decrease; permanent tier below a non-permanent one; no base tier; implications admit no incident; tier unreachable (warning); ranks do not start at 0 (warning)</td><td>No</td><td>Correct ranks and durations; add rules that reach every tier.</td></tr>
+  <tr><td><code>I11</code></td><td>Capture resistance</td><td>members sharing an employer can form a quorum; self-perpetuating appointment (warning)</td><td>Yes</td><td>Lower <code>max_per_employer</code> below the quorum.</td></tr>
+  <tr><td><code>I12</code></td><td>Jurisdiction</td><td>a case has no handling body; case routed to a body involved in it; route never applies (warning)</td><td>Yes</td><td>Add a default or a route; add a route for the conflicted case.</td></tr>
+  <tr><td><code>I13</code></td><td>Accountability</td><td>actor is not accountable and no accountable actor answers for it</td><td>Yes</td><td>Add <code>answerable</code> links that end at an accountable actor.</td></tr>
+  <tr><td><code>I14</code></td><td>Neutral factors</td><td>neutral factor changes the response (with witness)</td><td>No</td><td>Remove the neutral factor from conditions.</td></tr>
+  <tr><td><code>I15</code></td><td>Agent responses</td><td>tier does not say what it means for an automated agent</td><td>Yes</td><td>Add <code>agent_action</code> to punitive tiers.</td></tr>
+</table>
+
+<h2>14.3 Lints</h2>
+<table>
+  <caption>Table 14.3 Best-practice lints (warnings under <code>basic</code>, errors under <code>gold</code>)</caption>
+  <tr><th>Code</th><th>Reported when</th><th>Remedy</th></tr>
+  <tr><td><code>G1</code></td><td>A tier states no <code>repair</code>.</td><td>Add a repair text.</td></tr>
+  <tr><td><code>G2</code></td><td>No clause is tagged <code>anti_retaliation</code>.</td><td>Add an anti-retaliation clause.</td></tr>
+  <tr><td><code>G3</code></td><td>No clause is tagged <code>false_reports</code>.</td><td>Add a clause on bad-faith reports.</td></tr>
+  <tr><td><code>G4</code></td><td>No clause is tagged <code>confidentiality</code>.</td><td>Add a confidentiality clause.</td></tr>
+  <tr><td><code>G5</code></td><td>No transparency reporting, or reports not anonymised.</td><td>Add a <code>transparency</code> block with <code>anonymized</code>.</td></tr>
+  <tr><td><code>G6</code></td><td>No restricted behaviour tagged <code>digital_safety</code>.</td><td>Add digital-safety behaviours (doxxing, impersonation, brigading).</td></tr>
+  <tr><td><code>G7</code></td><td>A process states no deadline for its first response.</td><td>Add <code>within</code> to the second step.</td></tr>
+  <tr><td><code>G8</code></td><td>No values are declared.</td><td>Add <code>value</code> declarations.</td></tr>
+  <tr><td><code>G9</code></td><td>Neither a non-accountable actor nor a restricted behaviour tagged <code>ai</code>.</td><td>Add actors and AI-related behaviours (Chapter 10).</td></tr>
+</table>
+
+<h2>14.4 Other diagnostics</h2>
+<table>
+  <caption>Table 14.4 Other diagnostic codes</caption>
+  <tr><th>Code</th><th>Level</th><th>Meaning</th></tr>
+  <tr><td><code>E</code></td><td>error</td><td>Syntax or elaboration error: unknown keyword or attribute, wrong number of arguments, unknown reference, duplicate identifier, invalid value.</td></tr>
+  <tr><td><code>W</code></td><td>warning</td><td>A waiver matches no diagnostic.</td></tr>
+  <tr><td><code>Z</code></td><td>info / error</td><td>Result of the Z3 cross-check: agreement (info) or disagreement with the reference checker (error).</td></tr>
+  <tr><td><code>F0</code></td><td>error</td><td>A federation cannot be bound: missing parent file, unknown mapped item, missing jurisdiction, cycle of federations, too many joint variables.</td></tr>
+  <tr><td><code>F1</code>–<code>F4</code></td><td>see Table 12.2</td><td>Pairwise composition findings.</td></tr>
+  <tr><td><code>C1</code>–<code>C3</code></td><td>see Table 12.3</td><td>Chain findings.</td></tr>
+</table>
+
+<h2>14.5 Common elaboration errors</h2>
+<table>
+  <caption>Table 14.5 Common elaboration errors</caption>
+  <tr><th>Message</th><th>Cause</th></tr>
+  <tr><td>'members' takes 1 argument(s), got 3 (missing ';' or newline?)</td><td>Two attributes on one line without a semicolon.</td></tr>
+  <tr><td>exactly one 'project' declaration is required</td><td>The project declaration is missing or repeated.</td></tr>
+  <tr><td>unknown body 'X' (similarly role, tier, factor, step, process)</td><td>A reference to an undeclared identifier, often a spelling mistake.</td></tr>
+  <tr><td>duplicate behavior 'X' (first declared on line N)</td><td>The identifier is already used in the same name space.</td></tr>
+  <tr><td>expected 'when &lt;condition&gt; =&gt; &lt;tier&gt;'</td><td>A malformed rule, for example a missing arrow.</td></tr>
+  <tr><td>unknown factor 'X' in condition</td><td>A rule mentions an undeclared factor.</td></tr>
+  <tr><td>hour durations must be whole days (multiples of 24h)</td><td>A <code>within</code> deadline such as <code>36h</code>.</td></tr>
+  <tr><td>'X' cannot be waived: only completeness gaps (...) can be</td><td>A waiver for a contradiction code.</td></tr>
+  <tr><td>'decided_by handler' needs a 'jurisdiction' block</td><td><code>handler</code> without jurisdiction.</td></tr>
+  <tr><td>neutral factor 'X' cannot imply other factors</td><td>A neutral factor with <code>implies</code>.</td></tr>
+  <tr><td>jurisdiction ranges over N case variables (facts + bodies); at most 16 are supported</td><td>Too many facts and bodies.</td></tr>
+</table>
+
+<h1 id="s15">15. Generated artefacts</h1>
+
+<h2>15.1 Documents</h2>
+<p>All documents are Markdown. Each begins with a comment line that names the generator, the project and the first 16 hexadecimal digits of the model hash, followed by the title and a line with the version and effective date. If the project has a <code>note</code>, every document begins with a “Notice” section. Sections that have nothing to show are omitted.</p>
+<table>
+  <caption>Table 15.1 Sections of the generated documents</caption>
+  <tr><th>Document</th><th>Sections</th></tr>
+  <tr><td><code>CODE_OF_CONDUCT.md</code></td><td>Our Pledge; Our Values; Encouraged Behaviors; Restricted Behaviors (with anchors <code>behavior-ID</code> and examples); Scope; Reporting an Issue (each channel with its first-response time); Addressing and Repairing Harm; Automated Agents and AI Tools; clauses marked <code>code</code>; Attribution; Sources.</td></tr>
+  <tr><td><code>ENFORCEMENT.md</code></td><td>The Response Ladder (table and one subsection per tier: response, duration, repair, reintegration, consultation, automated agents, appeal); How a Response Is Chosen (scale, factors, rules in words, decision table); Typical Severity of Restricted Behaviors; clauses marked <code>enforcement</code>.</td></tr>
+  <tr><td><code>REPORTING.md</code></td><td>Where to Report; one section per process (table of steps with the responsible body and the latest, and where applicable earliest, day; the commitments they follow from); clauses marked <code>reporting</code>.</td></tr>
+  <tr><td><code>WORKING_GROUP_MANUAL.md</code></td><td>Decision-Making Bodies (members, appointment, decision rule, quorum and recusal, independence, escalation); Jurisdiction; Escalation; Authority by Response; Response Deadlines; Transparency; clauses marked <code>manual</code>; Known Gaps.</td></tr>
+  <tr><td><code>TRANSPARENCY_REPORT_TEMPLATE.md</code></td><td>About This Report; Reports Received (per channel); Responses (per tier); Reports by Category (per behaviour tag); Timeliness (per deadline); Narrative.</td></tr>
+</table>
+<p>Statements of fact in the documents (deadlines, quorums, deciding bodies, appeal rights, the decision table) are computed from the model. Statements that describe a guarantee, such as “Machine-checked: every case has exactly one handling body”, are printed only if the guarantee holds and has not been waived.</p>
+
+<h2>15.2 <code>model.json</code></h2>
+<p>The canonical JSON form of the model: every declaration with its attributes, without source line numbers, with sorted keys. The <em>model hash</em> is the SHA-256 digest of this text. It does not change when comments or layout change, and it changes when any rule, deadline or text changes.</p>
+
+<h2>15.3 <code>manifest.json</code></h2>
+<table>
+  <caption>Table 15.2 Manifest fields</caption>
+  <tr><th>Field</th><th>Content</th></tr>
+  <tr><td><code>generator</code></td><td>Name and version of the generator.</td></tr>
+  <tr><td><code>project</code>, <code>version</code></td><td>Project identifier and code-of-conduct version.</td></tr>
+  <tr><td><code>model_sha256</code></td><td>Model hash (Section 15.2).</td></tr>
+  <tr><td><code>source_sha256</code></td><td>SHA-256 of the specification file as read.</td></tr>
+  <tr><td><code>documents</code></td><td>SHA-256 of every generated file except the manifest.</td></tr>
+  <tr><td><code>pinned_prose</code></td><td>For every free text (clauses, tier texts, behaviour texts, pledge): kind, identifier, a 12-digit hash and, for clauses, the documents it appears in.</td></tr>
+</table>
+
+<h2>15.4 <code>akn.xml</code></h2>
+<p>The Akoma Ntoso export is a single <code>documentCollection</code> named <code>codeOfConductSuite</code> in the namespace <code>http://docs.oasis-open.org/legaldocml/ns/akn/3.0</code>. It contains one component <code>doc</code> per document, with the names <code>codeOfConduct</code>, <code>enforcement</code>, <code>reportingGuide</code>, <code>workingGroupManual</code> and <code>transparencyReportTemplate</code>.</p>
+<table>
+  <caption>Table 15.3 Structure of the Akoma Ntoso export</caption>
+  <tr><th>Part</th><th>Content</th></tr>
+  <tr><td>Identification</td><td>FRBR Work <code>/akn/COUNTRY/documentCollection/EFFECTIVE/PROJECT-code-of-conduct</code>; Expression adds <code>/LANGUAGE@VERSION</code>; components add <code>/!NAME</code>.</td></tr>
+  <tr><td>References</td><td>One TLC entry per model entity, with identifiers <code>org_BODY</code>, <code>role_ROLE</code>, <code>tier_TIER</code>, <code>beh_BEHAVIOR</code>, <code>fac_FACTOR</code>, <code>scope_SCOPE</code>, <code>clause_CLAUSE</code>, <code>proc_PROCESS</code>, the project <code>prj_PROJECT</code>, the generator <code>cococ</code>, and the quantity concepts <code>qty_deadline</code>, <code>qty_duration</code>, <code>qty_window</code> and <code>qty_commitment</code>.</td></tr>
+  <tr><td>Body</td><td><code>section</code> and <code>subsection</code> elements with <code>num</code>, <code>heading</code>, <code>content</code> or <code>intro</code>. Element identifiers have the form <code>COMPONENT__sec_ANCHOR</code>.</td></tr>
+  <tr><td>Inline semantics</td><td><code>organization</code>, <code>role</code> and <code>concept</code> with <code>refersTo</code>; <code>quantity</code> with <code>refersTo</code> and an ISO 8601 <code>normalized</code> duration (for example <code>P28D</code>); <code>ref</code> for links, including links between components.</td></tr>
+  <tr><td>Proprietary</td><td>The model in the namespace <code>urn:cococ:0.1</code>: severity, factors, actors, bodies, scopes, behaviours, tiers, prescription rules, processes with derived bounds, channels, facts, jurisdiction routes, appeal paths, and the invariants that hold or are waived.</td></tr>
+</table>
+
+<h2>15.5 <code>Certificate.lean</code></h2>
+<p>The certificate is a self-contained Lean 4 file that uses only the core library. It restates the model as Lean definitions in the namespace <code>CoCo.Generated.PROJECT</code> and states the verified properties as theorems.</p>
+<table>
+  <caption>Table 15.4 Theorems in a certificate</caption>
+  <tr><th>Theorem</th><th>Statement</th></tr>
+  <tr><td><code>I1_partition</code></td><td>No behaviour is both encouraged and restricted.</td></tr>
+  <tr><td><code>I2_coverage</code></td><td>Every assessed restricted behaviour is on the scale and meets its floor.</td></tr>
+  <tr><td><code>I3_monotone</code></td><td>For every pair of incidents, the worse one receives at least the same rank.</td></tr>
+  <tr><td><code>I10_reachable_TIER</code></td><td>A witness incident is prescribed this tier.</td></tr>
+  <tr><td><code>I4_appeal</code></td><td>Every required (tier, decider) pair has an appeal, to a different body, with a positive window.</td></tr>
+  <tr><td><code>I5_quorum</code></td><td>Every checked body's quorum is attainable after one recusal.</td></tr>
+  <tr><td><code>I12_total</code>, <code>I12_not_judge_in_own_case_BODY</code></td><td>Jurisdiction is total, and no body handles a case in which it is conflicted (if the number of case variables is at most 12).</td></tr>
+  <tr><td><code>I6_escalation_acyclic</code></td><td>Escalation strictly increases a level witness.</td></tr>
+  <tr><td><code>I14_neutral_FACTOR</code></td><td>The neutral factor never changes the prescribed rank.</td></tr>
+  <tr><td><code>I13_accountable</code></td><td>Every checked actor reaches an accountable actor.</td></tr>
+  <tr><td><code>Process_P.I8_feasible</code></td><td>A witness schedule satisfies every constraint of process <code>P</code>.</td></tr>
+  <tr><td><code>Process_P.deadline_STEP</code></td><td>In every admissible schedule, the step occurs no later than the stated day.</td></tr>
+  <tr><td><code>path_bound</code>, <code>bound_of_path</code></td><td>General lemmas, proved by induction, used by the deadline theorems.</td></tr>
+</table>
+
+<h1 id="s16">16. Verification and trust</h1>
+
+<h2>16.1 The reference checker</h2>
+<p>Every invariant ranges over finite sets or over a system of difference constraints, so each is decided exactly by the reference checker in <code>check.py</code>. Monotonicity is checked over all incidents (all pairs when factors have implications). Jurisdiction is checked over all combinations of case variables. Deadlines are checked with the Bellman–Ford algorithm, which also yields the conflicting clauses and the derived bounds. The checker uses only the Python standard library.</p>
+
+<h2>16.2 Z3 cross-check</h2>
+<p>With <code>--z3</code>, invariants <code>I2</code>, <code>I3</code> and <code>I8</code> are encoded independently for the Z3 SMT solver. The result is compared with the reference checker. Agreement is reported as an informational <code>Z</code> diagnostic, and disagreement as a <code>Z</code> error. For deadline conflicts, Z3 reports an unsat core: a minimal set of conflicting clauses.</p>
+
+<h2>16.3 Lean certificates</h2>
+<p>A certificate restates the model in Lean 4 and proves the properties listed in Table 15.4. Finite properties are proved by <code>decide</code>, which evaluates them in the Lean kernel. Deadline bounds are proved by a general lemma applied to a path of constraints. Escalation acyclicity and accountability are proved with rank witnesses supplied by the generator. To check a certificate:</p>
+<pre>lean Certificate.lean</pre>
+<p>The command produces no output and exits with status 0 if every theorem is accepted. The approach is <em>translation validation</em>: each specification receives its own proof, rather than the generator being proved correct once. Trust is therefore limited to the Lean kernel and to the correspondence between the certificate and the specification. The certificate mirrors the specification line by line so that this correspondence can be reviewed. Changing any definition or claim in a certificate so that it no longer holds causes <code>lean</code> to fail.</p>
+<p>The following properties are decided by the checker but not restated in the certificate: <code>I7</code>, <code>I9</code>, <code>I11</code>, <code>I15</code>, the ordering conditions of <code>I10</code>, the warnings of <code>I8</code>, and the lints. Properties that have been waived are omitted from the certificate.</p>
+
+<h2>16.4 Composition certificates</h2>
+<p>When two specifications disagree, the statement “the specifications agree” is false. A composition certificate instead proves that the reported findings are exactly the disagreements:</p>
+<ul>
+  <li><code>composition_complete</code>: for every joint case, the verdict is <em>agree</em> or <em>forward</em>, or the case's signature (verdict, child handler and route line, parent handler and route line) is in the list of findings;</li>
+  <li><code>finding_K_occurs</code>: each listed signature is produced by its example case;</li>
+  <li><code>appeal_TIER_BODY</code>: the exact status of each appeal right the parent grants.</li>
+</ul>
+<p>A chain certificate proves <code>chain_complete</code> (every case resolves, or its outcome and hand-off path are listed) and <code>chain_finding_K_occurs</code>. If two specifications agree completely, the finding list is empty, and the completeness theorem states the agreement.</p>
+
+<h1 id="s17">17. Workflows</h1>
+
+<h2>17.1 Maintaining a code of conduct in a repository</h2>
+<p>The recommended layout keeps the specification and its generated suite in one directory, because the documents link to each other by relative file name:</p>
+<pre>conduct/
+  PROJECT.coco                  the specification (edited by hand)
+  CODE_OF_CONDUCT.md ...        generated; do not edit
+  Certificate.lean  akn.xml  model.json  manifest.json
+CODE_OF_CONDUCT.md              short pointer to conduct/ (for repository hosting services)</pre>
+<p>The Coconauthor source tree uses this layout for its own code of conduct and provides two make targets:</p>
+<table>
+  <caption>Table 17.1 Make targets for a project's code of conduct</caption>
+  <tr><th>Target</th><th>Action</th></tr>
+  <tr><td><code>make conduct</code></td><td>Checks the specification strictly, regenerates the suite with certificate and export, checks the certificate, and validates the export.</td></tr>
+  <tr><td><code>make conduct-check</code></td><td>Changes nothing. Checks the specification strictly, verifies that the committed suite matches it, and checks the committed certificate.</td></tr>
+</table>
+
+<h2>17.2 Changing the code of conduct</h2>
+<ol>
+  <li>Edit the specification.</li>
+  <li>Run <code>cococ check --strict</code> and correct any errors.</li>
+  <li>Use <code>cococ explain</code> to confirm the responses to typical incidents.</li>
+  <li>Regenerate the suite (<code>make conduct</code>).</li>
+  <li>Review the change in the specification together with the change in the generated documents; the model hash in each document header identifies the version.</li>
+  <li>Obtain approval according to the project's amendment clause, and publish.</li>
+</ol>
+
+<h2>17.3 Continuous integration</h2>
+<p>A continuous-integration job should run the checks that do not modify files, so that a change to the specification without regenerated documents (or the reverse) is rejected. The following job definition is an example for a hosted CI service; adapt it to the service in use.</p>
+<pre>jobs:
+  code-of-conduct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m cococ check conduct/PROJECT.coco --strict
+      - run: python -m cococ verify conduct/PROJECT.coco conduct</pre>
+<p>Checking the Lean certificate in CI additionally requires installing Lean (for example with <code>bash setup.sh --lean</code>).</p>
+
+<h2>17.4 Troubleshooting</h2>
+<table>
+  <caption>Table 17.2 Troubleshooting</caption>
+  <tr><th>Symptom</th><th>Cause and remedy</th></tr>
+  <tr><td><code>No module named cococ</code></td><td>The command was run outside the source tree. Run it from the root, or set <code>PYTHONPATH</code>.</td></tr>
+  <tr><td><code>z3 is not installed</code></td><td>Install the optional component (<code>bash setup.sh --z3</code>) or omit <code>--z3</code>.</td></tr>
+  <tr><td><code>validation needs lxml or xmllint</code></td><td>Install <code>lxml</code> or <code>xmllint</code>.</td></tr>
+  <tr><td><code>Akoma Ntoso export needs the project's 'effective' date</code></td><td>Add <code>effective</code> to the project.</td></tr>
+  <tr><td><code>verify</code> reports <code>DRIFTED</code></td><td>A generated file was edited by hand, or the specification changed without regeneration. Regenerate; move any intended change into the specification.</td></tr>
+  <tr><td>A Lean certificate takes long to check</td><td>Theorems over many case variables or factors grow exponentially. Reduce the number of facts or factors; the limits are listed in Appendix C.</td></tr>
+  <tr><td>A tier is reported unreachable</td><td>No incident is prescribed it. Add a rule, or remove the tier.</td></tr>
+  <tr><td>A route is reported as never applying</td><td>Earlier routes cover all its cases. Reorder the routes or narrow the earlier conditions.</td></tr>
+</table>
+
+<!-- ================================================================== APPENDICES -->
+<div class="part">Appendices</div>
+
+<h1 id="appA">Appendix A. Grammar</h1>
+<p>The grammar is given in an extended Backus–Naur form. Terminals are in quotes. <code>{ x }</code> denotes repetition, <code>[ x ]</code> denotes an optional element. Statement separators (newline or <code>;</code>) are omitted for readability.</p>
+<h2>A.1 Generic structure</h2>
+<pre>file        = { statement } ;
+statement   = IDENT { argument } [ "{" { statement } "}" ] ;
+argument    = IDENT | STRING | NUMBER | DECIMAL | DATE | RANGE | DURATION
+            | OPERATOR | "=&gt;" | "(" | ")" | list ;
+list        = "[" { token [ "," ] } "]" ;</pre>
+<h2>A.2 Declarations</h2>
+<pre>version     = "coco" DECIMAL ;
+project     = "project" IDENT [ STRING ] "{" { project_attr } "}" ;
+pledge      = "pledge" STRING ;
+value       = "value" IDENT STRING STRING ;
+severity    = "severity" RANGE [ "{" { "level" NUMBER STRING } "}" ] ;
+factor      = "factor" IDENT [ "neutral" ] STRING [ "implies" ( IDENT | list ) ] ;
+fact        = "fact" IDENT STRING ;
+role        = "role" IDENT STRING ;
+body        = "body" IDENT [ STRING ] "{" { body_attr } "}" ;
+scope       = "scope" IDENT [ kind ] [ "covered" | "excluded" ] STRING ;
+kind        = "online" | "event" | "representation" | "private" | "other" ;
+behavior    = "behavior" IDENT ( "encouraged" | "restricted" )
+              [ "severity" NUMBER ] [ "min_tier" IDENT ] [ "tags" list ] STRING
+              [ "{" { "example" STRING } "}" ] ;
+tier        = "tier" IDENT "rank" NUMBER [ STRING ] "{" { tier_attr } "}" ;
+prescribe   = "prescribe" "{" [ "base" IDENT ] [ "decided_by" IDENT ]
+              { "when" condition "=&gt;" IDENT } "}" ;
+appeal_path = "appeal" "from" IDENT "to" IDENT [ "within" DURATION ] [ STRING ] ;
+process     = "process" IDENT [ STRING ] "{" [ "owner" IDENT ]
+              { "step" IDENT [ STRING ] [ "by" IDENT ] [ "{" { constraint } "}" ] } "}" ;
+constraint  = "within" DURATION "of" IDENT [ "per" STRING ]
+            | "after" IDENT
+            | "not_before" DURATION "after" IDENT [ "per" STRING ] ;
+channel     = "channel" IDENT [ STRING ] "{" { channel_attr } "}" ;
+clause      = "clause" IDENT STRING [ "tags" list ] [ "in" list ] STRING ;
+transparency= "transparency" "{" { transparency_attr } "}" ;
+jurisdiction= "jurisdiction" "{" { "route" "when" condition "=&gt;" IDENT } [ "default" IDENT ] "}" ;
+actor       = "actor" IDENT STRING [ "accountable" ] [ "{" { actor_attr } "}" ] ;
+waiver      = "waive" IDENT [ "for" IDENT ] STRING ;
+federation  = "federation" IDENT STRING "{" ( "as" IDENT ) { "map" IDENT "=&gt;" IDENT }
+              { "assume" [ "not" ] IDENT } "}" ;</pre>
+<h2>A.3 Conditions</h2>
+<pre>condition   = conjunction { "or" conjunction } ;
+conjunction = unary { "and" unary } ;
+unary       = "not" unary | "(" condition ")" | "true"
+            | "severity" OPERATOR NUMBER          (prescription rules only)
+            | "involves" IDENT                    (jurisdiction routes only)
+            | IDENT ;                             (factor, or fact in routes)</pre>
+
+<h1 id="appB">Appendix B. Statement and attribute index</h1>
+<table>
+  <caption>Table B.1 Top-level statements</caption>
+  <tr><th>Statement</th><th>Purpose</th><th>Section</th></tr>
+  <tr><td><code>coco</code></td><td>Language version</td><td>4.6</td></tr>
+  <tr><td><code>project</code></td><td>Project and global settings</td><td>5.1</td></tr>
+  <tr><td><code>pledge</code></td><td>Pledge text</td><td>5.2</td></tr>
+  <tr><td><code>value</code></td><td>One value</td><td>5.3</td></tr>
+  <tr><td><code>scope</code></td><td>Where the code applies</td><td>5.4</td></tr>
+  <tr><td><code>behavior</code></td><td>Encouraged or restricted behaviour</td><td>5.5</td></tr>
+  <tr><td><code>clause</code></td><td>Free-text section</td><td>5.6</td></tr>
+  <tr><td><code>severity</code></td><td>Severity scale</td><td>6.1</td></tr>
+  <tr><td><code>factor</code></td><td>Aggravating or neutral circumstance</td><td>6.2, 10.2</td></tr>
+  <tr><td><code>tier</code></td><td>Step of the response ladder</td><td>6.3</td></tr>
+  <tr><td><code>prescribe</code></td><td>Rules that select a response</td><td>6.4</td></tr>
+  <tr><td><code>role</code></td><td>Group from which bodies draw members</td><td>7.1</td></tr>
+  <tr><td><code>body</code></td><td>Deciding or appeal body</td><td>7.2</td></tr>
+  <tr><td><code>appeal</code></td><td>Appeal path between bodies</td><td>7.4</td></tr>
+  <tr><td><code>process</code></td><td>Procedure with deadlines</td><td>8.1</td></tr>
+  <tr><td><code>channel</code></td><td>Reporting channel</td><td>8.5</td></tr>
+  <tr><td><code>transparency</code></td><td>Transparency reporting</td><td>8.7</td></tr>
+  <tr><td><code>fact</code></td><td>Case property for jurisdiction</td><td>9.1</td></tr>
+  <tr><td><code>jurisdiction</code></td><td>Routing of cases to bodies</td><td>9.2</td></tr>
+  <tr><td><code>actor</code></td><td>Kind of participant; accountability</td><td>10.1</td></tr>
+  <tr><td><code>waive</code></td><td>Recorded gap</td><td>11.3</td></tr>
+  <tr><td><code>federation</code></td><td>Link to a parent specification</td><td>12.1</td></tr>
+</table>
+<table>
+  <caption>Table B.2 Attributes inside blocks</caption>
+  <tr><th>Block</th><th>Attributes</th></tr>
+  <tr><td><code>project</code></td><td class="wrap"><code>version</code>, <code>effective</code>, <code>contact</code>, <code>lineage</code>, <code>url</code>, <code>profile</code>, <code>country</code>, <code>language</code>, <code>note</code>, <code>source</code></td></tr>
+  <tr><td><code>body</code></td><td class="wrap"><code>members</code>, <code>quorum</code>, <code>alternates</code>, <code>drawn_from</code>, <code>decision</code>, <code>appointed_by</code>, <code>term</code>, <code>max_per_employer</code>, <code>escalates_to</code>, <code>external</code>, <code>text</code></td></tr>
+  <tr><td><code>tier</code></td><td class="wrap"><code>duration</code>, <code>action</code>, <code>repair</code>, <code>reintegration</code>, <code>appeal</code>, <code>decided_by</code>, <code>consult</code>, <code>agent_action</code></td></tr>
+  <tr><td><code>prescribe</code></td><td class="wrap"><code>base</code>, <code>decided_by</code>, <code>when</code></td></tr>
+  <tr><td><code>process</code></td><td class="wrap"><code>owner</code>, <code>step</code> (with <code>within</code>, <code>after</code>, <code>not_before</code>)</td></tr>
+  <tr><td><code>channel</code></td><td class="wrap"><code>address</code>, <code>handled_by</code>, <code>process</code>, <code>confidential</code>, <code>anonymous</code></td></tr>
+  <tr><td><code>transparency</code></td><td class="wrap"><code>cadence</code>, <code>publisher</code>, <code>anonymized</code>, <code>contents</code></td></tr>
+  <tr><td><code>jurisdiction</code></td><td class="wrap"><code>route</code>, <code>default</code></td></tr>
+  <tr><td><code>actor</code></td><td class="wrap"><code>answerable</code>, <code>accountable</code>, <code>text</code></td></tr>
+  <tr><td><code>federation</code></td><td class="wrap"><code>as</code>, <code>map</code>, <code>assume</code></td></tr>
+  <tr><td><code>severity</code></td><td class="wrap"><code>level</code></td></tr>
+  <tr><td><code>behavior</code></td><td class="wrap"><code>example</code></td></tr>
+</table>
+
+<h1 id="appC">Appendix C. Limits</h1>
+<table>
+  <caption>Table C.1 Limits</caption>
+  <tr><th>Quantity</th><th>Limit</th><th>Reason</th></tr>
+  <tr><td>Case variables in a jurisdiction (facts + bodies)</td><td>16</td><td>Exhaustive checking of 2<sup>n</sup> cases.</td></tr>
+  <tr><td>Case variables for the <code>I12</code> theorems in a certificate</td><td>12</td><td>Kernel evaluation time; above the limit, the certificate omits <code>I12</code> and the reference checker remains authoritative.</td></tr>
+  <tr><td>Joint variables in a composition or chain</td><td>20</td><td>Exhaustive checking.</td></tr>
+  <tr><td>Joint variables in a composition or chain certificate</td><td>14</td><td>Kernel evaluation time.</td></tr>
+  <tr><td>Factors</td><td>no fixed limit</td><td>The incident space doubles with each factor; checking and the monotonicity theorem grow accordingly.</td></tr>
+  <tr><td>Business-day calendar</td><td>weekends only</td><td>Public holidays are not modelled.</td></tr>
+  <tr><td>Authority of a body over specific tiers</td><td>not expressible</td><td>A restriction such as “moderators may impose at most Limited Activities” can only be stated in the body's text.</td></tr>
+</table>
+
+<h1 id="appD">Appendix D. Glossary</h1>
+<dl>
+  <dt>Accountable actor</dt><dd>An actor that answers for its own behaviour, such as a person or an organisation.</dd>
+  <dt>Appeal path</dt><dd>A declaration that decisions of one body may be appealed to another.</dd>
+  <dt>Body</dt><dd>A group that decides cases or hears appeals.</dd>
+  <dt>Certificate</dt><dd>A Lean 4 file that restates a model and proves properties of it.</dd>
+  <dt>Chain</dt><dd>A sequence of federations, such as project, foundation and umbrella organisation.</dd>
+  <dt>Channel</dt><dd>A means of reporting, bound to a handling body and a process.</dd>
+  <dt>Clause</dt><dd>A section of free text printed in selected documents.</dd>
+  <dt>Decider</dt><dd>The body that decides a response in a given case.</dd>
+  <dt>Drift</dt><dd>A difference between published documents and the documents generated from the specification.</dd>
+  <dt>External body</dt><dd>A body outside the community's own governance, exempt from composition checks.</dd>
+  <dt>Fact</dt><dd>A yes-or-no property of a case used for jurisdiction.</dd>
+  <dt>Factor</dt><dd>A yes-or-no circumstance of an incident used by the prescription.</dd>
+  <dt>Federation</dt><dd>The relation between a specification and the specification of a body above it.</dd>
+  <dt>Floor</dt><dd>The minimum response for a first, non-aggravated occurrence of a behaviour (<code>min_tier</code>).</dd>
+  <dt>Incident</dt><dd>An assessed case: a severity level and a set of factors.</dd>
+  <dt>Invariant</dt><dd>A property that a valid specification must satisfy.</dd>
+  <dt>Joint case</dt><dd>In composition, an assignment of values to the child's case variables and the parent's free variables.</dd>
+  <dt>Jurisdiction</dt><dd>The assignment of every case to one handling body.</dd>
+  <dt>Lint</dt><dd>A best-practice check.</dd>
+  <dt>Model hash</dt><dd>SHA-256 digest of the canonical JSON form of a model.</dd>
+  <dt>Monotone</dt><dd>Never assigning a lighter response to a worse incident.</dd>
+  <dt>Neutral factor</dt><dd>A circumstance that must never change the response.</dd>
+  <dt>Positive condition</dt><dd>A rule condition without negation and with severity bounded only from below.</dd>
+  <dt>Prescription</dt><dd>The function from incidents to minimum tiers.</dd>
+  <dt>Punitive tier</dt><dd>A tier with rank greater than 0.</dd>
+  <dt>Quorum</dt><dd>The number of members a body needs to decide.</dd>
+  <dt>Suite</dt><dd>The set of documents generated from a specification.</dd>
+  <dt>Tier</dt><dd>One step of the response ladder.</dd>
+  <dt>Translation validation</dt><dd>Proving each output of a translator correct, instead of proving the translator correct once.</dd>
+  <dt>Waiver</dt><dd>A recorded, reasoned statement that a specification lacks a property.</dd>
+</dl>
+</body>
+</html>

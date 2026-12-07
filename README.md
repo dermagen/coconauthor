@@ -28,6 +28,8 @@ You write **one** specification in the small Coconauthor language. `cococ` then:
 
 New here? Start with the illustrated introduction,
 [*The Code of Codes of Conduct*](docs/cococ.html) (also as [PDF](docs/cococ.pdf)).
+For a complete description of the language and the tool, see the
+[User Manual](docs/manual.html) (also as [PDF](docs/manual.pdf)).
 The theory is in [docs/FORMAL_BASIS.md](docs/FORMAL_BASIS.md).
 
 **This project's own [Code of Conduct](CODE_OF_CONDUCT.md) is written in
@@ -80,6 +82,7 @@ tests/            unittest suite (Z3 and Lean tests are skipped if the tools are
 docs/
   FORMAL_BASIS.md   the mathematics, with proofs
   COVERAGE.md       the real-world models and what checking them found
+  manual.html       the user manual (and manual.pdf)
   cococ.html        the illustrated introduction (and cococ.pdf)
   book/             its source; `python3 docs/book/build_book.py` rebuilds cococ.html
 setup.sh          environment setup without sudo (venv + z3/lxml, elan + Lean)
