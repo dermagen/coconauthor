@@ -1,0 +1,284 @@
+{
+  "generator": "cococ 0.1.0",
+  "project": "coconauthor",
+  "version": "1.0.0",
+  "model_sha256": "5bfe94ec5c812c57daf5de8a3a3f8372ab421a0ab67c6cd966d7262295d7e81d",
+  "source_sha256": "60bd22f7d97ef599c2ce2007ab0797bed35c438b15938806a618dca25730be62",
+  "documents": {
+    "CODE_OF_CONDUCT.md": "92f8ae8b4dc420f8c3a4e04a684d5cc5f1c85894fdf944b148c03fa13c8a0941",
+    "ENFORCEMENT.md": "1fa22b4cf1879da0dddab8a6d2c2b48affb1f10d8ef2721bc0fd62d8363a3832",
+    "REPORTING.md": "15f7380c81fa55b73a8297e3142e22b2911bce6fb2b90a0af6e60014d98fd539",
+    "TRANSPARENCY_REPORT_TEMPLATE.md": "28a84470315dbe804b541f87445aa9f5a00b4c0cd35309216d350f64c1fa5d9c",
+    "WORKING_GROUP_MANUAL.md": "7b9153a324d10bc44c955a73591d25ef47ec6926bbf8317612f4962d3aff5674",
+    "akn.xml": "abe517c1cfc9522dd6bf7381dda2a2cec20efcdcb0bf220f264fbcf70ffe9025",
+    "model.json": "f2fad28c3eb6e74559cd693452bb011237ffe109a842b62a1c55b691ad8092be"
+  },
+  "pinned_prose": [
+    {
+      "kind": "clause",
+      "id": "no_retaliation",
+      "sha": "8eb52b458cd2",
+      "documents": [
+        "CODE_OF_CONDUCT.md",
+        "REPORTING.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "bad_faith",
+      "sha": "37e2fe4ec1a2",
+      "documents": [
+        "CODE_OF_CONDUCT.md",
+        "REPORTING.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "confidentiality",
+      "sha": "1649d614b852",
+      "documents": [
+        "REPORTING.md",
+        "WORKING_GROUP_MANUAL.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "conflicts",
+      "sha": "ce79334d3ef7",
+      "documents": [
+        "WORKING_GROUP_MANUAL.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "emergency",
+      "sha": "09d4942b2ee8",
+      "documents": [
+        "REPORTING.md",
+        "WORKING_GROUP_MANUAL.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "ai",
+      "sha": "f86d9b9c70c0",
+      "documents": [
+        "CODE_OF_CONDUCT.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "accessibility",
+      "sha": "68d8d890df47",
+      "documents": [
+        "REPORTING.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "records",
+      "sha": "5a97d407d24a",
+      "documents": [
+        "WORKING_GROUP_MANUAL.md"
+      ]
+    },
+    {
+      "kind": "clause",
+      "id": "amendments",
+      "sha": "eb65904c67e3",
+      "documents": [
+        "WORKING_GROUP_MANUAL.md"
+      ]
+    },
+    {
+      "kind": "tier.action",
+      "id": "correction",
+      "sha": "975961c9bec2"
+    },
+    {
+      "kind": "tier.repair",
+      "id": "correction",
+      "sha": "524df1122d20"
+    },
+    {
+      "kind": "tier.action",
+      "id": "warning",
+      "sha": "eaafbbea31d3"
+    },
+    {
+      "kind": "tier.repair",
+      "id": "warning",
+      "sha": "1867effd05ed"
+    },
+    {
+      "kind": "tier.action",
+      "id": "limited",
+      "sha": "0aa75df30397"
+    },
+    {
+      "kind": "tier.repair",
+      "id": "limited",
+      "sha": "5ee5960b6957"
+    },
+    {
+      "kind": "tier.reintegration",
+      "id": "limited",
+      "sha": "a15894cd3f86"
+    },
+    {
+      "kind": "tier.action",
+      "id": "suspension",
+      "sha": "5dcd2c00829d"
+    },
+    {
+      "kind": "tier.repair",
+      "id": "suspension",
+      "sha": "0d35f07b1c79"
+    },
+    {
+      "kind": "tier.reintegration",
+      "id": "suspension",
+      "sha": "a631df198c78"
+    },
+    {
+      "kind": "tier.action",
+      "id": "ban",
+      "sha": "77b554e90d30"
+    },
+    {
+      "kind": "tier.repair",
+      "id": "ban",
+      "sha": "b4f8ad90b5fb"
+    },
+    {
+      "kind": "tier.reintegration",
+      "id": "ban",
+      "sha": "264c1baa9c25"
+    },
+    {
+      "kind": "behavior",
+      "id": "kindness",
+      "sha": "64a95725983e"
+    },
+    {
+      "kind": "behavior",
+      "id": "ideas",
+      "sha": "67154c4f82b5"
+    },
+    {
+      "kind": "behavior",
+      "id": "feedback",
+      "sha": "d779426c0e5a"
+    },
+    {
+      "kind": "behavior",
+      "id": "ownership",
+      "sha": "5723e762c8f3"
+    },
+    {
+      "kind": "behavior",
+      "id": "inclusion",
+      "sha": "88c029757fd1"
+    },
+    {
+      "kind": "behavior",
+      "id": "credit",
+      "sha": "1dddb50787bb"
+    },
+    {
+      "kind": "behavior",
+      "id": "harassment",
+      "sha": "65141e6f78e1"
+    },
+    {
+      "kind": "behavior",
+      "id": "personal_attacks",
+      "sha": "2ef1580e8f70"
+    },
+    {
+      "kind": "behavior",
+      "id": "discrimination",
+      "sha": "4abb9e31d5f7"
+    },
+    {
+      "kind": "behavior",
+      "id": "sexual_attention",
+      "sha": "e063741768e8"
+    },
+    {
+      "kind": "behavior",
+      "id": "threats",
+      "sha": "ca93c15ddecb"
+    },
+    {
+      "kind": "behavior",
+      "id": "doxxing",
+      "sha": "f894ceb5373c"
+    },
+    {
+      "kind": "behavior",
+      "id": "impersonation",
+      "sha": "d1836dc83897"
+    },
+    {
+      "kind": "behavior",
+      "id": "brigading",
+      "sha": "1c93f400d4e3"
+    },
+    {
+      "kind": "behavior",
+      "id": "recording",
+      "sha": "65d9bebe5867"
+    },
+    {
+      "kind": "behavior",
+      "id": "misleading_identity",
+      "sha": "a01f2e11f832"
+    },
+    {
+      "kind": "behavior",
+      "id": "uncredited",
+      "sha": "62ddf16d4273"
+    },
+    {
+      "kind": "behavior",
+      "id": "spam",
+      "sha": "81cb90655092"
+    },
+    {
+      "kind": "behavior",
+      "id": "amplification",
+      "sha": "f5cfe2481358"
+    },
+    {
+      "kind": "behavior",
+      "id": "unreviewed_ai",
+      "sha": "d60d7230bad5"
+    },
+    {
+      "kind": "behavior",
+      "id": "undisclosed_agent",
+      "sha": "d733573b9eb7"
+    },
+    {
+      "kind": "behavior",
+      "id": "agent_flooding",
+      "sha": "b5cc47a92286"
+    },
+    {
+      "kind": "behavior",
+      "id": "retaliation",
+      "sha": "0a81d688d514"
+    },
+    {
+      "kind": "behavior",
+      "id": "bad_faith",
+      "sha": "72fec969f320"
+    },
+    {
+      "kind": "pledge",
+      "id": "pledge",
+      "sha": "27530a775371"
+    }
+  ]
+}

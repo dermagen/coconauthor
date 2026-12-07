@@ -121,15 +121,13 @@ def _duration(t) -> str:
     return _qty_days(t.duration_days, concept="duration") if t.duration_days is not None else "—"
 
 
-def _first_response(sp: Spec) -> int | None:
-    best = None
-    for p in sp.processes:
-        if len(p.steps) > 1:
-            res = solve_timing(p)
-            ub = res.upper.get(p.steps[1].id) if res.feasible else None
-            if ub is not None:
-                best = ub if best is None else min(best, ub)
-    return best
+def _first_response_of(sp: Spec, pid: str | None) -> int | None:
+    """Latest day of the first step after receipt, in the given process."""
+    p = sp.get("processes", pid) if pid else None
+    if p is None or len(p.steps) < 2:
+        return None
+    res = solve_timing(p)
+    return res.upper.get(p.steps[1].id) if res.feasible else None
 
 
 def _clauses(sp: Spec, doc: str) -> list[Section]:
@@ -175,13 +173,16 @@ def code_of_conduct(sp: Spec) -> Doc:
     if exc:
         blocks += [P("It does not apply to:"), UL(Item(s.text, refers=f"scope_{s.id}") for s in exc)]
     S.append(Section("Scope", id="scope", blocks=blocks))
-    chans = "; ".join(f"**{c.title}**" + (f" ({c.address})" if c.address else "") for c in sp.channels)
+    items = []
+    for c in sp.channels:
+        fr = _first_response_of(sp, c.process)
+        notes = ([f"first response within {_qty_days(fr)}"] if fr is not None else []) \
+            + (["anonymous reports accepted"] if c.anonymous else [])
+        items.append(Item(f"**{c.title}**" + (f": {c.address}" if c.address else "")
+                          + (f" ({'; '.join(notes)})" if notes else "") + ".", id=f"report-{c.id}"))
     blocks = [P("If you experience or witness behavior that goes against this Code of Conduct, you can report it "
-                f"through: {chans}.")]
-    fr = _first_response(sp)
-    if fr is not None:
-        blocks.append(P(f"You will receive a first response within {_qty_days(fr)}. "
-                        f"The full procedure, including deadlines and confidentiality, is in {_link('reporting')}."))
+                "through any of these channels:"), UL(items),
+              P(f"The full procedure, including deadlines and confidentiality, is in {_link('reporting')}.")]
     S.append(Section("Reporting an Issue", id="reporting", blocks=blocks))
     S.append(Section("Addressing and Repairing Harm", id="repair", blocks=[
         P("When this Code of Conduct is broken, our response aims first at stopping the harm and repairing it, "
@@ -291,7 +292,10 @@ def enforcement(sp: Spec) -> Doc:
     bl.append(UL([f"By default: {_tier(base, True)}."] +
                  [Item(f"When {_cond_text(sp, r.cond)}: at least {_tier(sp.tier(r.tier), True)}.", id=f"rule-{r.line}")
                   for r in sp.prescription.rules]))
-    bl.append(P("The complete decision table (derived from the rules above):"))
+    neutral = [f.id.replace("_", " ") for f in sp.factors if f.neutral]
+    bl.append(P("The complete decision table (derived from the rules above):"
+                + (f" *{', '.join(neutral)}* is left out, because it never changes the response (machine-checked)."
+                   if neutral else "")))
     bl.append(_decision_table(sp))
     bl.append(P("This mapping is *monotone*: a more severe incident, or one with additional aggravating "
                 "circumstances, never results in a lighter response. This property is machine-checked."))
@@ -330,18 +334,33 @@ def _cond_text(sp: Spec, e) -> str:
 
 
 def _decision_table(sp: Spec):
-    fids = sp.factor_ids
-    combos = [tuple(v[f] for f in fids) for v in sp.valuations()]   # only consistent combinations
+    """The prescription evaluated on every incident.  Neutral factors are left
+    out: invariant I14 proves they never change a response, so including them
+    would only duplicate rows.  Small tables put circumstances in columns;
+    larger ones put them in rows, with one column per severity level."""
+    neutral = {f.id for f in sp.factors if f.neutral}
+    fids = [f for f in sp.factor_ids if f not in neutral]
+    combos, seen = [], set()
+    for v in sp.valuations():                       # only consistent combinations
+        key = tuple(v[f] for f in fids)
+        if key not in seen and not any(v[n] for n in neutral):
+            seen.add(key)
+            combos.append(key)
+
+    def label(c):
+        return " + ".join(f.replace("_", " ") for f, on in zip(fids, c) if on) or "none"
+
+    def cell(s, c):
+        fl = {f: False for f in sp.factor_ids}
+        fl.update(zip(fids, c))
+        return _tier(sp.tier_of_rank(sp.prescribe(s, fl)[0]))
+
+    sevs = range(sp.sev_lo, sp.sev_hi + 1)
     if len(combos) <= 8:
-        head = ["Severity"] + [(" + ".join(f for f, on in zip(fids, c) if on) or "none") for c in combos]
-        rows = []
-        for s in range(sp.sev_lo, sp.sev_hi + 1):
-            rows.append([_sev_label(sp, s)] + [_tier(sp.tier_of_rank(sp.prescribe(s, dict(zip(fids, c)))[0]))
-                                               for c in combos])
-        return TABLE(head, rows)
-    rows = [[str(s), ", ".join(k for k, v in fl.items() if v) or "none", _tier(sp.tier_of_rank(sp.prescribe(s, fl)[0]))]
-            for s, fl in sp.incidents()]
-    return TABLE(["Severity", "Circumstances", "Minimum response"], rows)
+        head = ["Severity"] + [label(c) for c in combos]
+        return TABLE(head, [[_sev_label(sp, s)] + [cell(s, c) for c in combos] for s in sevs])
+    head = ["Circumstances"] + [f"Severity {s}" for s in sevs]
+    return TABLE(head, [[label(c)] + [cell(s, c) for s in sevs] for c in combos])
 
 
 def reporting(sp: Spec) -> Doc:
@@ -403,7 +422,7 @@ def manual(sp: Spec) -> Doc:
         if b.external:
             its.append("**External body:** outside this community's own governance.")
         if b.members:
-            its.append(f"**Members:** {b.members}" + (f" plus {b.alternates} alternates" if b.alternates else "")
+            its.append(f"**Members:** {b.members}" + (f" plus {b.alternates} alternate{'s' if b.alternates != 1 else ''}" if b.alternates else "")
                        + f", drawn from: {roles}.")
         if b.appointed_by:
             its.append(f"**Appointed by:** {_the_org(sp, b.appointed_by)}"
@@ -422,7 +441,7 @@ def manual(sp: Spec) -> Doc:
         elif not b.external:
             its.append("**Quorum:** not stated by the sources.")
         if b.max_per_employer is not None:
-            its.append(f"**Independence:** at most {b.max_per_employer} members may share an employer"
+            its.append(f"**Independence:** at most {b.max_per_employer} member{'s' if b.max_per_employer != 1 else ''} may share an employer"
                        + (", fewer than a quorum." if b.quorum and b.max_per_employer < b.quorum else "."))
         if b.escalates_to:
             its.append(f"**Escalation:** matters beyond its authority, or concerning its own members, "
@@ -568,7 +587,7 @@ def documents(sp: Spec) -> list[Doc]:
 
 def md_header(sp: Spec, title: str) -> list[str]:
     return [
-        f"<!-- Generated by cococ {__version__} from the {sp.project.id} Coconauthor specification. "
+        f"<!-- Generated by cococ {__version__} from the Coconauthor specification of {sp.project.id}. "
         f"model sha256:{sp.model_hash()[:16]}. DO NOT EDIT: change the .coco spec and rebuild. -->",
         "",
         f"# {sp.project.name} — {title}",

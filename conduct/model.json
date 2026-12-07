@@ -1,0 +1,1492 @@
+{
+ "actors": [
+  {
+   "accountable": true,
+   "answerable": null,
+   "id": "person",
+   "text": "",
+   "title": "Person"
+  },
+  {
+   "accountable": true,
+   "answerable": null,
+   "id": "organization",
+   "text": "",
+   "title": "Organisation"
+  },
+  {
+   "accountable": false,
+   "answerable": "operator",
+   "id": "agent",
+   "text": "A bot, script or AI agent acting in project spaces, including AI coding assistants that open issues, pull requests or comments.",
+   "title": "Automated agent"
+  },
+  {
+   "accountable": false,
+   "answerable": "person",
+   "id": "operator",
+   "text": "The account holder who runs or deploys the agent; where an organisation deploys it, the organisation's named contact in the project.",
+   "title": "Agent operator"
+  }
+ ],
+ "appeals": [
+  {
+   "frm": "moderators",
+   "grounds": "any party may ask the Conduct Working Group to review a moderator's decision",
+   "to": "cwg",
+   "window": {
+    "amount": 14,
+    "days": 14,
+    "unit": "d"
+   }
+  },
+  {
+   "frm": "events",
+   "grounds": "any party may ask the Conduct Working Group to review an event decision",
+   "to": "cwg",
+   "window": {
+    "amount": 14,
+    "days": 14,
+    "unit": "d"
+   }
+  },
+  {
+   "frm": "cwg",
+   "grounds": "any party directly involved may appeal; the Panel may confirm, change or overturn the decision",
+   "to": "appeals",
+   "window": {
+    "amount": 30,
+    "days": 30,
+    "unit": "d"
+   }
+  },
+  {
+   "frm": "council",
+   "grounds": "any party directly involved may appeal a Steering Council decision",
+   "to": "appeals",
+   "window": {
+    "amount": 30,
+    "days": 30,
+    "unit": "d"
+   }
+  }
+ ],
+ "behaviors": [
+  {
+   "examples": [],
+   "id": "kindness",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Be kind, and assume the person on the other side of the screen is doing their best."
+  },
+  {
+   "examples": [],
+   "id": "ideas",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Disagree with ideas, not with people, and leave room for other experiences and views."
+  },
+  {
+   "examples": [],
+   "id": "feedback",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Give criticism that helps, and take criticism without taking offence."
+  },
+  {
+   "examples": [],
+   "id": "ownership",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Own your mistakes: acknowledge them, make amends, and do better next time."
+  },
+  {
+   "examples": [],
+   "id": "inclusion",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Make room for newcomers, for people working in a second language, and for different ways of working."
+  },
+  {
+   "examples": [],
+   "id": "credit",
+   "min_tier": null,
+   "polarity": "encouraged",
+   "severity": null,
+   "tags": [],
+   "text": "Credit other people's work, and say when a contribution was made with the help of AI."
+  },
+  {
+   "examples": [],
+   "id": "harassment",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "interpersonal"
+   ],
+   "text": "Harassment: continuing to contact, follow or target someone after they have asked you to stop, or ignoring boundaries they have stated."
+  },
+  {
+   "examples": [],
+   "id": "personal_attacks",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "interpersonal"
+   ],
+   "text": "Personal attacks: insults, mockery or contempt aimed at a person or a group rather than at their work."
+  },
+  {
+   "examples": [],
+   "id": "discrimination",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "interpersonal"
+   ],
+   "text": "Discrimination: judging, excluding or belittling people because of who they are, or who they are assumed to be."
+  },
+  {
+   "examples": [],
+   "id": "sexual_attention",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "interpersonal"
+   ],
+   "text": "Unwanted sexual attention: sexual remarks, imagery or advances in project spaces."
+  },
+  {
+   "examples": [
+    "Telling someone in a review thread that they 'should be dealt with' offline."
+   ],
+   "id": "threats",
+   "min_tier": "suspension",
+   "polarity": "restricted",
+   "severity": 4,
+   "tags": [
+    "safety"
+   ],
+   "text": "Threats: threatening violence or harm, or encouraging someone to harm themselves."
+  },
+  {
+   "examples": [
+    "Posting a contributor's home address found through a people-search site."
+   ],
+   "id": "doxxing",
+   "min_tier": "suspension",
+   "polarity": "restricted",
+   "severity": 4,
+   "tags": [
+    "digital_safety",
+    "privacy"
+   ],
+   "text": "Doxxing: publishing private information about someone without their consent, including information compiled with data brokers or AI tools."
+  },
+  {
+   "examples": [],
+   "id": "impersonation",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "digital_safety"
+   ],
+   "text": "Deceptive impersonation: creating accounts, or synthetic or manipulated media, that present someone as saying or doing what they did not."
+  },
+  {
+   "examples": [],
+   "id": "brigading",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "digital_safety"
+   ],
+   "text": "Brigading: organising others to flood a person or space with hostile messages, reactions, reports or reviews."
+  },
+  {
+   "examples": [],
+   "id": "recording",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "privacy"
+   ],
+   "text": "Recording without consent: recording or photographing people at events, or in calls, after they have declined."
+  },
+  {
+   "examples": [],
+   "id": "misleading_identity",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "other_restriction"
+   ],
+   "text": "Misleading identity: pretending to be someone else, or misstating whom you represent, including to evade a sanction."
+  },
+  {
+   "examples": [],
+   "id": "uncredited",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 1,
+   "tags": [
+    "other_restriction"
+   ],
+   "text": "Uncredited work: passing off someone else's work, or AI-generated work, as your own."
+  },
+  {
+   "examples": [],
+   "id": "spam",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 1,
+   "tags": [
+    "other_restriction"
+   ],
+   "text": "Spam and advertising: posting commercial or self-promotional content that does not serve the project."
+  },
+  {
+   "examples": [],
+   "id": "amplification",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 1,
+   "tags": [
+    "other_restriction"
+   ],
+   "text": "Careless amplification: spreading claims you have not checked, or speaking for the project without authority."
+  },
+  {
+   "examples": [],
+   "id": "unreviewed_ai",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 1,
+   "tags": [
+    "ai",
+    "other_restriction"
+   ],
+   "text": "Unreviewed AI output: submitting AI-generated code, reports or comments that you have not reviewed and cannot vouch for."
+  },
+  {
+   "examples": [],
+   "id": "undisclosed_agent",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "ai",
+    "other_restriction"
+   ],
+   "text": "Undisclosed automation: running an automated agent in project spaces without identifying it as automated and naming its operator."
+  },
+  {
+   "examples": [],
+   "id": "agent_flooding",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "ai",
+    "digital_safety"
+   ],
+   "text": "Automated flooding: letting an agent open issues, pull requests or comments at a volume that burdens maintainers."
+  },
+  {
+   "examples": [],
+   "id": "retaliation",
+   "min_tier": "limited",
+   "polarity": "restricted",
+   "severity": 3,
+   "tags": [
+    "process"
+   ],
+   "text": "Retaliation: acting against someone because they reported a concern or helped an investigation."
+  },
+  {
+   "examples": [],
+   "id": "bad_faith",
+   "min_tier": null,
+   "polarity": "restricted",
+   "severity": 2,
+   "tags": [
+    "process"
+   ],
+   "text": "Bad-faith reporting: knowingly making false reports, or repeating reports already resolved in order to harass."
+  }
+ ],
+ "bodies": [
+  {
+   "alternates": 2,
+   "appointed_by": "cwg",
+   "decision": "majority",
+   "drawn_from": [
+    "moderator"
+   ],
+   "escalates_to": "cwg",
+   "external": false,
+   "id": "moderators",
+   "max_per_employer": null,
+   "members": 6,
+   "quorum": 1,
+   "term": {
+    "amount": 1,
+    "days": 365,
+    "unit": "y"
+   },
+   "text": "First responders in the project's online spaces. A single moderator may act on a minor, single-space infraction; anything heavier than Limited Activities, or any case a party disputes, goes to the Conduct Working Group.",
+   "title": "Moderation Team"
+  },
+  {
+   "alternates": 0,
+   "appointed_by": "cwg",
+   "decision": "consensus_then_majority",
+   "drawn_from": [
+    "organizer"
+   ],
+   "escalates_to": "cwg",
+   "external": false,
+   "id": "events",
+   "max_per_employer": null,
+   "members": 3,
+   "quorum": 2,
+   "term": null,
+   "text": "Formed for each project event, with at least one member on duty at all times while the event runs. Hands every report over to the Conduct Working Group after the event.",
+   "title": "Event Response Team"
+  },
+  {
+   "alternates": 2,
+   "appointed_by": "council",
+   "decision": "consensus_then_two_thirds",
+   "drawn_from": [
+    "contributor",
+    "maintainer"
+   ],
+   "escalates_to": "council",
+   "external": false,
+   "id": "cwg",
+   "max_per_employer": 2,
+   "members": 5,
+   "quorum": 3,
+   "term": {
+    "amount": 2,
+    "days": 730,
+    "unit": "y"
+   },
+   "text": "Receives reports, investigates, and decides responses. Terms are staggered so that at most three seats change in a year.",
+   "title": "Conduct Working Group"
+  },
+  {
+   "alternates": 0,
+   "appointed_by": null,
+   "decision": "consensus_then_majority",
+   "drawn_from": [
+    "steward"
+   ],
+   "escalates_to": null,
+   "external": false,
+   "id": "council",
+   "max_per_employer": 2,
+   "members": 5,
+   "quorum": 3,
+   "term": {
+    "amount": 2,
+    "days": 730,
+    "unit": "y"
+   },
+   "text": "Appoints the Conduct Working Group and the Appeals Panel, approves changes to this code, and handles reports that concern the Working Group.",
+   "title": "Steering Council"
+  },
+  {
+   "alternates": 1,
+   "appointed_by": "council",
+   "decision": "majority",
+   "drawn_from": [
+    "outsider"
+   ],
+   "escalates_to": "council",
+   "external": false,
+   "id": "appeals",
+   "max_per_employer": 1,
+   "members": 3,
+   "quorum": 2,
+   "term": {
+    "amount": 2,
+    "days": 730,
+    "unit": "y"
+   },
+   "text": "Hears appeals. Its members hold no other role in the project and are not employed by the same organisation as one another.",
+   "title": "Independent Appeals Panel"
+  },
+  {
+   "alternates": 0,
+   "appointed_by": null,
+   "decision": "",
+   "drawn_from": [],
+   "escalates_to": null,
+   "external": true,
+   "id": "mediator",
+   "max_per_employer": null,
+   "members": 0,
+   "quorum": null,
+   "term": null,
+   "text": "Engaged by the Appeals Panel when a case concerns both the Conduct Working Group and the Steering Council.",
+   "title": "External professional mediator"
+  }
+ ],
+ "channels": [
+  {
+   "address": "conduct@coconauthor.example",
+   "anonymous": false,
+   "confidential": true,
+   "handled_by": "cwg",
+   "id": "email",
+   "process": "report",
+   "title": "Email to the Conduct Working Group"
+  },
+  {
+   "address": "https://coconauthor.example/report",
+   "anonymous": true,
+   "confidential": true,
+   "handled_by": "cwg",
+   "id": "form",
+   "process": "report",
+   "title": "Anonymous report form"
+  },
+  {
+   "address": "council@coconauthor.example",
+   "anonymous": false,
+   "confidential": true,
+   "handled_by": "council",
+   "id": "council_email",
+   "process": "escalated",
+   "title": "Email to the Steering Council, for reports about Working Group members"
+  },
+  {
+   "address": "events@coconauthor.example",
+   "anonymous": false,
+   "confidential": true,
+   "handled_by": "events",
+   "id": "event_desk",
+   "process": "event_report",
+   "title": "Event help desk, or any member of the event team on duty"
+  },
+  {
+   "address": "built into each platform",
+   "anonymous": false,
+   "confidential": true,
+   "handled_by": "moderators",
+   "id": "flag",
+   "process": "moderation",
+   "title": "The report or flag function of each online space"
+  }
+ ],
+ "clauses": [
+  {
+   "docs": [
+    "code",
+    "reporting"
+   ],
+   "id": "no_retaliation",
+   "tags": [
+    "anti_retaliation"
+   ],
+   "text": "Nobody may be punished, excluded or pressured for reporting a concern in\ngood faith or for helping an investigation. Retaliation is itself a\nviolation, handled at least as Limited Activities.",
+   "title": "No Retaliation"
+  },
+  {
+   "docs": [
+    "code",
+    "reporting"
+   ],
+   "id": "bad_faith",
+   "tags": [
+    "false_reports"
+   ],
+   "text": "A report that turns out not to describe a violation is never held against\nthe person who made it in good faith. Knowingly false reports, and\nrepeating resolved reports in order to harass, are violations.",
+   "title": "Reports Made in Bad Faith"
+  },
+  {
+   "docs": [
+    "reporting",
+    "manual"
+   ],
+   "id": "confidentiality",
+   "tags": [
+    "confidentiality"
+   ],
+   "text": "Reports are seen only by members of the body handling them who have no\nconflict of interest. The reporter's identity is not shared with the\nreported person without the reporter's consent, unless the law requires it.\nAnonymous reports are accepted and investigated; we may be limited in what\nwe can do without a way to ask follow-up questions.",
+   "title": "Confidentiality"
+  },
+  {
+   "docs": [
+    "manual"
+   ],
+   "id": "conflicts",
+   "tags": [
+    "conflict_of_interest"
+   ],
+   "text": "A member who is a party to a case, is close to a party, shares an employer\nwith a party, or cannot otherwise be impartial declares it and steps aside.\nThe declaration is recorded before the investigation starts. A body that\ncannot act impartially as a whole hands the case on as set out under\nJurisdiction.",
+   "title": "Conflicts of Interest"
+  },
+  {
+   "docs": [
+    "reporting",
+    "manual"
+   ],
+   "id": "emergency",
+   "tags": [],
+   "text": "When harm is ongoing or someone's safety is at risk, any member of the\nConduct Working Group, the Moderation Team or the event team on duty may act\nalone to stop it. The Working Group reviews every such action within 24\nhours. Anyone in immediate danger should contact local emergency services\nfirst.",
+   "title": "Emergency Action"
+  },
+  {
+   "docs": [
+    "code"
+   ],
+   "id": "ai",
+   "tags": [],
+   "text": "You are responsible for everything you submit, however it was produced.\nReview AI-generated work before you submit it, say when a substantial part\nof a contribution was generated, and identify any automated agent you run\nin project spaces together with the person who operates it.",
+   "title": "Contributions Made With AI"
+  },
+  {
+   "docs": [
+    "reporting"
+   ],
+   "id": "accessibility",
+   "tags": [],
+   "text": "Reports may be made in any language and in any format. Ask any member of\nthe Conduct Working Group if you need help making a report, including a\ncall with captions, sign-language interpretation, or someone to accompany\nyou.",
+   "title": "Accessible Reporting"
+  },
+  {
+   "docs": [
+    "manual"
+   ],
+   "id": "records",
+   "tags": [],
+   "text": "The Conduct Working Group keeps a confidential record of each report, the\ndecision and its reasons. Records are kept for five years after a case\ncloses, then deleted, except a record of a permanent ban, which is kept for\nas long as the ban lasts.",
+   "title": "Records"
+  },
+  {
+   "docs": [
+    "manual"
+   ],
+   "id": "amendments",
+   "tags": [],
+   "text": "This code is generated from a formal specification in the project\nrepository. Changes are proposed as pull requests against that\nspecification, approved by the Steering Council after consulting the\nConduct Working Group, and take effect when the regenerated documents are\npublished. The checker must accept the specification before any change is\nmerged.",
+   "title": "Changing This Code"
+  }
+ ],
+ "factors": [
+  {
+   "id": "warned",
+   "implies": [],
+   "neutral": false,
+   "text": "The behavior continued after a correction or warning"
+  },
+  {
+   "id": "suspended",
+   "implies": [
+    "warned"
+   ],
+   "neutral": false,
+   "text": "The behavior continued after a suspension"
+  },
+  {
+   "id": "pattern",
+   "implies": [],
+   "neutral": false,
+   "text": "The behavior is part of a pattern across several people or spaces"
+  },
+  {
+   "id": "threat",
+   "implies": [],
+   "neutral": false,
+   "text": "The behavior threatens someone's physical or psychological safety"
+  },
+  {
+   "id": "ai_assisted",
+   "implies": [],
+   "neutral": true,
+   "text": "The behavior was produced with an AI tool or carried out through an automated agent"
+  }
+ ],
+ "facts": [
+  {
+   "id": "at_event",
+   "text": "The incident happened at, or around, a project event"
+  },
+  {
+   "id": "minor_online",
+   "text": "A minor infraction confined to one online space, with no party disputing a moderator's handling"
+  },
+  {
+   "id": "escalated",
+   "text": "A party, or the team first handling the case, asked for the Conduct Working Group to take it"
+  }
+ ],
+ "federations": [],
+ "jurisdiction": {
+  "default": "cwg",
+  "routes": [
+   {
+    "body": "mediator",
+    "cond": "(involves cwg and involves council)"
+   },
+   {
+    "body": "council",
+    "cond": "involves cwg"
+   },
+   {
+    "body": "events",
+    "cond": "((at_event and not escalated) and not involves events)"
+   },
+   {
+    "body": "moderators",
+    "cond": "((minor_online and not escalated) and not involves moderators)"
+   }
+  ]
+ },
+ "pledge": "Coconauthor exists to make the rules that protect communities clear, fair\nand checkable. We hold ourselves to the same standard. Everyone who takes\npart in this project, in code, documentation, discussion or at events,\ncan expect to be treated with respect, to be heard, and to be safe,\nwhatever their background, identity, body, beliefs, language or experience.",
+ "prescription": {
+  "base": "correction",
+  "decided_by": "handler",
+  "rules": [
+   {
+    "cond": "severity >= 2",
+    "tier": "warning"
+   },
+   {
+    "cond": "severity >= 3",
+    "tier": "limited"
+   },
+   {
+    "cond": "severity >= 4",
+    "tier": "suspension"
+   },
+   {
+    "cond": "warned",
+    "tier": "warning"
+   },
+   {
+    "cond": "(warned and severity >= 2)",
+    "tier": "limited"
+   },
+   {
+    "cond": "suspended",
+    "tier": "suspension"
+   },
+   {
+    "cond": "(suspended and severity >= 3)",
+    "tier": "ban"
+   },
+   {
+    "cond": "(pattern and severity >= 3)",
+    "tier": "suspension"
+   },
+   {
+    "cond": "threat",
+    "tier": "suspension"
+   },
+   {
+    "cond": "(threat and severity >= 4)",
+    "tier": "ban"
+   }
+  ]
+ },
+ "processes": [
+  {
+   "id": "report",
+   "owner": "cwg",
+   "steps": [
+    {
+     "actor": null,
+     "constraints": [],
+     "id": "received",
+     "title": "Report received"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 4,
+       "duration": {
+        "amount": 2,
+        "days": 4,
+        "unit": "bd"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "acknowledged",
+     "title": "Reporter receives an acknowledgement"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 1,
+       "duration": {
+        "amount": 24,
+        "days": 1,
+        "unit": "h"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "interim",
+     "title": "Interim safety measures, if needed"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "acknowledged",
+       "source": ""
+      },
+      {
+       "days": 7,
+       "duration": {
+        "amount": 7,
+        "days": 7,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "conflicts",
+     "title": "Conflicts of interest declared and recusals recorded"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "conflicts",
+       "source": ""
+      },
+      {
+       "days": 21,
+       "duration": {
+        "amount": 21,
+        "days": 21,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "investigated",
+     "title": "Investigation completed"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "investigated",
+       "source": ""
+      },
+      {
+       "days": 25,
+       "duration": {
+        "amount": 25,
+        "days": 25,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "consulted",
+     "title": "Reporter and affected people consulted on the proposed response"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "consulted",
+       "source": ""
+      },
+      {
+       "days": 30,
+       "duration": {
+        "amount": 30,
+        "days": 30,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "decided",
+     "title": "Decision taken"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "decided",
+       "source": ""
+      }
+     ],
+     "id": "notified",
+     "title": "Reporter and reported person informed"
+    }
+   ],
+   "title": "Handling a Report"
+  },
+  {
+   "id": "moderation",
+   "owner": "moderators",
+   "steps": [
+    {
+     "actor": null,
+     "constraints": [],
+     "id": "flagged",
+     "title": "Content flagged or reported"
+    },
+    {
+     "actor": "moderators",
+     "constraints": [
+      {
+       "days": 2,
+       "duration": {
+        "amount": 2,
+        "days": 2,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "flagged",
+       "source": ""
+      }
+     ],
+     "id": "reviewed",
+     "title": "A moderator reviews it and acts if needed"
+    },
+    {
+     "actor": "moderators",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "reviewed",
+       "source": ""
+      },
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "flagged",
+       "source": ""
+      }
+     ],
+     "id": "logged",
+     "title": "Action logged for the Conduct Working Group"
+    }
+   ],
+   "title": "Moderation in Online Spaces"
+  },
+  {
+   "id": "event_report",
+   "owner": "events",
+   "steps": [
+    {
+     "actor": null,
+     "constraints": [],
+     "id": "received",
+     "title": "Report received by the event team"
+    },
+    {
+     "actor": "events",
+     "constraints": [
+      {
+       "days": 1,
+       "duration": {
+        "amount": 24,
+        "days": 1,
+        "unit": "h"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "acknowledged",
+     "title": "Reporter acknowledged and offered support"
+    },
+    {
+     "actor": "events",
+     "constraints": [
+      {
+       "days": 1,
+       "duration": {
+        "amount": 24,
+        "days": 1,
+        "unit": "h"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "safety",
+     "title": "Immediate safety measures taken, if needed"
+    },
+    {
+     "actor": "events",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "acknowledged",
+       "source": ""
+      },
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "decided",
+     "title": "Event-level decision taken"
+    },
+    {
+     "actor": "events",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "decided",
+       "source": ""
+      },
+      {
+       "days": 7,
+       "duration": {
+        "amount": 7,
+        "days": 7,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "handed_over",
+     "title": "Report handed over to the Conduct Working Group"
+    }
+   ],
+   "title": "Handling a Report at an Event"
+  },
+  {
+   "id": "escalated",
+   "owner": "council",
+   "steps": [
+    {
+     "actor": null,
+     "constraints": [],
+     "id": "received",
+     "title": "Report received by the Steering Council"
+    },
+    {
+     "actor": "council",
+     "constraints": [
+      {
+       "days": 4,
+       "duration": {
+        "amount": 2,
+        "days": 4,
+        "unit": "bd"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "acknowledged",
+     "title": "Reporter receives an acknowledgement"
+    },
+    {
+     "actor": "council",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "acknowledged",
+       "source": ""
+      },
+      {
+       "days": 21,
+       "duration": {
+        "amount": 21,
+        "days": 21,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "investigated",
+     "title": "Investigation completed"
+    },
+    {
+     "actor": "council",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "investigated",
+       "source": ""
+      },
+      {
+       "days": 30,
+       "duration": {
+        "amount": 30,
+        "days": 30,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "received",
+       "source": ""
+      }
+     ],
+     "id": "decided",
+     "title": "Decision taken"
+    },
+    {
+     "actor": "council",
+     "constraints": [
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "decided",
+       "source": ""
+      }
+     ],
+     "id": "notified",
+     "title": "Reporter and reported person informed"
+    }
+   ],
+   "title": "Handling a Report About the Conduct Working Group"
+  },
+  {
+   "id": "appeal",
+   "owner": "appeals",
+   "steps": [
+    {
+     "actor": null,
+     "constraints": [],
+     "id": "filed",
+     "title": "Appeal filed"
+    },
+    {
+     "actor": "appeals",
+     "constraints": [
+      {
+       "days": 5,
+       "duration": {
+        "amount": 3,
+        "days": 5,
+        "unit": "bd"
+       },
+       "kind": "within",
+       "ref": "filed",
+       "source": ""
+      }
+     ],
+     "id": "acknowledged",
+     "title": "Appeal acknowledged"
+    },
+    {
+     "actor": "appeals",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "acknowledged",
+       "source": ""
+      },
+      {
+       "days": 21,
+       "duration": {
+        "amount": 21,
+        "days": 21,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "filed",
+       "source": ""
+      }
+     ],
+     "id": "heard",
+     "title": "Both parties heard"
+    },
+    {
+     "actor": "appeals",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "heard",
+       "source": ""
+      },
+      {
+       "days": 30,
+       "duration": {
+        "amount": 30,
+        "days": 30,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "filed",
+       "source": ""
+      }
+     ],
+     "id": "decided",
+     "title": "Appeal decided"
+    },
+    {
+     "actor": "appeals",
+     "constraints": [
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "decided",
+       "source": ""
+      }
+     ],
+     "id": "notified",
+     "title": "Parties informed of the outcome and its reasons"
+    }
+   ],
+   "title": "Handling an Appeal"
+  },
+  {
+   "id": "emergency",
+   "owner": "cwg",
+   "steps": [
+    {
+     "actor": "cwg",
+     "constraints": [],
+     "id": "action",
+     "title": "A single member acts to stop ongoing harm or a threat to safety"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 1,
+       "duration": {
+        "amount": 24,
+        "days": 1,
+        "unit": "h"
+       },
+       "kind": "within",
+       "ref": "action",
+       "source": ""
+      }
+     ],
+     "id": "reviewed",
+     "title": "The Working Group reviews the action"
+    },
+    {
+     "actor": "cwg",
+     "constraints": [
+      {
+       "days": 0,
+       "duration": null,
+       "kind": "after",
+       "ref": "reviewed",
+       "source": ""
+      },
+      {
+       "days": 3,
+       "duration": {
+        "amount": 3,
+        "days": 3,
+        "unit": "d"
+       },
+       "kind": "within",
+       "ref": "action",
+       "source": ""
+      }
+     ],
+     "id": "confirmed",
+     "title": "The action is confirmed, changed or lifted"
+    }
+   ],
+   "title": "Emergency Action"
+  }
+ ],
+ "project": {
+  "contact": "conduct@coconauthor.example",
+  "country": "xx",
+  "effective": "2026-12-07",
+  "id": "coconauthor",
+  "language": "eng",
+  "lineage": "the structure of the Contributor Covenant 3.0, with procedures informed by the Django, CNCF, Kubernetes, Python, Rust and Mozilla codes of conduct (all wording written for this project)",
+  "name": "Coconauthor",
+  "note": "",
+  "profile": "gold",
+  "sources": [],
+  "url": "",
+  "version": "1.0.0"
+ },
+ "roles": [
+  {
+   "id": "contributor",
+   "title": "Contributor"
+  },
+  {
+   "id": "maintainer",
+   "title": "Maintainer"
+  },
+  {
+   "id": "moderator",
+   "title": "Moderator"
+  },
+  {
+   "id": "organizer",
+   "title": "Event organizer"
+  },
+  {
+   "id": "steward",
+   "title": "Steering Council member"
+  },
+  {
+   "id": "outsider",
+   "title": "Independent member from outside the project"
+  }
+ ],
+ "scopes": [
+  {
+   "covered": true,
+   "id": "spaces",
+   "kind": "online",
+   "text": "All project spaces: the repository, issues, pull requests, discussions, chat, mailing lists and video calls."
+  },
+  {
+   "covered": true,
+   "id": "events",
+   "kind": "event",
+   "text": "Project events, in person or online, including the social activities around them."
+  },
+  {
+   "covered": true,
+   "id": "rep",
+   "kind": "representation",
+   "text": "Anyone representing the project: speaking for it, posting from its accounts, or acting in a role it gave them."
+  },
+  {
+   "covered": true,
+   "id": "harm",
+   "kind": "other",
+   "text": "Conduct elsewhere that is aimed at project participants because of their participation, or that makes our spaces unsafe."
+  },
+  {
+   "covered": false,
+   "id": "private",
+   "kind": "private",
+   "text": "Private life unconnected to the project, unless it threatens the safety of participants."
+  }
+ ],
+ "sev_hi": 4,
+ "sev_labels": {
+  "1": "minor: inappropriate, but not aimed at anyone",
+  "2": "moderate: aimed at a person or group, or disruptive to the work",
+  "3": "serious: sustained, or causing real harm",
+  "4": "severe: endangers someone or exposes them to harm"
+ },
+ "sev_lo": 1,
+ "tiers": [
+  {
+   "action": "A private conversation that explains the impact of the behavior and what to do differently.",
+   "agent_action": "",
+   "appeal_body": null,
+   "appeal_none": true,
+   "appeal_window": null,
+   "consult": null,
+   "decided_by": null,
+   "duration_days": null,
+   "id": "correction",
+   "permanent": false,
+   "rank": 0,
+   "reintegration": "",
+   "repair": "The person acknowledges the impact and, if the people affected want it, apologises.",
+   "title": "Correction"
+  },
+  {
+   "action": "A formal written warning that names the behavior and the consequences of repeating it.",
+   "agent_action": "The agent's account is paused until its operator confirms the cause is fixed.",
+   "appeal_body": null,
+   "appeal_none": false,
+   "appeal_window": null,
+   "consult": null,
+   "decided_by": null,
+   "duration_days": null,
+   "id": "warning",
+   "permanent": false,
+   "rank": 1,
+   "reintegration": "",
+   "repair": "An apology in the form the affected people prefer, and an agreed change in behavior.",
+   "title": "Warning"
+  },
+  {
+   "action": "For a set time: no contact with the people involved, and no participation in named spaces or roles.",
+   "agent_action": "The agent's account is limited to the same spaces for the same period, and its rate of activity is capped.",
+   "appeal_body": null,
+   "appeal_none": false,
+   "appeal_window": null,
+   "consult": null,
+   "decided_by": null,
+   "duration_days": 30,
+   "id": "limited",
+   "permanent": false,
+   "rank": 2,
+   "reintegration": "Participation is restored at the end of the period once the agreed actions are complete.",
+   "repair": "Agreed actions, such as a facilitated repair conversation or a written reflection.",
+   "title": "Limited Activities"
+  },
+  {
+   "action": "Suspension from all project spaces and events, including any roles held.",
+   "agent_action": "The agent's account and access tokens are suspended for the same period.",
+   "appeal_body": null,
+   "appeal_none": false,
+   "appeal_window": null,
+   "consult": null,
+   "decided_by": null,
+   "duration_days": 90,
+   "id": "suspension",
+   "permanent": false,
+   "rank": 3,
+   "reintegration": "Before returning, the person meets the Working Group to confirm the return plan; roles are restored only by a new appointment.",
+   "repair": "A written reflection on the harm, and a return plan agreed with the Conduct Working Group.",
+   "title": "Temporary Suspension"
+  },
+  {
+   "action": "Permanent removal from all project spaces, events and roles.",
+   "agent_action": "The agent's account is blocked and its tokens revoked; its operator may not run another agent in project spaces.",
+   "appeal_body": null,
+   "appeal_none": false,
+   "appeal_window": null,
+   "consult": "council",
+   "decided_by": null,
+   "duration_days": null,
+   "id": "ban",
+   "permanent": true,
+   "rank": 4,
+   "reintegration": "A reconsideration request is heard by the Appeals Panel, which may lift the ban with conditions.",
+   "repair": "The project supports the people harmed in the ways they ask for. The banned person may ask for reconsideration after two years.",
+   "title": "Permanent Ban"
+  }
+ ],
+ "transparency": {
+  "anonymized": true,
+  "cadence": "annual",
+  "contents": [
+   "Changes to this code and the reasons for them",
+   "Lessons learned and planned improvements",
+   "How the Working Group met its own deadlines"
+  ],
+  "publisher": "cwg"
+ },
+ "values": [
+  {
+   "id": "respect",
+   "text": "We treat every participant as a peer whose time, work and boundaries matter.",
+   "title": "Respect"
+  },
+  {
+   "id": "clarity",
+   "text": "We say what we mean, write our rules down, and explain our decisions.",
+   "title": "Clarity"
+  },
+  {
+   "id": "repair",
+   "text": "When harm happens, we stop it first and then work to put it right.",
+   "title": "Repair"
+  },
+  {
+   "id": "fairness",
+   "text": "Like cases get like responses, and no one judges a case they are part of.",
+   "title": "Fairness"
+  },
+  {
+   "id": "openness",
+   "text": "We work in public where we can, and protect privacy where we must.",
+   "title": "Openness"
+  }
+ ],
+ "waivers": []
+}

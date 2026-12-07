@@ -4,9 +4,25 @@ LEAN ?= lean
 SPEC ?= examples/acme.coco
 OUT  ?= out/acme
 
-.PHONY: all check build lean akn verify test broken clean industry
+.PHONY: all check build lean akn verify test broken clean industry conduct conduct-check
 
-all: test build lean akn verify industry
+all: test build lean akn verify industry conduct-check
+
+# ---- the project's own code of conduct (conduct/coconauthor.coco)
+CONDUCT := conduct/coconauthor.coco
+
+# Regenerate the published suite in conduct/ after editing the specification.
+conduct:
+	$(PY) -m cococ check $(CONDUCT) --strict
+	$(PY) -m cococ build $(CONDUCT) -o conduct --lean --akn --strict
+	$(LEAN) conduct/Certificate.lean && echo "Lean: conduct certificate checked"
+	$(PY) -m cococ akn $(CONDUCT) -o conduct/akn.xml --validate
+
+# Check, without changing anything, that the committed suite matches the specification.
+conduct-check:
+	$(PY) -m cococ check $(CONDUCT) --strict
+	$(PY) -m cococ verify $(CONDUCT) conduct
+	$(LEAN) conduct/Certificate.lean && echo "Lean: conduct certificate checked"
 
 check:
 	$(PY) -m cococ check $(SPEC) --strict $(if $(shell $(PY) -c 'import z3' 2>/dev/null && echo y),--z3)

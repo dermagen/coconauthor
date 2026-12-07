@@ -30,6 +30,16 @@ New here? Start with the illustrated introduction,
 [*The Code of Codes of Conduct*](docs/cococ.html) (also as [PDF](docs/cococ.pdf)).
 The theory is in [docs/FORMAL_BASIS.md](docs/FORMAL_BASIS.md).
 
+**This project's own [Code of Conduct](CODE_OF_CONDUCT.md) is written in
+Coconauthor.** [`conduct/coconauthor.coco`](conduct/coconauthor.coco) is the
+most complete demonstration of the language: a mid-sized project's code on
+the strictest profile. It covers moderators, an event team, a working group,
+a steering council, an independent appeals panel and an external mediator;
+jurisdiction routing; appeal paths that depend on who decided; five
+procedures with deadlines; an anonymous channel; and accountability for AI
+agents. Its generated suite sits next to it in [`conduct/`](conduct/), proved
+consistent in Lean.
+
 The most elaborate codes of conduct in use are modelled in
 [`examples/industry/`](examples/industry/): Contributor Covenant 3.0, Django,
 CNCF, Kubernetes, the PSF, Rust, Mozilla/MDN, and the Linux Foundation. Each
@@ -57,6 +67,9 @@ cococ/            the compiler (Python ≥ 3.11, standard library only)
   compose_lean.py   Lean 4 certificates for each edge and for each chain
   cli.py            command-line interface
 schemas/          official OASIS AKN 3.0 XSD (+ xml.xsd) for validation
+conduct/          this project's own code of conduct: coconauthor.coco and the suite
+                  generated from it (`make conduct` regenerates, `make conduct-check` verifies)
+CODE_OF_CONDUCT.md  pointer to conduct/, where GitHub looks for it
 examples/
   acme.coco         complete, gold-profile spec (consistent)
   broken.coco       one planted defect per invariant

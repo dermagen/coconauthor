@@ -740,6 +740,29 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(bad.returncode, 1)
             self.assertIn(b"DRIFTED  REPORTING.md", bad.stdout)
 
+    def test_first_response_is_stated_per_channel(self):
+        sp, _ = load_file(os.path.join(ROOT, "conduct", "coconauthor.coco"))
+        code = build(sp)["CODE_OF_CONDUCT.md"]
+        # email: 2 business days can span 4 calendar days; event desk: 24 hours
+        self.assertIn("conduct@coconauthor.example (first response within 4 days).", code)
+        self.assertIn("events@coconauthor.example (first response within 1 day).", code)
+        self.assertIn("(first response within 4 days; anonymous reports accepted)", code)
+
+    def test_decision_table_omits_neutral_factors_and_transposes(self):
+        sp, _ = load_file(os.path.join(ROOT, "conduct", "coconauthor.coco"))
+        enf = build(sp)["ENFORCEMENT.md"]
+        self.assertIn("| Circumstances | Severity 1 | Severity 2 | Severity 3 | Severity 4 |", enf)
+        self.assertIn("*ai assisted* is left out, because it never changes the response", enf)
+        table = enf.split("| Circumstances |", 1)[1].split("\n\n", 1)[0]
+        self.assertNotIn("ai assisted", table)
+        self.assertEqual(table.count("\n| "), 12)   # 3 x 2 x 2 consistent combinations, ai_assisted excluded
+
+    def test_project_code_of_conduct_is_clean_on_the_strictest_profile(self):
+        sp, d = load_file(os.path.join(ROOT, "conduct", "coconauthor.coco"))
+        self.assertEqual(sp.project.profile, "gold")
+        d += chk.check(sp)
+        self.assertEqual([x.render() for x in d if x.level in ("error", "warning", "waived")], [])
+
     def test_documents_agree_on_deadlines(self):
         sp, _ = load_file(ACME)
         f = build(sp)
