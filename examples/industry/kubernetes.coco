@@ -1,0 +1,180 @@
+# Kubernetes Code of Conduct governance -- a project inside the CNCF federation.
+# Unofficial formal model, paraphrased from the published documents.
+# Modelling notes:
+#  * Kubernetes adopts the CNCF Community Code of Conduct v1.3; the CNCF
+#    committee and the Linux Foundation are external bodies here.
+#  * `involves k8s_cocc` stands for "every member must recuse", which sends
+#    the incident to a third-party mediator.
+#  * The incident process lists possible responses without an order or a
+#    mapping from incidents; no prescription rules are stated.
+
+coco 0.1
+
+project kubernetes "Kubernetes" {
+  version "as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "conduct@kubernetes.io"
+  lineage "the CNCF Community Code of Conduct v1.3 (itself adapted from the Contributor Covenant 2.0)"
+  note "Unofficial formal model of the Kubernetes Code of Conduct governance, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official Kubernetes or CNCF document."
+  source "https://kubernetes.io/community/code-of-conduct/"
+  source "https://github.com/kubernetes/community/blob/master/committee-code-of-conduct/charter.md"
+  source "https://github.com/kubernetes/community/blob/master/committee-code-of-conduct/incident-process.md"
+  source "https://github.com/kubernetes/community/blob/master/committee-code-of-conduct/election.md"
+}
+
+severity 1..3
+
+role contributor "Kubernetes contributor"
+role steering_member "Steering Committee member"
+role admin "Community moderation administrator"
+
+fact multi_project "The incident is project-agnostic or affects several CNCF projects"
+fact cncf_event    "The incident occurred at a CNCF event produced by the Linux Foundation"
+
+body cocc "Kubernetes Code of Conduct Committee" {
+  members 5
+  quorum 3
+  decision consensus
+  appointed_by steering
+  term 2y
+  max_per_employer 2
+  drawn_from [contributor]
+  escalates_to cncf_cocc
+  text "Five members elected by the Steering Committee for staggered two-year terms; at most quorum minus one may share an employer. A simple majority of members is a quorum (two if four or fewer are available). The committee strives for unanimous consensus; it holds all code of conduct authority delegated by the Steering Committee."
+}
+
+body steering "Kubernetes Steering Committee" {
+  drawn_from [steering_member]
+  text "Elects the committee and may take limited emergency actions, which the committee reviews."
+}
+
+body moderators "Community moderation administrators" {
+  drawn_from [admin]
+  escalates_to cocc
+  text "Administrators of Slack, mailing lists and other spaces act as first responders; every action is reviewed retroactively by the committee."
+}
+
+body cncf_cocc "CNCF Code of Conduct Committee" {
+  external
+  text "Handles project-agnostic and multi-project incidents."
+}
+
+body lf "The Linux Foundation Events team" {
+  external
+  text "Handles incidents at CNCF events produced by the Linux Foundation, under the LF Events Code of Conduct."
+}
+
+body mediator "Third-party mediator" {
+  external
+  text "Handles an incident when every committee member must recuse."
+}
+
+jurisdiction {
+  route when involves cocc => mediator
+  route when cncf_event => lf
+  route when multi_project => cncf_cocc
+  default cocc
+}
+
+# Kubernetes is one of the CNCF projects with its own responders: in
+# cncf.coco it plays the body `project`.  Its Enforcement section defers to
+# the CNCF Jurisdiction Policy by reference, so a "silent" finding below means
+# the Kubernetes documents rely on that reference instead of stating the rule.
+# Check with:  cococ compose examples/industry/kubernetes.coco
+federation cncf "cncf.coco" {
+  as project
+  map cocc => project
+  map cncf_cocc => cocc
+  map lf => lf
+  map multi_project => multi_project
+  map cncf_event => lf_event
+  assume project_team
+}
+
+scope official online covered "Official Kubernetes channels, events and meetups, media and web presences, and social media."
+scope unofficial other covered "Unofficial spaces, when conduct there affects official spaces or makes project members feel unsafe."
+
+behavior empathy     encouraged "Demonstrate empathy and kindness toward others."
+behavior viewpoints  encouraged "Respect differing opinions, viewpoints and experiences."
+behavior feedback    encouraged "Give and gracefully accept constructive feedback."
+behavior responsible encouraged "Accept responsibility and learn from mistakes."
+behavior inclusive   encouraged "Use welcoming and inclusive language."
+
+behavior sexualized  restricted tags [interpersonal] "Sexualized language or imagery."
+behavior trolling    restricted tags [interpersonal] "Trolling, insulting or derogatory comments, and personal or political attacks."
+behavior harassment  restricted tags [interpersonal] "Public or private harassment."
+behavior private_info restricted tags [digital_safety, privacy] "Publishing others' private information without explicit permission."
+behavior violence    restricted tags [safety] "Violence or threats of violence."
+behavior tampering   restricted tags [process] "False information in, or tampering with, an investigation."
+behavior retaliation restricted tags [process] "Retaliation against reporters or witnesses."
+
+tier warning rank 0 "Private Warning" {
+  action "A private warning, coaching, or a recommendation of organizational changes; the committee may also decide to do nothing."
+  repair "The committee follows a trauma-informed restorative approach, preferring non-punitive measures and education."
+}
+tier platform_ban rank 1 "Ban from a Community Platform" {
+  action "A ban from one or more community platforms; maintainers who fail to enforce the code may be removed from the project team."
+  repair "Not stated beyond the restorative approach."
+}
+
+prescribe {
+  base warning
+  decided_by handler
+}
+
+process report "Incident Reporting and Response" {
+  owner cocc
+  step received "Report received at conduct@kubernetes.io"
+  step responded "Reporter receives a response" by cocc {
+    within 3bd of received per "kubernetes.io Code of Conduct page"
+  }
+  step triaged "Severity and urgency triaged; recusals checked" by cocc { after responded }
+  step planned "Plan built; clarifying discussions held" by cocc { after triaged }
+  step decided "Decision reached, striving for unanimous consensus" by cocc { after planned }
+  step communicated "Decision communicated to those who need it" by cocc { after decided }
+}
+
+process emergency "Emergency Action" {
+  owner cocc
+  step action "A member, a moderator or a Steering Committee member takes immediate protective action" by cocc
+  step review "The committee reviews the action retroactively" by cocc { after action }
+}
+
+channel email "Email" {
+  address "conduct@kubernetes.io"
+  handled_by cocc
+  process report
+  confidential
+}
+
+clause retaliation "No Retaliation" tags [anti_retaliation] in [code, reporting] """
+  Retaliating against a person because they reported an incident or provided
+  information about it is a violation (adopted CNCF text).
+"""
+clause false_info "False Information" tags [false_reports] in [code] """
+  Knowingly providing false or misleading information in connection with an
+  investigation is prohibited (adopted CNCF text).
+"""
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  Members keep incidents confidential to the extent permitted by law; no
+  personally identifying information about reporters or reported people is
+  shared in incident reports. Meetings are not recorded.
+"""
+clause recusal "Recusal and Removal" tags [conflict_of_interest] in [manual] """
+  A member recuses from any incident where they cannot be impartial; a member
+  who does not may be removed by unanimous vote of the others. Removal is
+  also possible for a code of conduct violation, a felony conviction, more
+  than 30 days out of contact, or disclosing personal information.
+"""
+clause dissolution "Dissolution" in [manual] """
+  The committee may dissolve itself by a vote of more than 75% of members
+  (unanimity when four or fewer); the Steering Committee then holds a new
+  election.
+"""
+
+waive I5 for steering "The Steering Committee's size and quorum are outside the code of conduct documents."
+waive I5 for moderators "Moderation administrators are a pool of first responders, not a deciding body with a quorum."
+waive I4 "No appeal or review of committee decisions is stated."
+waive I7 "Scope is defined by official spaces and effects on them, not by official representation."
+waive G5 "Anonymized aggregate data 'may be provided as the committee sees fit'; no cadence is stated."
+waive G8 "No separate values statement."

@@ -1,0 +1,160 @@
+# Rust Code of Conduct and moderation -- a standalone moderation team.
+# Unofficial formal model, paraphrased from the published documents.
+# Modelling notes:
+#  * The numbered moderation rules are a 3-step escalation ladder (warning,
+#    kick, ban); "kicked" implies a prior warning.
+#  * Obvious spam is banned immediately (spam policy) -- encoded as severity 2.
+#  * Rule 8 ("moderators are held to a higher standard") is modelled as an
+#    aggravating factor that skips the warning.  This is an interpretation.
+#  * Rule 7 sends complaints about a ban to the moderation team itself; the
+#    Leadership Council may audit but "may not overrule" moderation.  The
+#    checker reports this as an appeal to the deciding body (waived, recorded).
+#  * `involves mods` stands for a moderator conflict; contingent moderators
+#    then decide with the non-conflicted moderators.
+
+coco 0.1
+
+project rust "Rust" {
+  version "as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "rust-mods@rust-lang.org"
+  lineage "the Node.js Policy on Trolling and the Contributor Covenant 1.3.0"
+  note "Unofficial formal model of the Rust Code of Conduct and moderation policies, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official Rust project document."
+  source "https://www.rust-lang.org/policies/code-of-conduct/"
+  source "https://www.rust-lang.org/governance/teams/moderation"
+  source "https://github.com/rust-lang/moderation-team/blob/main/policies/venue-mod.md"
+  source "https://github.com/rust-lang/moderation-team/blob/main/policies/spam.md"
+  source "https://rust-lang.github.io/rfcs/3392-leadership-council.html"
+}
+
+value friendly "Friendly"  "A friendly, safe and welcoming environment for all."
+value kind     "Kind"      "Kindness and courtesy toward everyone."
+value tradeoffs "Trade-offs" "Respect that people have differences of opinion and that every design choice is a trade-off."
+
+severity 1..2 {
+  level 1 "a remark that violates the standards of conduct or that moderators find inappropriate"
+  level 2 "obvious spam"
+}
+factor warned "A moderator has already warned the user"
+factor kicked "The user was kicked and continued after returning" implies warned
+factor moderator "The user is a moderator, held to a higher standard"
+
+role mod_member "Moderation team member"
+role contingent_member "Contingent moderator"
+role representative "Leadership Council representative"
+role venue_member "Venue moderator"
+
+fact venue_minor "A minor issue handled within one venue (channel lock, kick, or temporary channel ban)"
+
+body mods "Moderation Team" {
+  members 3
+  drawn_from [mod_member]
+  text "Enforces the Code of Conduct. Permanent bans other than for outright spam need moderation-team approval."
+}
+
+body contingent "Contingent Moderators" {
+  members 3
+  drawn_from [contingent_member]
+  text "A publicly documented list approved by the moderation team and the Leadership Council; never current moderators or Council members. They decide with the non-conflicted moderators when a moderator is conflicted, and become the interim team if the moderation team is unavailable."
+}
+
+body council "Leadership Council" {
+  drawn_from [representative]
+  text "May audit moderation for policy compliance, but may not overrule a moderation decision or policy."
+}
+
+body venue_mods "Venue moderators" {
+  drawn_from [venue_member]
+  escalates_to mods
+  text "May lock channels briefly, kick, or temporarily ban from a channel; only platform moderators may ban from a whole platform."
+}
+
+jurisdiction {
+  route when involves mods => contingent
+  route when venue_minor and not involves venue_mods => venue_mods
+  default mods
+}
+
+scope venues online covered "Official Rust venues: the rust-lang Zulip, GitHub repositories under rust-lang, rust-lang-nursery and rust-lang-deprecated, and the users and internals forums."
+
+behavior friendly_b  encouraged "Be friendly and patient; be kind and courteous."
+behavior differences encouraged "Respect differences of opinion; keep unstructured critique to a minimum."
+
+behavior insulting   restricted tags [interpersonal] "Insulting, demeaning or harassing anyone, including behavior that excludes people in socially marginalized groups."
+behavior private_harassment restricted tags [interpersonal] "Private harassment."
+behavior trolling    restricted "Spamming, trolling, flaming, baiting or other attention-stealing behavior."
+behavior nicknames   restricted tags [interpersonal] "Overtly sexual nicknames or other nicknames that might detract from a friendly, safe and welcoming environment."
+behavior hateful_cursing restricted tags [interpersonal] "Cursing that targets another user or is hateful."
+
+tier warning rank 0 "Warning" {
+  action "Moderators first respond with a warning."
+  repair "Heeding the warning."
+}
+tier kick rank 1 "Kick" {
+  action "If the warning is unheeded, the user is kicked out of the channel to cool off; the duration is not stated."
+  repair "Cooling off before returning."
+}
+tier ban rank 2 "Ban" {
+  action "If the user returns and continues, they are banned, meaning indefinitely excluded."
+  repair "Moderators may un-ban a first offender who gives the offended party a genuine apology."
+  reintegration "Un-banning is at the moderators' discretion; banned spammers must contact moderation to be readmitted."
+}
+
+prescribe {
+  base warning
+  decided_by handler
+  when warned => kick
+  when moderator => kick
+  when kicked => ban
+  when severity >= 2 => ban
+}
+
+appeal from venue_mods to mods "venue decisions are reported to and may be revisited by the moderation team"
+appeal from mods to mods "rule 7: a ban believed unjustified is taken up privately with the same or another moderator"
+
+process report "Handling a Report" {
+  owner mods
+  step received "Report received"
+  step handled "Moderators act" by mods { after received }
+  step audited "Audit, if requested, of sanctions such as exclusion for more than a week" by council { after handled }
+}
+
+channel email "Email to the moderation team" {
+  address "rust-mods@rust-lang.org"
+  handled_by mods
+  process report
+}
+
+clause higher_standard "A Higher Standard for Moderators" in [code, enforcement] """
+  Moderators are held to a higher standard than other community members and
+  should expect less leeway when they create an inappropriate situation.
+"""
+clause ban_complaints "Complaints About Bans" in [enforcement] """
+  A ban believed to be unjustified is taken up privately with the moderator
+  who imposed it or with another moderator; complaints about bans are not
+  allowed in the channel.
+"""
+clause audits "Audits" in [manual] """
+  Any Council member may start an audit, and any party may request one for
+  externally visible sanctions; audits check compliance with policy, not the
+  decision itself, and reveal no private details.
+"""
+clause confidentiality "Confidential Information" tags [confidentiality] in [manual] """
+  Contingent moderators cannot access private information given to the
+  moderation team before they were listed, and the Council must never
+  compromise confidential information for the sake of transparency.
+"""
+
+waive I5 for mods "No quorum or decision rule is stated for the moderation team."
+waive I5 for contingent "No quorum or decision rule is stated for the contingent moderators."
+waive I5 for council "The Council's quorum for audits is outside the moderation documents."
+waive I5 for venue_mods "Venue moderators act individually."
+waive I4 "Complaints about a ban go to the moderation team itself; the Council may audit but not overrule, and no time limits are stated."
+waive I9 for email "No confidentiality guarantee is stated for reports."
+waive I7 "Scope is the list of official venues; official representation is not mentioned."
+waive I12 for contingent "No route is stated for a case in which both moderators and contingent moderators are conflicted."
+waive G2 "No anti-retaliation clause."
+waive G3 "No clause on false or bad-faith reports."
+waive G5 "No transparency reporting on moderation."
+waive G6 "No digital-safety provisions."
+waive G7 "No response time is stated."

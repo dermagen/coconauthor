@@ -1,0 +1,73 @@
+# A deliberately inconsistent specification: each block below plants one
+# defect of the kind found when several hand-maintained CoC documents drift
+# apart.  `cococ check examples/broken.coco` should report every one of them.
+
+coco 0.1
+
+project broken "Broken Example" {
+  version "0.1.0"
+}
+
+severity 1..3
+factor repeated "The behavior continued after a warning"
+
+role mod "Moderator"
+
+body team "Moderation Team" {
+  members 3
+  quorum 3                     # I5: one recusal makes quorum impossible
+  drawn_from [mod]
+  escalates_to board
+}
+body board "Board" {
+  members 5
+  quorum 3
+  drawn_from [mod]
+  escalates_to team            # I6: escalation cycle team -> board -> team
+}
+
+scope online online covered "Online spaces"   # I7: no representation scope
+
+behavior kind encouraged "Be kind."
+behavior insults restricted severity 2 "Insults"
+behavior threats restricted severity 3 min_tier ban "Threats"   # I2: never reaches ban on a first offence
+
+tier warning rank 0 "Warning" { appeal none }
+tier timeout rank 1 "Timeout" {
+  duration 60d
+  appeal team within 14d       # I4: appeal heard by the deciding body
+}
+tier suspension rank 2 "Suspension" {
+  duration 30d                 # I10: shorter than the lighter 'timeout'
+  appeal board within 14d
+}
+tier ban rank 3 "Ban" {
+  duration permanent
+  appeal board within 14d
+}
+
+prescribe {
+  base warning
+  decided_by team
+  when severity >= 2 and not repeated => suspension   # I3: repeating the behavior lowers the response
+  when repeated => timeout
+  when severity >= 3 and repeated => ban
+}
+
+process report "Handling a Report" {
+  owner team
+  step received "Report received"
+  step acknowledged "Acknowledged" { within 2d of received }
+  step investigated "Investigated" {
+    not_before 10d after acknowledged    # cooling-off period ...
+  }
+  step decided "Decided" {
+    after investigated
+    within 7d of received              # I8: ... cannot fit in a 7-day decision deadline
+  }
+}
+
+channel email "Email" {
+  handled_by team
+  process report                         # I9 lint: no confidentiality guarantee
+}

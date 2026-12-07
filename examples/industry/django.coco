@@ -1,0 +1,249 @@
+# Django Code of Conduct suite -- the most elaborate single-community CoC.
+# Unofficial formal model, paraphrased from the published documents
+# (CoC page CC BY-SA 4.0; repository documents CC BY 3.0).
+# Modelling notes:
+#  * Restricted behaviors carry no typical severity: Django assesses case by
+#    case.  The ladder's "Event" descriptions become escalation factors.
+#  * The Working Group Manual says reports are acknowledged "ideally within a
+#    day"; the Reporting Guide promises "within one week".  Both commitments
+#    are recorded with their source, and the checker reports the divergence.
+#  * `involves cocwg` means the Working Group cannot act as a body (the report
+#    concerns all of its chairs); a single involved member simply recuses.
+
+coco 0.1
+
+project django "Django" {
+  version "as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "conduct@djangoproject.com"
+  lineage "the Contributor Covenant 3.0 and additional sources listed by the Django Software Foundation"
+  note "Unofficial formal model of the Django Code of Conduct suite, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official Django or DSF document."
+  source "https://www.djangoproject.com/conduct/"
+  source "https://www.djangoproject.com/conduct/reporting/"
+  source "https://github.com/django/code-of-conduct/blob/main/working-group-manual.md"
+  source "https://github.com/django/code-of-conduct/blob/main/enforcement-ladder.md"
+  source "https://github.com/django/code-of-conduct/blob/main/transparency.md"
+  source "https://github.com/django/code-of-conduct/blob/main/affiliated-programs.md"
+}
+
+pledge """
+  We pledge to make the Django community welcoming, safe, and equitable for
+  everyone. Impact matters more than intent, consent and boundaries are
+  respected, and anyone asked to stop harmful behavior complies immediately.
+"""
+
+# ---------------------------------------------------------------- assessment
+severity 1..4 {
+  level 1 "a violation"
+  level 2 "a first serious violation"
+  level 3 "a serious violation with ongoing risk"
+  level 4 "so serious that community safety cannot otherwise be maintained"
+}
+factor warned     "Repeats a violation after a warning"
+factor suspended  "Repeats a violation after a short-term suspension" implies warned
+factor persistent "Repeated violations the earlier steps failed to address" implies suspended
+
+# AI tools.  Modelling interpretation: the Django CoC makes misusing generative
+# AI content a violation and asks people to review and own AI output, so an AI
+# tool is answerable through the person who uses it; and since "impact matters
+# more than intent", using AI is modelled as neutral (never an excuse).
+factor ai_assisted neutral "The behavior was produced with a generative AI tool"
+actor person "Person" accountable
+actor ai_tool "Generative AI tool or automated agent" {
+  answerable person
+  text "Output posted to Django spaces is owned by the person who posts it."
+}
+
+# ---------------------------------------------------------------- bodies
+role community "Django community member"
+role director  "DSF Board director"
+role moderator "Online community moderator"
+role organizer "Event organizer"
+
+fact at_event    "The incident happened at a DSF-sponsored or endorsed event that has its own CoC team"
+fact minor_online "A minor infraction confined to one online space, not formally reported to the Working Group"
+fact escalated   "The reporter, the reported person or a local team escalated the case to the Working Group"
+
+body cocwg "Code of Conduct Working Group" {
+  members 3
+  quorum 2
+  decision consensus_then_two_thirds
+  appointed_by board
+  drawn_from [community]
+  escalates_to board
+  text "Established by the DSF Board. At least three members; one is designated chair by the Board. Actions need at least two members to agree; decisions are by consensus, failing which by a two-thirds majority of members without a conflict of interest."
+}
+
+body board "DSF Board of Directors" {
+  drawn_from [director]
+  text "Final arbiter for Working Group deadlock, reconsideration requests, public statements, and reports concerning all Working Group chairs."
+}
+
+body ocwg "Online Community Working Group" {
+  drawn_from [moderator]
+  escalates_to cocwg
+  text "Handles day-to-day moderation of Django online spaces and minor infractions under its own processes."
+}
+
+body event_team "Event Code of Conduct team" {
+  drawn_from [organizer]
+  escalates_to cocwg
+  text "Each sponsored or hosted event has its own code of conduct and team, with at least one named contact."
+}
+
+jurisdiction {
+  route when involves cocwg => board
+  route when at_event and not escalated and not involves event_team => event_team
+  route when minor_online and not escalated and not involves ocwg => ocwg
+  default cocwg
+}
+
+# ---------------------------------------------------------------- scope
+scope events event covered "All events sponsored, hosted or endorsed by the DSF, including DjangoCon, meetups and sprints, and their official spaces and accounts."
+scope online online covered "Django online spaces: mailing lists, GitHub repositories, the Forum, Discord, DSF Slack, official social accounts, and other spaces that name the Django Code of Conduct."
+scope rep representation covered "Official representation: official Django email, official social accounts, appointed representatives."
+scope impact other covered "Actions outside these spaces that harm the health or safety of the community."
+
+# ---------------------------------------------------------------- behaviors
+behavior purpose     encouraged "Respect the purpose of the community and its spaces."
+behavior kindness    encouraged "Engage kindly and honestly."
+behavior viewpoints  encouraged "Respect different viewpoints."
+behavior responsible encouraged "Take responsibility for our actions."
+behavior feedback    encouraged "Accept constructive feedback."
+behavior repairing   encouraged "Repair harm when it occurs."
+behavior wellbeing   encouraged "Promote the well-being of the community."
+
+behavior harassment     restricted tags [interpersonal, digital_safety] "Harassment: including sea-lioning, brigading and tone policing."
+behavior character      restricted tags [interpersonal] "Character attacks: insulting or demeaning comments about a person or group."
+behavior stereotyping   restricted tags [interpersonal] "Stereotyping or discrimination."
+behavior microaggressions restricted tags [interpersonal] "Microaggressions."
+behavior sexualization  restricted tags [interpersonal] "Sexualization."
+behavior confidentiality restricted tags [digital_safety, privacy] "Violating confidentiality: including doxxing, unwelcome recording, and logging someone's online activity."
+behavior endangerment   restricted tags [safety] "Endangerment: causing or threatening harm."
+behavior discouraging   restricted "Discouraging involvement in the community."
+behavior wellbeing_threat restricted "Threatening the well-being of the community."
+behavior misleading     restricted tags [other_restriction] "Misleading identity."
+behavior credit         restricted tags [other_restriction] "Failing to credit sources."
+behavior promotion      restricted tags [other_restriction] "Promotional materials."
+behavior irresponsible  restricted tags [other_restriction] "Irresponsible communication."
+behavior guidelines     restricted tags [other_restriction] "Violating community guidelines: the rules of an online space or the code of conduct of a sponsored event."
+behavior ai_misuse      restricted tags [ai, other_restriction] "Misusing generative AI content: posting AI output without reviewing and owning it."
+behavior retaliation    restricted tags [process] "Retaliation: adverse action against someone for reporting or taking part in an investigation."
+behavior bad_faith      restricted tags [process] "Bad-faith reporting: repeatedly reporting incidents already found not to be violations, or reporting to harass."
+
+# ---------------------------------------------------------------- the enforcement ladder
+tier warning rank 0 "Warning" {
+  action "A private written warning. Suggested changes: avoid certain language or topics, stop direct contact, adjust communication style."
+  repair "A private written apology, acknowledging responsibility, showing understanding of the impact."
+}
+tier short_suspension rank 1 "Temporary Suspension (Short-term)" {
+  duration 90d
+  action "Typically 30 to 90 days, set by the Working Group: no interaction with Django spaces or members. On return, restrictions such as no contact with specific people or removal from moderator or leadership roles may apply."
+  repair "Reflection, and an apology or acknowledgement where requested."
+  reintegration "The person must request readmission at the end of the suspension."
+}
+tier extended_suspension rank 2 "Temporary Suspension (Extended)" {
+  action "Typically 90 days or more, with conditions for return; may include permanent removal from leadership or moderator roles, supervision or mentorship on return."
+  repair "A written statement of lessons learned and restorative actions."
+  reintegration "The person must request readmission, showing that the conditions were met."
+}
+tier ban rank 3 "Permanent Ban" {
+  duration permanent
+  action "Removal from all Django spaces, tools and channels; the person may also be barred from Django events."
+  repair "Described as a last resort; no readmission path is stated."
+}
+
+prescribe {
+  base warning
+  decided_by handler
+  when severity >= 2 => short_suspension
+  when warned => short_suspension
+  when severity >= 3 => extended_suspension
+  when suspended => extended_suspension
+  when severity >= 4 => ban
+  when persistent => ban
+}
+
+appeal from cocwg to board "reconsideration requested by any party directly involved or affected"
+appeal from event_team to cocwg "escalation by the event team, the reporter or the reported party"
+appeal from ocwg to cocwg "escalation of moderation decisions"
+
+# ---------------------------------------------------------------- procedures
+process report "Handling a Report" {
+  owner cocwg
+  step received "Report received at conduct@djangoproject.com"
+  step acknowledged "Receipt confirmed to the reporter" by cocwg {
+    within 1d of received per "Working Group Manual"
+    within 7d of received per "Reporting Guide"
+  }
+  step reviewed "Working Group meets to review the incident" by cocwg { after acknowledged }
+  step consulted "Reporter and affected parties consulted before action" by cocwg { after reviewed }
+  step decided "Decision taken, or update with a projected timeline sent" by cocwg { after consulted }
+}
+
+process emergency "Acting Unilaterally" {
+  owner cocwg
+  step action "Any member acts alone to stop an ongoing harmful act or a threat to safety" by cocwg
+  step review "The Working Group reviews the unilateral action" by cocwg {
+    within 24h of action per "Working Group Manual"
+  }
+}
+
+channel email "Email" {
+  address "conduct@djangoproject.com"
+  handled_by cocwg
+  process report
+  confidential
+}
+
+# ---------------------------------------------------------------- clauses
+clause retaliation "Protection from Retaliation" tags [anti_retaliation] in [code, reporting] """
+  Retaliating against anyone who reports in good faith is itself a violation
+  of the Code of Conduct and should be reported.
+"""
+clause bad_faith "Reports Made in Bad Faith" tags [false_reports] in [code, reporting] """
+  Reporters are not judged if an incident is found not to be a violation.
+  Bad-faith reporting -- repeating reports already found not to be
+  violations, or reporting in order to harass -- is a restricted behavior.
+"""
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  The identities of reporters and harmed people are shared only with Working
+  Group members handling the case, when needed for safety, or when the law
+  requires it. A member who breaks this rule is removed.
+"""
+clause conflicts "Conflicts of Interest" tags [conflict_of_interest] in [manual] """
+  Members disclose a conflict in writing and recuse themselves if they were
+  involved, have a personal relationship or shared employer with a party, or
+  hold private information that could bias them. Reports about a member go
+  to any other member; reports about all chairs go to the DSF Board.
+"""
+clause danger "Physical Danger" in [reporting, manual] """
+  Anyone in physical danger should contact law enforcement first. Any
+  Working Group member must act alone where needed to protect safety.
+"""
+clause flagging "Flagged Records" in [manual] """
+  A record may be flagged when a violation was handled but a risk of future
+  violations remains; flagged records may be shared with conference organizers.
+"""
+clause affiliates "Affiliated Programs" in [manual] """
+  Affiliated programs may designate the Working Group as their escalation
+  point if they have their own code of conduct, a named contact, and publish
+  transparency reports at least annually. Their decisions may be escalated to
+  the Working Group within 30 days.
+"""
+
+transparency {
+  cadence annual
+  publisher cocwg
+  anonymized
+  contents ["Statistics every six months: reports, people named, actions taken, bans and flags", "Annual report: reports by space, violation types, outcomes, trends and lessons learned"]
+}
+
+# ---------------------------------------------------------------- documented gaps
+waive I5 for board "The sources state no size or quorum for the DSF Board's handling of conduct cases."
+waive I5 for ocwg "The sources state no size or quorum for the Online Community Working Group."
+waive I5 for event_team "An event team needs only one named contact, so a single recusal can leave it unable to act; escalation to the Working Group is the remedy."
+waive I12 for board "No route is stated for a report that concerns both all Working Group chairs and the DSF Board."
+waive I4 "Reconsideration by the DSF Board has no stated time limit, and Board decisions have no further appeal."
+waive G8 "A pledge and encouraged behaviors, but no separate values statement."
+waive I15 "The documents make the person responsible for AI output but do not say what happens to an automated agent's account at each step of the ladder."

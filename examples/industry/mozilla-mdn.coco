@@ -1,0 +1,160 @@
+# Mozilla Community Participation Guidelines, as enforced on MDN Web Docs.
+# Unofficial formal model, paraphrased from the published documents
+# (CPG v3.1, CC BY-SA 3.0; reporting guide CC BY 3.0; MDN under a Creative Commons license).
+# Modelling notes:
+#  * MDN's enforcement guidelines supply the ladder (levels 1-4; level 0 "no
+#    action" is not a response to a violation) and the "separate, impartial
+#    panel" that hears appeals and leadership-related cases.  The main
+#    Mozilla CPG states no such panel and no appeal time limits.
+#  * Reports about Mozilla employees go to the employee hotline (external
+#    here: Mozilla HR processes).
+
+coco 0.1
+
+project mdn "Mozilla MDN Web Docs" {
+  version "CPG 3.1 with MDN enforcement guidelines, as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "mdn-cpg-report@mozilla.com"
+  lineage "the Mozilla Community Participation Guidelines version 3.1"
+  note "Unofficial formal model of the Mozilla Community Participation Guidelines as enforced on MDN Web Docs, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official Mozilla document."
+  source "https://www.mozilla.org/en-US/about/governance/policies/participation/"
+  source "https://www.mozilla.org/en-US/about/governance/policies/participation/reporting/"
+  source "https://developer.mozilla.org/en-US/docs/MDN/Community/Community_Participation_Guidelines"
+}
+
+value respectful    "Be Respectful"            "Value each other's ideas, styles and viewpoints."
+value direct        "Be Direct but Professional" "Raise and discuss difficult issues, respectfully."
+value inclusive     "Be Inclusive"             "Seek diverse perspectives."
+value perspectives  "Understand Different Perspectives" "Strive to understand others, not just to be heard."
+value differences   "Appreciate and Accommodate Our Similarities and Differences" "Respect people of every background."
+value lead          "Lead by Example"          "Model the behavior we want to see."
+
+severity 1..3 {
+  level 1 "minor violation"
+  level 2 "moderate violation"
+  level 3 "serious breach of the guidelines"
+}
+factor repeated  "Repeated minor violations"
+factor continued "Continued or escalating violations" implies repeated
+
+role mdn_team "MDN Community Management member"
+role panelist "Impartial panel member"
+role cpg_staff "Mozilla CPG staff"
+
+fact employee   "The reported person is a Mozilla employee"
+fact leadership "The case is related to MDN project leadership"
+fact elsewhere  "The incident is outside MDN spaces (other Mozilla spaces or events)"
+
+body mdn_cm "MDN Community Management" {
+  drawn_from [mdn_team]
+  text "Investigates reports, decides severity, applies actions, and communicates outcomes; keeps private records."
+}
+
+body panel "Separate impartial panel" {
+  drawn_from [panelist]
+  text "Hears appeals and leadership-related cases. Its composition is not stated."
+}
+
+body cpg_lead "Community Participation Guidelines Response Lead" {
+  members 1
+  quorum 1
+  drawn_from [cpg_staff]
+  text "Triages reports made under the Mozilla-wide guidelines and may involve colleagues, legal counsel or outside specialists."
+}
+
+body hr "Mozilla employee hotline and internal procedures" {
+  external
+  text "Reports about employees follow the staff anti-harassment policy; consequences can include discipline up to termination."
+}
+
+jurisdiction {
+  route when employee => hr
+  route when leadership or involves mdn_cm => panel
+  route when elsewhere and not involves cpg_lead => cpg_lead
+  default mdn_cm
+}
+
+scope activities online covered "All Mozilla activities online, including Mozilla forums, mailing lists, wikis, bug trackers and correspondence, and the MDN GitHub and Discord community."
+scope offline event covered "All Mozilla activities offline, including Mozilla spaces, events and offsites."
+scope rep representation covered "Representing Mozilla at events and on social media."
+
+behavior respectful_b encouraged "Be respectful."
+behavior direct_b     encouraged "Be direct but professional."
+behavior inclusive_b  encouraged "Be inclusive."
+
+behavior violence     restricted tags [safety, digital_safety] "Violence and threats of violence, including doxxing."
+behavior attacks      restricted tags [interpersonal] "Personal attacks."
+behavior derogatory   restricted tags [interpersonal] "Derogatory language."
+behavior sexual       restricted tags [interpersonal] "Unwelcome sexual attention or physical contact."
+behavior disruptive   restricted "Disruptive behavior."
+behavior influencing  restricted "Influencing unacceptable behavior, which carries the same consequences as the behavior itself."
+
+tier simple_warning rank 0 "Simple Warning" {
+  action "Level 1: a private written warning from project leadership, for minor violations."
+  repair "Feedback to the reported person on the expected behavior."
+}
+tier formal_warning rank 1 "Formal Warning" {
+  action "Level 2: a private written warning with guidance on how to fix the behavior and notice of the next-level consequences."
+  repair "Following the guidance given."
+}
+tier cooling_off rank 2 "Warning and Mandatory Cooling-off Period" {
+  action "Level 3: no interaction on community platforms or with the people involved; GitHub and Discord access temporarily revoked. The duration is not stated."
+  repair "Onboarding on the expected behavior."
+  reintegration "The person may rejoin after the onboarding."
+}
+tier ban rank 3 "Permanent Ban Across MDN and Mozilla Spaces" {
+  duration permanent
+  action "Level 4: deactivation of all Mozilla accounts, a permanent bar from digital and event spaces and from leadership roles, and revocation of trademark permissions."
+  repair "Not stated."
+}
+
+prescribe {
+  base simple_warning
+  decided_by handler
+  when severity >= 2 => formal_warning
+  when repeated => formal_warning
+  when continued => cooling_off
+  when severity >= 3 => ban
+}
+
+appeal from mdn_cm to panel "any party may appeal after a decision is communicated"
+appeal from cpg_lead to cpg_lead "appeals under the Mozilla-wide guidelines are emailed to cpg-questions@mozilla.com; the reviewer is not stated"
+
+process report "Handling a Report" {
+  owner mdn_cm
+  step received "Report received"
+  step acknowledged "Acknowledgement of receipt by email" by mdn_cm { after received }
+  step investigated "Confidential investigation" by mdn_cm { after acknowledged }
+  step decided "Severity decided and actions applied" by mdn_cm { after investigated }
+}
+
+channel mdn_email "MDN report email" {
+  address "mdn-cpg-report@mozilla.com"
+  handled_by mdn_cm
+  process report
+  confidential
+  anonymous
+}
+
+clause no_retaliation "No Retaliation" tags [anti_retaliation] in [code, reporting] """
+  Mozilla does not tolerate retaliation against people who report in good
+  faith; retaliation is reported through the same process.
+"""
+clause false_reports "Abuse of the Reporting Process" tags [false_reports] in [code, reporting] """
+  Anyone who abuses the reporting process violates the guidelines, with the
+  same consequences; false reporting, especially to retaliate or exclude, is
+  not tolerated.
+"""
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  Reports are handled discreetly and shared only with the people who need to
+  investigate, respond or advise; the reporter's privacy is kept unless they
+  consent otherwise. Anonymous reports are investigated with extra care.
+"""
+
+waive I5 for mdn_cm "The size and quorum of MDN Community Management are not stated."
+waive I5 for panel "The composition of the impartial panel is not stated."
+waive I5 for cpg_lead "Reports under the Mozilla-wide guidelines are triaged by a single Response Lead, who cannot recuse without leaving the case unhandled."
+waive I12 for panel "No route is stated for a leadership-related case that involves the impartial panel itself."
+waive I4 "Appeals to the impartial panel have no time limit; panel decisions have no further appeal; Mozilla-wide appeals go to a mailbox whose reviewer is not stated."
+waive G5 "No transparency reporting; records are kept private."
+waive G7 "Receipt is acknowledged by email, but no time is stated."

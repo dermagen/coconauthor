@@ -1,0 +1,232 @@
+# CNCF Code of Conduct governance -- the most elaborate federation-level CoC.
+# Unofficial formal model, paraphrased from the published documents (CC BY 4.0).
+# Modelling notes:
+#  * The jurisdiction policy is encoded as first-match routes over case facts.
+#    `involves cncf_cocc` stands for "fewer than the minimum unconflicted
+#    members are available" (at least one member with no conflict and three
+#    with no hard conflict), which transfers the case to the Linux Foundation.
+#  * The procedures list remedies as non-exhaustive "examples" without a
+#    severity mapping, so no prescription rules are stated: the checker
+#    reports the heavier responses as unreachable, which is the finding.
+#  * The CoC page promises a response "within three business days"; the
+#    incident procedures say "usually within a few business days".
+
+coco 0.1
+
+project cncf "Cloud Native Computing Foundation" {
+  version "CoC v1.3, as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "conduct@cncf.io"
+  lineage "the Contributor Covenant, version 2.0"
+  note "Unofficial formal model of the CNCF Code of Conduct governance, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official CNCF or Linux Foundation document."
+  source "https://github.com/cncf/foundation/blob/main/code-of-conduct.md"
+  source "https://www.cncf.io/conduct/committee/"
+  source "https://github.com/cncf/foundation/blob/main/code-of-conduct/coc-incident-resolution-procedures.md"
+  source "https://github.com/cncf/foundation/blob/main/code-of-conduct/coc-committee-jurisdiction-policy.md"
+  source "https://github.com/cncf/foundation/blob/main/code-of-conduct/coc-committee-charter.md"
+}
+
+severity 1..3 {
+  level 1 "minor"
+  level 2 "serious"
+  level 3 "severe"
+}
+factor repeated "Part of a pattern rather than an isolated incident"
+
+# ---------------------------------------------------------------- bodies
+role community "CNCF community member"
+role staff     "CNCF staff member"
+role toc_member "TOC member"
+role responder "Project-level code of conduct responder"
+
+fact project_team     "The incident occurred entirely within one CNCF project that has its own code of conduct team"
+fact multi_project    "The incident is project-agnostic or affects several CNCF projects"
+fact lf_event         "The incident occurred at an event produced by the Linux Foundation with professional events staff"
+fact legal_risk       "Laws may have been violated, or the incident exposes CNCF, the Linux Foundation or leaders to legal risk"
+fact other_lf         "The incident affects Linux Foundation communities other than CNCF"
+
+body cocc "CNCF Code of Conduct Committee" {
+  members 5
+  alternates 3
+  quorum 3
+  decision consensus_then_majority
+  appointed_by toc
+  term 2y
+  max_per_employer 2
+  drawn_from [community, staff]
+  escalates_to lf
+  text "Three community members elected by the TOC (two-year terms, Condorcet ballot) and two CNCF-appointed staff members, plus elected and staff alternates. No more than two of the six elected primaries and alternates may come from one company. A majority of non-conflicted members is a quorum; permanent action needs a majority of non-conflicted members."
+}
+
+body project "Project code of conduct responders" {
+  drawn_from [responder]
+  escalates_to cocc
+  text "A project's own code of conduct team (for example the Kubernetes Code of Conduct Committee). It must notify the CNCF committee of every incident, and transfer incidents outside its jurisdiction."
+}
+
+body toc "Technical Oversight Committee" {
+  drawn_from [toc_member]
+  text "Elects the community members of the CNCF Code of Conduct Committee."
+}
+
+body lf "The Linux Foundation (including its Events team)" {
+  external
+  text "Has jurisdiction over LF-produced events, incidents spanning several LF communities, and incidents the CNCF committee transfers."
+}
+
+body lf_legal "Linux Foundation legal counsel" {
+  external
+  text "Must be consulted on legal risk, and before a ban or suspension longer than two months or publicly naming an accused person."
+}
+
+# Order matters (first match wins).  A project keeps incidents entirely within
+# it; the committee's own conflict transfers only the cases the committee
+# would otherwise handle.  (An earlier version put the committee-conflict
+# route before the project route; `cococ compose` on kubernetes.coco exposed
+# that it sent purely in-project incidents to the Linux Foundation.)
+jurisdiction {
+  route when lf_event or other_lf => lf
+  route when legal_risk => lf
+  route when project_team and not multi_project and not involves project => project
+  route when involves cocc => lf
+  default cocc
+}
+
+# CNCF sits within the Linux Foundation.  The LF's own published code (an
+# events code) never names CNCF or its committee, hence `as none`; CNCF's
+# "Linux Foundation" body corresponds to the LF's event organizers.
+# Check with:  cococ compose examples/industry/cncf.coco
+federation lf "linux-foundation.coco" {
+  as none
+  map lf => organizers
+  map lf_event => at_event
+}
+
+# ---------------------------------------------------------------- scope
+scope spaces online covered "Within CNCF project and community spaces."
+scope directed other covered "In other spaces, when words or actions are directed at or about a CNCF project, the CNCF community, or another participant in the context of a CNCF activity."
+scope events event covered "At CNCF events; events produced by the Linux Foundation also apply the LF Events Code of Conduct."
+
+# ---------------------------------------------------------------- behaviors
+behavior empathy     encouraged "Demonstrate empathy and kindness toward others."
+behavior viewpoints  encouraged "Respect differing opinions, viewpoints and experiences."
+behavior feedback    encouraged "Give and gracefully accept constructive feedback."
+behavior responsible encouraged "Accept responsibility, apologize to those affected, and learn from mistakes."
+behavior community   encouraged "Focus on what is best for the overall community."
+behavior inclusive   encouraged "Use welcoming and inclusive language."
+
+behavior sexualized  restricted tags [interpersonal] "Sexualized language or imagery."
+behavior trolling    restricted tags [interpersonal] "Trolling, insulting or derogatory comments, and personal or political attacks."
+behavior harassment  restricted tags [interpersonal] "Public or private harassment."
+behavior private_info restricted tags [digital_safety, privacy] "Publishing others' private information without explicit permission."
+behavior violence    restricted tags [safety] "Violence, threatening violence, or encouraging others to do so."
+behavior stalking    restricted tags [safety, digital_safety] "Stalking or following someone without their consent."
+behavior contact     restricted tags [interpersonal] "Unwelcome physical contact."
+behavior attention   restricted tags [interpersonal] "Unwelcome sexual or romantic attention or advances."
+behavior campaigning restricted "Political campaigning unrelated to cloud native technology."
+behavior unprofessional restricted "Other conduct that could reasonably be considered inappropriate in a professional setting."
+behavior tampering   restricted tags [process] "Knowingly providing false or misleading information in an investigation, or tampering with one."
+behavior retaliation restricted tags [process] "Retaliating against a person for reporting an incident or acting as a witness."
+
+# ---------------------------------------------------------------- remedies (listed as non-exhaustive examples)
+tier warning rank 0 "Warning" {
+  action "A warning, with content removal, an apology, education, mentoring or coaching as appropriate."
+  repair "Mediation or a restorative conversation if all parties consent; no one is compelled to interact."
+}
+tier leadership rank 1 "Removal from a Leadership Role" {
+  action "Temporary or permanent removal from a leadership role."
+  repair "Remediation agreed with the committee; failure to meet obligations may lead to further action."
+}
+tier suspension rank 2 "Temporary Suspension" {
+  action "Temporary suspension from the community or project."
+  repair "Remediation agreed with the committee."
+  consult lf_legal
+}
+tier ban rank 3 "Permanent Ban" {
+  duration permanent
+  action "Permanent ban from the community or project."
+  repair "Systemic issues behind the incident are referred to the appropriate CNCF governing body."
+  consult lf_legal
+}
+
+prescribe {
+  base warning
+  decided_by handler
+}
+
+appeal from project to cocc "only if the project lacked jurisdiction, hard-conflicted people decided, the evaluation was unfair, policies or laws were violated, or the outcome is grossly disproportionate or inadequate"
+
+# ---------------------------------------------------------------- procedures
+process report "Incident Resolution" {
+  owner cocc
+  step received "Report received"
+  step acknowledged "Reporter receives a response" by cocc {
+    within 3bd of received per "CNCF Code of Conduct v1.3"
+  }
+  step jurisdiction "Jurisdiction confirmed, or the incident transferred" by cocc { after acknowledged }
+  step investigated "Investigation completed" by cocc { after jurisdiction }
+  step resolved "Remediation decided and results communicated" by cocc { after investigated }
+}
+
+process emergency "Emergency Interim Action" {
+  owner cocc
+  step action "A single member, acting in good faith, takes immediate temporary action" by cocc
+  step review "The committee confirms or reverses the action" by cocc { after action }
+}
+
+channel email "Email to the CNCF Code of Conduct Committee" {
+  address "conduct@cncf.io"
+  handled_by cocc
+  process report
+  confidential
+}
+
+channel slack "Anonymous report through an individual committee member on CNCF Slack" {
+  address "CNCF Slack direct message"
+  handled_by cocc
+  process report
+  confidential
+  anonymous
+}
+
+# ---------------------------------------------------------------- clauses
+clause retaliation "No Retaliation" tags [anti_retaliation] in [code, reporting] """
+  Retaliation against people who report in good faith or assist as witnesses
+  is prohibited and is itself a violation of the Code of Conduct.
+"""
+clause false_info "False Information and Tampering" tags [false_reports] in [code, reporting] """
+  Knowingly providing false or misleading information in an investigation,
+  or tampering with one, is prohibited. The committee may decide not to
+  notify the accused of a meritless or bad-faith report.
+"""
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  Confidential information is available only to members without a hard
+  conflict. Reporter and harmed-party identities are not disclosed without
+  permission, except to the few people who need them and are bound to
+  confidentiality, or where the law requires.
+"""
+clause conflicts "Hard and Soft Conflicts" tags [conflict_of_interest] in [manual] """
+  A hard conflict (being a party, a close personal or professional
+  relationship, or several soft conflicts) excludes a member from the case.
+  A soft conflict (same employer, appearance of conflict) removes the vote
+  but may allow discussion. Merely witnessing an incident is not a conflict.
+"""
+clause records "Central Records" in [manual] """
+  Project responders notify the CNCF committee of every incident, with a
+  summary and the accused's name, so that prior violations can be checked,
+  and report the outcome when resolved.
+"""
+clause legal "Legal Risk" in [manual] """
+  Responders consult Linux Foundation legal counsel promptly when someone is
+  injured, a lawsuit is threatened, police are involved, a party has a
+  lawyer, or a law may have been violated, and before a ban or suspension of
+  more than two months or naming an accused person publicly.
+"""
+
+# ---------------------------------------------------------------- documented gaps
+waive I5 for project "Each project sets its own responder team; the CNCF documents state no size or quorum for it."
+waive I5 for toc "The TOC's size and quorum are outside the code of conduct documents."
+waive I4 "Appeals exist only from project decisions to the CNCF committee, with no time limit; decisions of the CNCF committee itself have no stated appeal."
+waive I7 "Scope is defined by direction at the CNCF context rather than by official representation."
+waive G5 "Information may be shared for transparency reports modelled on the Linux Foundation's, but no cadence or publisher is stated."
+waive G8 "No separate values statement."

@@ -1,0 +1,184 @@
+# Python Software Foundation Code of Conduct, with PyCon US event handling.
+# Unofficial formal model, paraphrased from the published policies (CC BY-SA 3.0).
+# Modelling notes:
+#  * The incident quorum is not stated; the legacy charter's quorum for
+#    policy votes (half of the voting members plus one) is used and labelled.
+#  * `involves wg` stands for "more than two lead responders must recuse",
+#    after which a PSF Board member becomes temporary lead responder.
+#  * Possible responses are listed without a severity mapping or durations.
+
+coco 0.1
+
+project psf "Python Software Foundation" {
+  version "as retrieved 2026-12-06"
+  effective 2026-12-06
+  contact "conduct-wg@python.org"
+  lineage "sources credited by the PSF, including the Geek Feminism wiki, the Citizen Code of Conduct, the Contributor Covenant 1.4, Django, and the PyCon and Rust codes"
+  note "Unofficial formal model of the Python Software Foundation Code of Conduct and its enforcement procedures, built for analysis from the sources listed below as retrieved on 2026-12-06. It is not an official PSF or PyCon US document."
+  source "https://policies.python.org/python.org/code-of-conduct/"
+  source "https://policies.python.org/python.org/code-of-conduct/Enforcement-Procedures/"
+  source "https://policies.python.org/python.org/code-of-conduct/Procedures-for-Reporting-Incidents/"
+  source "https://wiki.python.org/psf/working-groups/Conduct/Charter.html"
+  source "https://policies.python.org/us.pycon.org/code-of-conduct/Enforcement-Procedures/"
+}
+
+value open        "Open"        "Open to collaboration, whether on code, documentation or events."
+value considerate "Considerate" "Considerate of others' time, effort, and points of view."
+value respectful  "Respectful"  "Respectful of different viewpoints and experiences."
+
+severity 1..3
+factor warned "A warning or final warning has already been given"
+
+role wg_member "Conduct Working Group voting member"
+role director  "PSF Board director"
+role staff     "PyCon US staff member"
+
+fact at_event "The incident happened at PyCon US or another PSF event with its own code of conduct team"
+
+body wg "PSF Code of Conduct Working Group" {
+  members 10
+  quorum 6
+  decision two_thirds
+  drawn_from [wg_member]
+  escalates_to board
+  text "Ten voting members at the time of modelling. Consequences need a two-thirds majority of members without a conflict. The quorum shown (half of voting members plus one) is the legacy charter's quorum for policy votes; no incident quorum is stated. Recommended responses go to the space's administrators for approval."
+}
+
+body board "PSF Board of Directors" {
+  drawn_from [director]
+  text "Receives monthly reports, votes on policy changes, keeps the event ban list, and supplies a temporary lead responder when more than two must recuse."
+}
+
+body event_staff "PyCon US event staff (lead incident responders)" {
+  drawn_from [staff]
+  escalates_to wg
+  text "Handle in-person incidents at the event and discuss reports with the Working Group."
+}
+
+jurisdiction {
+  route when involves wg => board
+  route when at_event and not involves event_staff => event_staff
+  default wg
+}
+
+scope events event covered "PSF events and events of PSF fiscal sponsorees, including official venue spaces and event social channels."
+scope online online covered "PSF online spaces: python.org mailing lists, discuss.python.org, PSF Discord and Slack, PSF-controlled GitHub organizations, and other PSF-administered spaces."
+scope harm other covered "Incidents outside the community when a member's mental health or physical safety may be harmed."
+
+behavior open_b      encouraged "Be open to collaboration."
+behavior community   encouraged "Focus on what is best for the community."
+behavior acknowledge encouraged "Acknowledge time and effort."
+behavior viewpoints  encouraged "Respect differing viewpoints and experiences."
+behavior empathy     encouraged "Show empathy towards other community members."
+behavior criticism   encouraged "Gracefully accept constructive criticism."
+behavior inclusive   encouraged "Use welcoming and inclusive language."
+
+behavior harassment  restricted tags [interpersonal] "Harassment of any participants in any form."
+behavior intimidation restricted tags [safety, digital_safety] "Deliberate intimidation, stalking or following."
+behavior logging     restricted tags [digital_safety] "Logging or taking screenshots of online activity for harassment purposes."
+behavior private_info restricted tags [digital_safety, privacy] "Publishing private information without permission."
+behavior threats     restricted tags [safety] "Violent threats, or incitement of violence, suicide or self-harm."
+behavior sock        restricted tags [digital_safety] "Creating additional online accounts to harass others or evade a ban."
+behavior sexual      restricted tags [interpersonal] "Sexual language and imagery in online communities or at events."
+behavior jokes       restricted tags [interpersonal] "Insults, put-downs or jokes based on stereotypes."
+behavior swearing    restricted "Excessive swearing."
+behavior attention   restricted tags [interpersonal] "Unwelcome sexual attention or advances."
+behavior contact     restricted tags [interpersonal] "Unwelcome physical contact, including simulated contact."
+behavior social      restricted tags [interpersonal] "A pattern of inappropriate social contact."
+behavior disruption  restricted "Sustained disruption of online discussion, talks or other events."
+behavior one_on_one  restricted tags [interpersonal] "Continued one-on-one communication after requests to stop."
+
+tier warning rank 0 "Warning" {
+  action "A verbal or emailed warning, with a behavioral modification plan where warranted."
+  repair "A behavior plan, for example avoiding certain language, discussions or channels."
+}
+tier final_warning rank 1 "Final Warning" {
+  action "A final warning, with a behavioral modification plan."
+  repair "A behavior plan, possibly including removal of moderator or leadership rights."
+}
+tier temporary rank 2 "Temporary Removal" {
+  action "Temporary removal from the online community or event; at events, without refund."
+  repair "A behavior plan agreed with the Working Group; the duration is not stated."
+}
+tier permanent rank 3 "Permanent Removal" {
+  duration permanent
+  action "Permanent removal from the online community, or a ban from PSF events recorded on the Board's ban list."
+  repair "Not stated; an account of the incident may be published."
+}
+
+prescribe {
+  base warning
+  decided_by handler
+  when warned => final_warning
+}
+
+process report "Handling a Report" {
+  owner wg
+  step received "Report received"
+  step acknowledged "Emailed acknowledgement of receipt" by wg {
+    within 1w of received per "PSF Enforcement Procedures"
+  }
+  step discussed "Non-conflicted members meet, evaluate, and vote" by wg { after acknowledged }
+  step admins "Space administrators reply to the recommended response" by wg {
+    within 1w of discussed per "PSF Enforcement Procedures"
+  }
+  step followup "Reporter receives a follow-up or status update" by wg {
+    within 1w of discussed per "PSF Enforcement Procedures"
+  }
+}
+
+process event_report "Handling a Report at PyCon US" {
+  owner event_staff
+  step received "Report received by event staff"
+  step acknowledged "Acknowledgement of receipt" by event_staff {
+    within 24h of received per "PyCon US Enforcement Procedures"
+  }
+  step decided "Response decided" by event_staff { after acknowledged }
+  step followup "Reporter receives a follow-up" by event_staff {
+    within 1w of decided per "PyCon US Enforcement Procedures"
+  }
+}
+
+channel email "Email to the Conduct Working Group" {
+  address "conduct-wg@python.org"
+  handled_by wg
+  process report
+  confidential
+}
+
+channel pycon "Email to PyCon US incident responders" {
+  address "pycon-us-report@python.org"
+  handled_by event_staff
+  process event_report
+  confidential
+}
+
+clause weapons "Weapons Policy" in [code] """
+  No weapons are allowed at PSF events. Anyone seen with a weapon is asked to
+  leave and may return only without it.
+"""
+clause good_faith "Good Faith" tags [false_reports] in [reporting] """
+  Reports are welcome even when the reporter is unsure a violation occurred.
+  Reports not made in good faith may receive no response.
+"""
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  Reports are kept confidential and anonymized when discussed with the
+  reported person; documents are shared only with non-conflicted members.
+"""
+clause conflicts "Conflicts of Interest" tags [conflict_of_interest] in [manual] """
+  Members need only state that a conflict exists, not why; conflicted members
+  leave the discussion and do not vote.
+"""
+clause emergencies "Emergencies" in [reporting] """
+  The PSF is not equipped to handle emergencies: anyone in danger should
+  contact local emergency services. Any lead incident responder may act to
+  ensure safety.
+"""
+
+waive I5 for board "The Board's size and quorum are outside the code of conduct documents."
+waive I5 for event_staff "Event responders are staff on duty, not a deciding body with a stated quorum."
+waive I12 for board "No route is stated for a case in which both the Working Group's lead responders and the Board are conflicted."
+waive I4 "No appeal process is stated for the Working Group, the Board, or PyCon US staff."
+waive I7 "Official representation is not listed in the scope."
+waive G2 "No anti-retaliation clause; reporters may only flag retaliation concerns in their report."
+waive G5 "A 2024 transparency report is published, but cadence and anonymization are not stated."

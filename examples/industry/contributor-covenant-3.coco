@@ -1,0 +1,130 @@
+# Contributor Covenant 3.0 -- the template most project codes derive from.
+# Unofficial formal model, paraphrased from the published text (CC BY-SA 4.0).
+# Modelling notes:
+#  * The template leaves reporting means and the moderation team to the
+#    adopter ("[NOTE: ...]" placeholders); those gaps are recorded as waivers.
+#  * The ladder's "Event" descriptions are encoded as a severity scale plus
+#    escalation factors that imply one another (a pattern implies a prior
+#    warning; unresolved repetition implies a pattern).
+
+coco 0.1
+
+project cc3 "Contributor Covenant 3.0 (template)" {
+  version "3.0"
+  effective 2025-07-28
+  lineage "the Contributor Covenant, version 3.0, stewarded by the Organization for Ethical Source"
+  note "Unofficial formal model of the Contributor Covenant 3.0 template, built for analysis. It is not the official text; see the sources."
+  source "https://www.contributor-covenant.org/version/3/0/code_of_conduct/"
+}
+
+pledge """
+  We pledge to make our community welcoming, safe, and equitable for all, and
+  to promote the dignity, rights and contributions of every person.
+"""
+
+# ---------------------------------------------------------------- assessment
+severity 1..4 {
+  level 1 "a violation"
+  level 2 "a more serious violation"
+  level 3 "a serious violation"
+  level 4 "so serious that the person cannot safely remain"
+}
+factor warned     "A repeat of a violation the person was already warned about"
+factor pattern    "A pattern of repeated violations despite warnings" implies warned
+factor unresolved "Repeated violations that the other steps failed to resolve" implies pattern
+
+role moderator "Community Moderator"
+
+body moderators "Community Moderators" {
+  drawn_from [moderator]
+  text "Investigate reports and decide responses. The template does not define the team's size or procedure."
+}
+
+scope spaces online covered "All community spaces."
+scope rep representation covered "When someone officially represents the community, for example through an official email address, social media account, or as an appointed representative at an event."
+
+# ---------------------------------------------------------------- behaviors
+behavior purpose     encouraged "Respect the purpose of the community, its activities and how it gathers."
+behavior kindness    encouraged "Engage kindly and honestly with others."
+behavior viewpoints  encouraged "Respect different viewpoints and experiences."
+behavior responsible encouraged "Take responsibility for our actions and their consequences."
+behavior feedback    encouraged "Give and gracefully accept constructive feedback."
+behavior repairing   encouraged "Commit to repairing harm when it occurs."
+behavior wellbeing   encouraged "Behave in other ways that promote the well-being of the community."
+
+behavior harassment     restricted tags [interpersonal] "Harassment: violating explicitly expressed boundaries, or continuing unwanted attention after a clear request to stop."
+behavior character      restricted tags [interpersonal] "Character attacks: insulting, demeaning or pejorative comments about a person or group."
+behavior stereotyping   restricted tags [interpersonal] "Stereotyping or discrimination: characterizing or excluding people on the basis of identity."
+behavior sexualization  restricted tags [interpersonal] "Sexualization: behaving in a way generally considered inappropriately intimate."
+behavior confidentiality restricted tags [digital_safety, privacy] "Violating confidentiality: sharing or acting on someone's personal or private information without permission."
+behavior endangerment   restricted tags [safety] "Endangerment: causing, encouraging or threatening violence or other harm."
+behavior wellbeing_threat restricted "Behaving in other ways that threaten the well-being of the community."
+behavior misleading     restricted tags [other_restriction] "Misleading identity: impersonating someone, including to evade enforcement."
+behavior credit         restricted tags [other_restriction] "Failing to credit sources: not attributing the work of others where appropriate."
+behavior promotion      restricted tags [other_restriction] "Promotional materials: sharing marketing content outside community norms."
+behavior irresponsible  restricted tags [other_restriction] "Irresponsible communication: presenting content about restricted behaviors without due care."
+
+# ---------------------------------------------------------------- Addressing and Repairing Harm
+tier warning rank 0 "Warning" {
+  action "A private, written warning from the Community Moderators."
+  repair "For example a private written apology, acknowledging responsibility, and seeking clarification on expectations."
+}
+tier limited rank 1 "Temporarily Limited Activities" {
+  action "A private, written warning with a time-limited cooldown, which may cover certain channels or certain people."
+  repair "For example an apology, using the cooldown to reflect, and thoughtful re-entry afterwards."
+}
+tier suspension rank 2 "Temporary Suspension" {
+  action "A private, written warning with conditions for return from a temporary suspension."
+  repair "Respecting the suspension, meeting the conditions for return, and thoughtful reintegration."
+}
+tier ban rank 3 "Permanent Ban" {
+  duration permanent
+  action "Removal of access to all community spaces, tools and channels; to be used rarely and with strong reasoning."
+  repair "The template states that no repair is possible at this level."
+}
+
+prescribe {
+  base warning
+  decided_by moderators
+  when severity >= 2 => limited
+  when warned => limited
+  when severity >= 3 => suspension
+  when pattern => suspension
+  when severity >= 4 => ban
+  when unresolved => ban
+}
+
+process report "Handling a Report" {
+  owner moderators
+  step received "Report received"
+  step investigated "Report investigated" by moderators { after received }
+  step addressed "Response decided and carried out privately" by moderators { after investigated }
+}
+
+channel adopter "The adopter's reporting means (placeholder in the template)" {
+  address "to be described by the adopting community"
+  handled_by moderators
+  process report
+  confidential
+}
+
+clause confidential "Confidentiality" tags [confidentiality] in [reporting, enforcement] """
+  Investigations and enforcement are kept as transparent as possible while
+  prioritizing safety and confidentiality; enforcement is carried out
+  privately with the people involved.
+"""
+
+clause discretion "Discretion" in [enforcement] """
+  The ladder is a guideline. Lower steps may be skipped depending on the
+  severity of a violation, and the ladder does not limit the moderators'
+  discretion.
+"""
+
+# ---------------------------------------------------------------- documented gaps
+waive I5 for moderators "The template leaves the size, quorum and procedure of the moderation team to the adopter."
+waive I4 "The template defines no appeal process."
+waive G2 "No anti-retaliation clause."
+waive G3 "No clause on false or bad-faith reports."
+waive G5 "No transparency reporting beyond a general commitment to transparency."
+waive G7 "Moderators 'make every effort to respond in a timely manner'; no time is stated."
+waive G8 "A pledge, but no separate values statement."

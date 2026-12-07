@@ -1,0 +1,258 @@
+# Coconauthor specification for a fictional mid-sized open-source project.
+# It applies the "gold standard" recommendations: a restorative ladder with
+# repair at every step (Contributor Covenant 3.0), an independent appeals
+# panel, anti-retaliation and false-report clauses, a digital-safety clause,
+# consistent response deadlines, and anonymized transparency reports.
+
+coco 0.1
+
+project acme "Acme Widgets" {
+  version "1.0.0"
+  effective 2026-12-06
+  contact "conduct@acme.example"
+  lineage "the structure of the Contributor Covenant 3.0 (wording written for this example)"
+  profile gold
+}
+
+pledge """
+  Acme Widgets is a project for everyone who wants to build it with us. We will
+  keep our spaces safe and fair for every participant, whatever their
+  background, identity, body, beliefs, language or level of experience, and we
+  will give every contribution the same careful attention.
+"""
+
+value respect     "Respect"     "We treat every person as a peer whose time and work matter."
+value repair      "Repair"      "When harm happens, we aim first to stop it and then to repair it."
+value openness    "Openness"    "We decide in the open where we can, and explain ourselves where we cannot."
+value safety      "Safety"      "Nobody should fear for their safety, online or offline, because they took part."
+
+# ---------------------------------------------------------------- assessment
+severity 1..4 {
+  level 1 "minor: inappropriate but not targeted"
+  level 2 "moderate: targeted at a person or group, or disruptive"
+  level 3 "serious: sustained, or causing real harm"
+  level 4 "severe: endangers someone or exposes them to harm"
+}
+
+factor repeated "The behavior continued after a correction or warning"
+factor pattern  "The behavior is part of a pattern across several people or spaces"
+factor threat   "The behavior threatens someone's physical or psychological safety"
+factor ai_assisted neutral "The behavior was produced with an AI tool or carried out through an automated agent"
+
+# ---------------------------------------------------------------- who answers for what
+# An automated agent (a bot, a script, an AI coding assistant opening issues or
+# pull requests) is not a member of the community in its own right: someone
+# answers for it.  Using AI never changes the response (`ai_assisted` is neutral).
+actor person "Person" accountable
+actor organization "Organisation" accountable
+actor agent "Automated agent" {
+  answerable operator
+  text "A bot, script or AI agent acting in project spaces, including AI coding assistants that open issues, pull requests or comments."
+}
+actor operator "Agent operator" {
+  answerable person
+  text "The account holder who runs or deploys the agent; where an organisation deploys it, the organisation's representative in the project."
+}
+
+# ---------------------------------------------------------------- people and bodies
+role contributor "Contributor"
+role maintainer  "Maintainer"
+role moderator   "Community moderator"
+role steward     "Steering council member"
+role external    "Independent member from outside the project"
+
+body cwg "Conduct Working Group" {
+  members 5
+  quorum 3
+  drawn_from [moderator, maintainer]
+  escalates_to council
+  text "The Conduct Working Group receives reports, investigates, and decides responses."
+}
+
+body appeals "Independent Appeals Panel" {
+  members 3
+  quorum 2
+  drawn_from [external]
+  escalates_to council
+  text "The Appeals Panel reviews contested decisions. None of its members serve on the Conduct Working Group."
+}
+
+body council "Steering Council" {
+  members 5
+  quorum 3
+  drawn_from [steward]
+  text "The Steering Council handles reports involving Working Group members and appoints both panels."
+}
+
+# ---------------------------------------------------------------- scope
+scope spaces  online covered         "In all project spaces: repositories, issue trackers, chat, forums, and mailing lists."
+scope events  event covered          "At project events, in person or online, including social activities around them."
+scope rep     representation covered "When someone officially represents the project, such as using an official account or speaking at an event."
+scope private private excluded       "Private conduct with no connection to the community, unless it threatens the safety of community members."
+
+# ---------------------------------------------------------------- behaviors
+behavior empathy   encouraged "Be kind, and assume the person on the other side of the screen is doing their best."
+behavior respect   encouraged "Disagree with ideas, not with people, and leave room for other experiences and views."
+behavior feedback  encouraged "Offer criticism that helps, and take criticism without taking offence."
+behavior ownership encouraged "Own your mistakes: acknowledge them, make amends, and do better next time."
+behavior community encouraged "Put what helps the project and its people ahead of winning an argument."
+
+behavior harassment restricted severity 3 tags [interpersonal] "Harassment: continuing to contact, follow or target someone after they have asked you to stop, or ignoring boundaries they have stated."
+behavior character_attacks restricted severity 2 tags [interpersonal] "Personal attacks: insults, mockery or contempt aimed at a person or a group rather than at their work."
+behavior stereotyping restricted severity 2 tags [interpersonal] "Discrimination: judging, excluding or belittling people because of who they are, or who they are assumed to be."
+behavior sexualization restricted severity 3 tags [interpersonal] "Unwanted sexual attention: sexual remarks, imagery or advances in project spaces."
+behavior violence restricted severity 4 min_tier suspension tags [safety] "Violating someone's safety: threatening violence, or encouraging self-harm."
+behavior doxxing restricted severity 4 min_tier suspension tags [digital_safety, privacy] "Doxxing: publishing, or compiling with data brokers or AI tools, private information about someone without consent." {
+  example "Posting someone's home address that was found through a people-search site."
+}
+behavior impersonation restricted severity 3 tags [digital_safety] "Deceptive impersonation: creating synthetic or manipulated media, or accounts, that present someone as saying or doing what they did not."
+behavior brigading restricted severity 3 tags [digital_safety] "Brigading: organizing others to flood a person or space with hostile messages, reports, or reviews."
+behavior misleading_identity restricted severity 2 tags [other_restriction] "Misleading identity: pretending to be someone else, or misstating whom you represent."
+behavior uncredited restricted severity 1 tags [other_restriction] "Uncredited work: passing off someone else's work, or AI-generated work, as your own."
+behavior promotion restricted severity 1 tags [other_restriction] "Spam and advertising: posting commercial or self-promotional content that does not serve the community."
+behavior unreviewed_ai restricted severity 1 tags [ai, other_restriction] "Unreviewed AI output: submitting AI-generated contributions, reports or comments that the submitter has not reviewed and cannot vouch for."
+behavior undisclosed_agent restricted severity 2 tags [ai, other_restriction] "Undisclosed automation: operating an automated agent in project spaces without identifying it as automated and naming its operator."
+behavior agent_flooding restricted severity 2 tags [ai, digital_safety] "Automated flooding: letting an agent open issues, pull requests or comments at a volume that burdens maintainers."
+behavior irresponsible_communication restricted severity 1 tags [other_restriction] "Careless amplification: spreading claims you have not checked, or speaking for the project without authority."
+
+# ---------------------------------------------------------------- the ladder
+tier correction rank 0 "Correction" {
+  action "A private, written conversation that explains the impact of the behavior."
+  repair "The person acknowledges the impact and, where appropriate, apologizes to those affected."
+  appeal none
+}
+
+tier warning rank 1 "Warning" {
+  action "A formal written warning that states the consequences of further incidents."
+  repair "A private or public apology, as the affected people prefer, and an agreed change in behavior."
+  agent_action "The agent's account is paused until its operator confirms the cause is fixed."
+  appeal appeals within 30d
+}
+
+tier limited rank 2 "Limited Activities" {
+  duration 30d
+  action "No interaction with the people involved and restrictions on some community spaces for a set time."
+  repair "Completing agreed actions, for example a repair conversation facilitated by the Working Group."
+  reintegration "Activities are restored automatically at the end of the period if the agreed actions are complete."
+  agent_action "The agent's account is restricted to the same spaces for the same period, and its rate of activity is limited."
+  appeal appeals within 30d
+}
+
+tier suspension rank 3 "Suspension" {
+  duration 180d
+  action "A temporary suspension from all community spaces and activities."
+  repair "A written reflection on the harm and a reintegration plan agreed with the Working Group."
+  reintegration "Before returning, the person meets with the Working Group to confirm the reintegration plan."
+  agent_action "The agent's account and access tokens are suspended for the same period."
+  appeal appeals within 30d
+}
+
+tier ban rank 4 "Permanent Ban" {
+  duration permanent
+  action "A permanent ban from all community spaces and activities."
+  repair "The community supports the people harmed, as they request. The banned person may request reconsideration after two years."
+  agent_action "The agent's account is blocked and its tokens revoked; the operator may not run another agent here."
+  appeal appeals within 30d
+}
+
+prescribe {
+  base correction
+  decided_by cwg
+  when severity >= 2 => warning
+  when severity >= 3 => limited
+  when repeated => warning
+  when severity >= 2 and repeated => limited
+  when severity >= 3 and repeated => suspension
+  when severity >= 3 and pattern => suspension
+  when severity >= 4 => suspension
+  when threat => suspension
+  when severity >= 4 and threat => ban
+  when severity >= 4 and repeated => ban
+}
+
+# ---------------------------------------------------------------- procedures
+process report "Handling a Report" {
+  owner cwg
+  step received "Report received"
+  step acknowledged "Reporter receives an acknowledgement" by cwg {
+    within 3bd of received
+  }
+  step interim "Interim safety measures, if needed" by cwg {
+    within 2d of received
+  }
+  step investigated "Investigation completed" by cwg {
+    after acknowledged
+    within 21d of received
+  }
+  step decided "Decision taken" by cwg {
+    after investigated
+    within 28d of received
+  }
+  step notified "Reporter and reported person informed" by cwg {
+    within 3d of decided
+  }
+}
+
+process appeal "Handling an Appeal" {
+  owner appeals
+  step filed "Appeal filed"
+  step acknowledged "Appeal acknowledged" by appeals {
+    within 3bd of filed
+  }
+  step heard "Both parties heard" by appeals {
+    after acknowledged
+    within 14d of filed
+  }
+  step decided "Appeal decided" by appeals {
+    after heard
+    within 21d of filed
+  }
+}
+
+channel email "Email" {
+  address "conduct@acme.example"
+  handled_by cwg
+  process report
+  confidential
+}
+
+channel form "Anonymous web form" {
+  address "https://acme.example/conduct/report"
+  handled_by cwg
+  process report
+  confidential
+  anonymous
+}
+
+# ---------------------------------------------------------------- clauses
+clause no_retaliation "No Retaliation" tags [anti_retaliation] in [code, reporting] """
+  Retaliating against anyone who reports a concern, or who takes part in an
+  investigation, is itself a violation of this Code of Conduct and is handled
+  as a serious incident.
+"""
+
+clause bad_faith "Reports Made in Bad Faith" tags [false_reports] in [code, reporting] """
+  Reports made in good faith are never penalized, even when they are not
+  upheld. Knowingly false or malicious reports are a violation of this Code
+  of Conduct.
+"""
+
+clause confidentiality "Confidentiality" tags [confidentiality] in [reporting, manual] """
+  Reports are seen only by the members of the body handling them. We do not
+  share the reporter's identity with the reported person without the
+  reporter's consent, unless the law requires it.
+"""
+
+clause coi "Conflicts of Interest" tags [conflict_of_interest] in [manual] """
+  A member who is involved in a case, or has a close personal or professional
+  relationship with a party, declares the conflict and does not take part in
+  the case. Reports about a member of the Conduct Working Group go to the
+  Steering Council.
+"""
+
+transparency {
+  cadence annual
+  publisher cwg
+  anonymized
+  contents ["Changes to this Code of Conduct and the reasons for them", "Lessons learned and planned improvements"]
+}

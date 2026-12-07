@@ -1,0 +1,105 @@
+# Linux Foundation Events Code of Conduct -- the top of the CNCF federation.
+# Unofficial formal model, paraphrased from the LF's OWN published document.
+# Modelling notes:
+#  * The Events Code of Conduct is the only code of conduct among the LF's
+#    published policies.  It covers LF events (in person or virtual), related
+#    ancillary and social events, and online conduct before, during or after
+#    an event.  It states no handler for any other incident -- in particular
+#    none for incidents transferred by a foundation such as CNCF -- so the
+#    jurisdiction has no default route (a documented gap, waived below).
+#  * The page names a single executive as the reporting contact and states no
+#    team size, quorum, procedure, deadline or appeal.
+#  * What CNCF's own documents say the LF does is NOT used here: this model
+#    states only what the LF states, so that composition can compare them.
+
+coco 0.1
+
+project lf "The Linux Foundation" {
+  version "Events Code of Conduct, as retrieved 2026-12-06"
+  effective 2026-09-14
+  lineage "the Linux Foundation Events Code of Conduct"
+  note "Unofficial formal model of the Linux Foundation Events Code of Conduct, built for analysis from the source listed below as retrieved on 2026-12-06 (page dated 2019-09-01, modified 2026-09-14). It is not an official Linux Foundation document."
+  source "https://events.linuxfoundation.org/about/code-of-conduct/"
+}
+
+severity 1..2
+
+role staff "Conference staff member or organizer"
+
+fact at_event     "The incident happened at a Linux Foundation event, in person or virtual, or a related ancillary or social event"
+fact event_online "Online conduct before, during or after a Linux Foundation event (social media, publications, messages)"
+
+body organizers "Conference staff and organizers" {
+  drawn_from [staff]
+  text "Receive reports at the event and may take any action they deem appropriate. The page names the Senior VP and General Manager of Events as the contact for reports and pre-event concerns."
+}
+
+body law "Venue security or local law enforcement" {
+  external
+  text "Staff help people contact hotel or venue security or local law enforcement."
+}
+
+jurisdiction {
+  route when at_event or event_online => organizers
+}
+
+scope events event covered "Linux Foundation events, in person or virtual, and related ancillary or social events."
+scope online other covered "Online conduct before, during or after an event, including social media, publications, texts and other electronic communication."
+
+behavior respectful encouraged "Treat everyone at the event with respect; comply immediately when asked to stop harassing behavior."
+
+behavior harassment restricted tags [interpersonal] "Harassment: in any form, including abusive, offensive or degrading language, intimidation, stalking, inappropriate physical contact, sexual imagery, and unwelcome sexual advances or requests."
+behavior recording  restricted tags [digital_safety, privacy] "Harassing photography or recording, and wearing recording devices such as camera-equipped smart glasses, even when not recording."
+behavior talks      restricted tags [interpersonal] "Sexual or harassing language or images in talks."
+behavior booths     restricted "Sexualized images, activities, materials or attire at booths, and political campaigning or promotion of political causes."
+behavior impersonation restricted tags [digital_safety] "Impersonating event staff or government officials, or wearing insignia suggesting law enforcement or emergency services."
+behavior health     restricted tags [safety] "Violating the event's Health and Safety Requirements."
+behavior online     restricted tags [digital_safety] "Online conduct before, during or after an event that violates the policy."
+
+tier warning rank 0 "Warning" {
+  action "A warning, or any other action the organizers deem appropriate."
+  repair "Immediate compliance when asked to stop."
+}
+tier expulsion rank 1 "Expulsion from the Event" {
+  action "Expulsion from the conference, or immediate removal from the event and venue, without a refund."
+  repair "Not stated."
+}
+tier ban rank 2 "Ban from Future Events" {
+  action "A temporary or permanent ban from future Linux Foundation events, trainings or activities; the duration is not stated."
+  repair "Not stated."
+}
+
+prescribe {
+  base warning
+  decided_by organizers
+}
+
+process report "Handling a Report" {
+  owner organizers
+  step received "Report made to conference staff, an organizer, or the named Events executive"
+  step addressed "Report addressed" by organizers { after received }
+}
+
+channel staff "In person, to conference staff or an organizer, or by email to the named Events executive" {
+  address "on site, or the email address given on the Code of Conduct page"
+  handled_by organizers
+  process report
+}
+
+clause support "Support for People Affected" in [reporting] """
+  Staff may provide an escort, contact hotel or venue security or local law
+  enforcement, brief key event staff, and take other steps to help people
+  feel safe; people with pre-event concerns can ask for the same.
+"""
+
+waive I12 "The code covers only Linux Foundation events and related online conduct; it names no handler for other incidents (including any transferred by a foundation) and states no conflict-of-interest rule."
+waive I5 for organizers "No team size, quorum or decision procedure is stated; reports go to staff or one named executive."
+waive I4 "No appeal is stated."
+waive I7 "Official representation is not mentioned."
+waive I9 for staff "No confidentiality or anonymity guarantee is stated."
+waive G2 "No anti-retaliation clause."
+waive G3 "No clause on false or bad-faith reports."
+waive G4 "No confidentiality clause."
+waive G5 "No transparency report was found among the LF's published policies."
+waive G7 "Reports are 'addressed immediately'; no time is stated."
+waive G8 "No values statement."
