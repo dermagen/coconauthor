@@ -103,7 +103,7 @@ difference-constraint system, which is decidable in polynomial time.
 | **I9** channels | ∀c. handler(c) and process(c) are defined; [lint] confidential(c) |
 | **I10** ladder | ρ injective; δ non-decreasing in ρ, with ∞ only at the top; [warn] every tier is P(x) for some x |
 | **I11** capture | ∀B. maxEmployer(B) < q(B): no single employer can supply a quorum |
-| **I12** jurisdiction | ∀κ. route(κ) is defined, and ∀B internal. κ(involves B) → route(κ) ≠ B; [warn] every route fires for some κ |
+| **I12** jurisdiction | ∀κ. route(κ) is defined, and ∀B internal. κ(involves B) → route(κ) ≠ B; [warn] every route fires for some κ. Without a `jurisdiction` block, route(κ) is the deciding body for every κ, so each internal decider violates I12 |
 | **I13** accountability | ∀ actor a. the `answerable` chain from a reaches an accountable actor; cycles are reported under I6 (§2.3) |
 | **I14** non-exculpation | ∀ neutral f. ∀(s, φ) ∈ I. P(s, φ[f := ⊤]) = P(s, φ[f := ⊥]) (§2.3) |
 | **I15** agent responses | if any actor is not accountable: ∀t. ρ(t) > 0 → t states what it means for an agent's account |

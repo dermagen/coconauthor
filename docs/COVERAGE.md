@@ -19,8 +19,9 @@ only the structure is formalized.
 | [`rust.coco`](../examples/industry/rust.coco) | Rust CoC, moderation team and venue/spam policies, RFC 3392 (Leadership Council) |
 | [`mozilla-mdn.coco`](../examples/industry/mozilla-mdn.coco) | Mozilla Community Participation Guidelines 3.1, reporting guide, MDN enforcement guidelines |
 | [`linux-foundation.coco`](../examples/industry/linux-foundation.coco) | Linux Foundation Events Code of Conduct (the LF's only published code), top of the Kubernetes → CNCF → LF chain |
+| [`scheme.coco`](../examples/industry/scheme.coco) | Scheme Reports CoC (Contributor Covenant 2.1 adapted by the Scheme Language Steering Committee), retrieved 2026-12-08; the smallest governance in the set |
 
-All eight models are **consistent**: they have no contradictions, once their
+All nine models are **consistent**: they have no contradictions, once their
 documented gaps are recorded as waivers. Each one builds the full document
 suite, has a Lean certificate that checks, and produces Akoma Ntoso that
 validates against the OASIS schema (`make industry`).
@@ -152,8 +153,23 @@ editorial judgements:
    address for Mozilla-wide decisions is a mailbox whose reviewer is not
    stated.
 10. **CC 3.0: the template omits appeals, anti-retaliation, false-report
-    handling and response times entirely.** Every adopter inherits these
-    gaps unless they fill them in.
+    handling and response times entirely.** It also does not say who
+    handles a report about the moderators themselves (I12, waived). Every
+    adopter inherits these gaps unless they fill them in.
+11. **Scheme Reports: the governing body is the only enforcer, with no way
+    around it.** Every report goes jointly to all three Steering Committee
+    members, who also govern the standards process. Nothing says what happens
+    when a report concerns one of them (I12, waived; the page has no
+    jurisdiction rules, and I12 applies to such codes too): the single reporting
+    address reaches the respondent, and no quorum is stated to show that the
+    other two can act alone (I5, waived). There is no appeal (I4), no response
+    time beyond "promptly" (G7), and the Warning and Temporary Ban periods are
+    "a specified period" with no bounds. The Warning step forbids contact with
+    the enforcers, who here are the steering committee itself. The inherited
+    Contributor Covenant 2.1 ladder uses "sustained inappropriate behavior"
+    for both level 3 and level 4. The model resolves this by making a
+    *pattern* the trigger for a permanent ban; the checker proves that the
+    resulting table is monotone.
 
 ### Composition: Kubernetes within CNCF
 

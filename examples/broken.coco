@@ -13,7 +13,7 @@ factor repeated "The behavior continued after a warning"
 
 role mod "Moderator"
 
-body team "Moderation Team" {
+body team "Moderation Team" {   # I12: no jurisdiction, so the team judges reports about itself
   members 3
   quorum 3                     # I5: one recusal makes quorum impossible
   drawn_from [mod]

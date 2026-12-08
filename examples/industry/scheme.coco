@@ -1,0 +1,131 @@
+# Scheme Reports (Scheme Language Steering Committee) Code of Conduct.
+# Unofficial formal model, paraphrased from the published page, which adapts
+# the Contributor Covenant 2.1 (CC BY 4.0) and states no licence of its own.
+# Modelling notes:
+#  * The Steering Committee is both the governing body and the enforcement
+#    body; the page lists three members and gives no quorum or decision rule.
+#  * The Community Impact Guidelines are encoded as a severity scale plus the
+#    escalation factors the ladder mentions ("series of actions", "sustained",
+#    "pattern of violations").
+#  * "Enforcement Responsibilities" speaks of "community leaders"; the
+#    Enforcement section names the Steering Committee as responsible. Both are
+#    modelled as one body.
+
+coco 0.1
+
+project scheme "Scheme Reports" {
+  version "as retrieved 2026-12-08"
+  effective 2026-12-08
+  contact "scheme-steering-committee@scheme-reports.org"
+  lineage "the Contributor Covenant, version 2.1, with Community Impact Guidelines inspired by Mozilla's enforcement ladder"
+  note "Unofficial formal model of the Scheme Reports Code of Conduct, built for analysis from the source below as retrieved on 2026-12-08. It is not an official document of the Scheme Language Steering Committee."
+  source "https://scheme-reports.org/code-of-conduct"
+}
+
+pledge """
+  Members, contributors and leaders pledge to make participation in the
+  community a harassment-free experience for everyone, regardless of personal
+  characteristics, and to act in ways that contribute to an open, welcoming,
+  diverse, inclusive and healthy community.
+"""
+
+# ---------------------------------------------------------------- assessment
+severity 1..4 {
+  level 1 "inappropriate language or other unprofessional or unwelcome behaviour"
+  level 2 "a violation"
+  level 3 "a serious violation"
+  level 4 "harassment of an individual, or aggression toward or disparagement of classes of individuals"
+}
+factor series    "The violation is part of a series of actions"
+factor sustained "Sustained inappropriate behaviour" implies series
+factor pattern   "A pattern of violations" implies sustained
+
+role ssc_member "Scheme Steering Committee member"
+
+body ssc "Scheme Language Steering Committee" {
+  members 3
+  drawn_from [ssc_member]
+  text "Three members are listed on the page. They receive every report jointly and are collectively responsible for enforcement. No quorum, decision rule, term or selection procedure is stated."
+}
+
+scope spaces online covered "Community spaces: mailing lists, IRC, issue trackers, wikis and similar."
+scope rep representation covered "When someone officially represents the community in public spaces, for example through an official email address or social media account, or as an appointed representative at an online or offline event."
+
+# ---------------------------------------------------------------- behaviors
+behavior empathy     encouraged "Demonstrate empathy and kindness toward other people."
+behavior opinions    encouraged "Be respectful of differing opinions, viewpoints and experiences."
+behavior feedback    encouraged "Give and gracefully accept constructive feedback."
+behavior responsible encouraged "Accept responsibility, apologize to those affected by our mistakes, and learn from the experience."
+behavior community   encouraged "Focus on what is best for the overall community, not just for individuals."
+
+behavior sexualized  restricted tags [interpersonal] "Sexualized language or imagery, and sexual attention or advances of any kind."
+behavior trolling    restricted tags [interpersonal] "Trolling, insulting or derogatory comments, and personal or political attacks."
+behavior harassment  restricted tags [interpersonal] "Public or private harassment."
+behavior private_info restricted tags [digital_safety, privacy] "Publishing others' private information, such as a physical or email address, without explicit permission."
+behavior unprofessional restricted "Other conduct which could reasonably be considered inappropriate in a professional setting."
+
+# ---------------------------------------------------------------- Community Impact Guidelines
+tier correction rank 0 "Correction" {
+  action "A private, written warning explaining the nature of the violation and why the behaviour was inappropriate."
+  repair "A public apology may be requested."
+}
+tier warning rank 1 "Warning" {
+  action "A warning with consequences for continued behaviour, and no interaction with the people involved, including the enforcers, for a specified period, in community spaces and external channels."
+  repair "Respecting the no-contact terms; violating them may lead to a temporary or permanent ban. The period is not stated."
+}
+tier temp_ban rank 2 "Temporary Ban" {
+  action "A temporary ban from any interaction or public communication with the community for a specified period, with no interaction with the people involved."
+  repair "Respecting the terms; violating them may lead to a permanent ban. The period is not stated."
+}
+tier perm_ban rank 3 "Permanent Ban" {
+  duration permanent
+  action "A permanent ban from any sort of public interaction within the community."
+  repair "None stated."
+}
+
+prescribe {
+  base correction
+  decided_by ssc
+  when severity >= 2 => warning
+  when series => warning
+  when severity >= 3 => temp_ban
+  when sustained => temp_ban
+  when severity >= 4 => perm_ban
+  when pattern => perm_ban
+}
+
+process report "Handling a Report" {
+  owner ssc
+  step received "Report received by all committee members"
+  step investigated "Complaint reviewed and investigated promptly and fairly" by ssc { after received }
+  step decided "Consequence decided under the Community Impact Guidelines" by ssc { after investigated }
+}
+
+channel email "Email to all Steering Committee members" {
+  address "scheme-steering-committee@scheme-reports.org"
+  handled_by ssc
+  process report
+  confidential
+}
+
+clause privacy "Reporter privacy" tags [confidentiality] in [reporting, enforcement] """
+  All community leaders are obligated to respect the privacy and security of
+  the reporter of any incident.
+"""
+
+clause moderation "Moderation of contributions" in [enforcement] """
+  Community leaders may remove, edit or reject comments, commits, code, wiki
+  edits, issues and other contributions that are not aligned with the code,
+  and will communicate reasons for moderation decisions when appropriate.
+"""
+
+# ---------------------------------------------------------------- documented gaps
+waive I4 "No appeal or reconsideration process is stated."
+waive I5 for ssc "Three members are listed; no quorum or decision rule is stated, so it is unknown whether the committee can act when one member recuses."
+waive I12 for ssc "The committee is the only enforcement body and receives every report jointly; no route is stated for a report that concerns one of its members."
+waive G2 "No anti-retaliation clause."
+waive G3 "No clause on false or bad-faith reports."
+waive G5 "No transparency reporting."
+waive G7 "Complaints are 'reviewed and investigated promptly'; no time is stated."
+waive G8 "A pledge, but no separate values statement."
+waive G9 "Automated agents and AI tools are not addressed."

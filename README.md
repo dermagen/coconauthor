@@ -44,7 +44,8 @@ consistent in Lean.
 
 The most elaborate codes of conduct in use are modelled in
 [`examples/industry/`](examples/industry/): Contributor Covenant 3.0, Django,
-CNCF, Kubernetes, the PSF, Rust, Mozilla/MDN, and the Linux Foundation. Each
+CNCF, Kubernetes, the PSF, Rust, Mozilla/MDN, and the Linux Foundation, with
+Scheme Reports as a small-community contrast. Each
 is an unofficial model, built from its primary sources and labelled as such
 in every generated document. Kubernetes → CNCF → Linux Foundation is checked
 as a **chain of federations**: each pair, plus every Kubernetes case followed
@@ -76,7 +77,8 @@ examples/
   acme.coco         complete, gold-profile spec (consistent)
   broken.coco       one planted defect per invariant
   industry/         unofficial models of real codes: CC 3.0, Django, CNCF,
-                    Kubernetes, PSF, Rust, Mozilla/MDN, Linux Foundation
+                    Kubernetes, PSF, Rust, Mozilla/MDN, Linux Foundation,
+                    Scheme Reports
                     (`make industry`)
 tests/            unittest suite (Z3 and Lean tests are skipped if the tools are missing)
 docs/

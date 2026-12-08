@@ -526,6 +526,11 @@ class Spec:
                 out.append(b)
         return out
 
+    def implicit_deciders(self) -> list[str]:
+        """Without a jurisdiction block: the bodies that decide some tier, in declaration order."""
+        named = {t.decided_by or self.prescription.decided_by for t in self.tiers}
+        return [b.id for b in self.bodies if b.id in named]
+
     def deciders(self, t: "Tier") -> list[str]:
         d = t.decided_by or self.prescription.decided_by
         if d == "handler":

@@ -50,6 +50,8 @@ process r "Report" {
   %STEP%
 }
 channel mail "Mail" { handled_by team ; process r ; confidential }
+body med "Mediator" { external }
+jurisdiction { route when involves team => med ; default team }
 """
 
 
@@ -257,6 +259,22 @@ class ExtensionTests(unittest.TestCase):
     def test_external_bodies_resolve_their_own_conflicts(self):
         _, d = juris(GOOD_JURIS.replace("default team", "route when at_event => ext\n  default team"))
         self.assertFalse(any("'ext'" in x.message for x in d if x.code == "I12" and x.level == "error"))
+
+    def test_judge_in_own_case_without_jurisdiction_block(self):
+        # No jurisdiction block: the deciding body hears every case, including
+        # one about itself.  The check applies anyway; waiving it is a recorded gap.
+        src = MINIMAL.replace("%RULE%", "").replace("%STEP%", "").replace(
+            "jurisdiction { route when involves team => med ; default team }\n", "")
+        sp, d = load(src)
+        msgs = [x.message for x in chk.check(sp) if x.code == "I12" and x.level == "error"]
+        self.assertTrue(any("no 'jurisdiction' block" in m and "'team'" in m for m in msgs), msgs)
+        sp2, _ = load(src + 'waive I12 for team "documented gap"\n')
+        d2 = chk.check(sp2)
+        self.assertFalse(has_errors(d2), [x.render() for x in d2])
+        self.assertTrue(any(x.code == "I12" and x.level == "waived" for x in d2))
+        # an external deciding body resolves its own conflicts
+        sp3, _ = load(src.replace("decided_by team", "decided_by med"))
+        self.assertFalse(any(x.code == "I12" for x in chk.check(sp3)))
 
     def test_decider_dependent_appeals(self):
         sp, d = juris()
@@ -622,6 +640,8 @@ prescribe {
 }
 process r "Report" { owner team ; step received "Received" ; step ack "Ack" { within 2d of received } }
 channel mail "Mail" { handled_by team ; process r ; confidential }
+body med "Mediator" { external }
+jurisdiction { route when involves team => med ; default team }
 %EXTRA%
 """
 

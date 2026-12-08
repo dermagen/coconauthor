@@ -233,6 +233,13 @@ def emit(spec: Spec, source_name: str = "spec.coco") -> str:
 
     if sp.jurisdiction is not None:
         w(_emit_jurisdiction(sp, waived))
+    else:
+        # Without a jurisdiction block every case goes to its deciding body; the
+        # checker accepts that only for external bodies or as a waived gap.
+        for bid in sp.implicit_deciders():
+            if not sp.body(bid).external:
+                w(f"-- No jurisdiction block: every case goes to '{bid}'. I12b for '{bid}' "
+                  "is a waived, documented gap.\n")
 
     # escalation (I6) via a level witness
     level = _levels(sp)

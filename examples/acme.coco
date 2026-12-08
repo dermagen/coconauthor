@@ -84,6 +84,17 @@ body council "Steering Council" {
   text "The Steering Council handles reports involving Working Group members and appoints both panels."
 }
 
+body mediator "External professional mediator" {
+  external
+  text "Engaged by the Appeals Panel when a report concerns members of both the Working Group and the Steering Council."
+}
+
+jurisdiction {
+  route when involves cwg and involves council => mediator
+  route when involves cwg => council
+  default cwg
+}
+
 # ---------------------------------------------------------------- scope
 scope spaces  online covered         "In all project spaces: repositories, issue trackers, chat, forums, and mailing lists."
 scope events  event covered          "At project events, in person or online, including social activities around them."
@@ -157,7 +168,7 @@ tier ban rank 4 "Permanent Ban" {
 
 prescribe {
   base correction
-  decided_by cwg
+  decided_by handler
   when severity >= 2 => warning
   when severity >= 3 => limited
   when repeated => warning

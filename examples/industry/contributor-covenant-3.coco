@@ -123,6 +123,7 @@ clause discretion "Discretion" in [enforcement] """
 # ---------------------------------------------------------------- documented gaps
 waive I5 for moderators "The template leaves the size, quorum and procedure of the moderation team to the adopter."
 waive I4 "The template defines no appeal process."
+waive I12 for moderators "The template does not say who handles a report about the moderators themselves."
 waive G2 "No anti-retaliation clause."
 waive G3 "No clause on false or bad-faith reports."
 waive G5 "No transparency reporting beyond a general commitment to transparency."

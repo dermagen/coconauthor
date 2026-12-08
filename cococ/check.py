@@ -518,6 +518,16 @@ class Checker:
         sp = self.spec
         j = sp.jurisdiction
         if j is None:
+            # No jurisdiction block: every case goes to the body that decides it,
+            # including a case in which that whole body is conflicted.
+            for bid in sp.implicit_deciders():
+                b = sp.body(bid)
+                if b.external:
+                    continue
+                self.error("I12", f"there is no 'jurisdiction' block, so every case is decided by '{bid}', "
+                                  f"including a case that involves it as a whole (declare a 'jurisdiction' block "
+                                  f"that routes 'involves {bid}' to another body, or waive I12 for {bid})",
+                           b.line, witness={"case": [f"involves:{bid}"], "body": bid}, subject=bid)
             return
         fired, reported = set(), set()
         for case in sp.cases():

@@ -240,14 +240,15 @@ severity 1..2
 role maintainer "Maintainer"
 role outsider "Outside reviewer"
 body maintainers "Maintainers" { members 3; quorum 2; drawn_from [maintainer] }
-body reviewers "Outside reviewers" { members 3; quorum 2; drawn_from [outsider] }
+body reviewers "Outside reviewers" { external; drawn_from [outsider] }
+jurisdiction { route when involves maintainers =&gt; reviewers; default maintainers }
 scope spaces online covered "All project spaces."
 scope rep representation covered "When representing the project."
 behavior kindness encouraged "Be kind."
 behavior insults restricted severity 1 "Insults: remarks that demean a person."
 tier warning rank 0 "Warning" { action "A private written warning." ; repair "An apology." ; appeal none }
 tier ban rank 1 "Ban" { duration permanent ; action "Removal from the project." ; repair "None." ; appeal reviewers within 14d }
-prescribe { base warning ; decided_by maintainers ; when severity >= 2 => ban }
+prescribe { base warning ; decided_by handler ; when severity >= 2 => ban }
 process report "Handling a Report" {
   owner maintainers
   step received "Report received"
@@ -255,6 +256,7 @@ process report "Handling a Report" {
 }
 channel email "Email" { address "conduct@tiny.example" ; handled_by maintainers ; process report ; confidential }</pre>
 <p>Each line is a <em>statement</em>. A statement begins with a keyword (<code>project</code>, <code>body</code>, <code>tier</code> and so on) and may have a block in braces. Statements inside a block are separated by newlines or semicolons.</p>
+<p>The maintainers decide cases. The <code>jurisdiction</code> line sends a case that concerns the maintainers as a body to the outside reviewers, who are declared <code>external</code> because they are not part of the project; <code>decided_by handler</code> makes whichever body has the case decide it (Chapter 9). A specification in which a body decides every case, including cases about itself, is rejected (invariant <code>I12</code>).</p>
 
 <h2>3.2 Checking the specification</h2>
 <pre>python3 -m cococ check minimal.coco</pre>
@@ -288,8 +290,8 @@ minimal.coco: consistent — 0 error(s), 7 warning(s)</pre>
 <p>The following excerpts show generated content. The response ladder in <code>ENFORCEMENT.md</code>:</p>
 <pre>| Step | Response | Duration | Decided by | Appeal |
 |---|---|---|---|---|
-| 1 | [Warning](#tier-warning) | — | Maintainers | not appealable |
-| 2 | [Ban](#tier-ban) | permanent | Maintainers | Outside reviewers, within 14 days |</pre>
+| 1 | [Warning](#tier-warning) | — | the body with jurisdiction | from the Maintainers: not appealable; from the Outside reviewers: under that body's own rules |
+| 2 | [Ban](#tier-ban) | permanent | the body with jurisdiction | from the Maintainers: Outside reviewers, within 14 days; from the Outside reviewers: under that body's own rules |</pre>
 <p>The procedure in <code>REPORTING.md</code>, with deadlines computed from the specification:</p>
 <pre>## Handling a Report
 
@@ -309,7 +311,7 @@ All times are counted in calendar days from: *Report received*.
 incident: severity 2; factors: none
 minimum response: Ban [ban, rank 1]
   base: warning
-  line 18: when severity >= 2 => ban   &lt;- decisive
+  line 19: when severity >= 2 => ban   &lt;- decisive
 appeal: Outside reviewers, within 14 days</pre>
 
 <h2>3.5 Next steps</h2>
@@ -656,7 +658,7 @@ appeal from council to appeals within 30d</pre>
 <p>The block declares periodic transparency reporting. <code>cadence</code> is a word such as <code>annual</code> or <code>semiannual</code>. Lint <code>G5</code> requires a cadence and the <code>anonymized</code> flag. The transparency template is generated from the channels, tiers, behaviour tags and process deadlines.</p>
 
 <h1 id="s9">9. Jurisdiction</h1>
-<p>A project with several deciding bodies (for example, moderators, an event team and a working group) must state which body handles which case. The <code>jurisdiction</code> block does this. This chapter describes how to declare it and what the checker guarantees.</p>
+<p>A project with several deciding bodies (for example, moderators, an event team and a working group) must state which body handles which case. The <code>jurisdiction</code> block does this. A project with a single deciding body also needs one, to state who handles a case about that body. This chapter describes how to declare it and what the checker guarantees.</p>
 
 <h2>9.1 Facts</h2>
 <pre>fact ID "DESCRIPTION"</pre>
@@ -695,6 +697,8 @@ jurisdiction {
   <li><strong>No judge in their own case.</strong> No case for which <code>involves B</code> holds is routed to <code>B</code>. External bodies are exempt.</li>
   <li><strong>Reachability.</strong> A route that never applies, because earlier routes catch every case it covers, is reported as a warning.</li>
 </ul>
+<p>Without a <code>jurisdiction</code> block, every case goes to the body that decides it. Each internal body named by <code>decided_by</code> (in the prescription or on a tier) would then decide cases in which it is itself involved, and is reported under <code>I12</code>. A code of conduct that names no other body is modelled faithfully by waiving <code>I12</code> for that body (Section 11.3).</p>
+<div class="note">Any chain of internal bodies ends in a case that involves all of them. To be free of <code>I12</code> errors without a waiver, the last route must lead to an <code>external</code> body, as in Listing 9.1.</div>
 <p>The working-group manual lists the routes in order, defines each fact, and states the guarantees that hold. A guarantee is omitted if it has been waived (Section 11.3).</p>
 <p>The number of facts plus bodies must not exceed 16. The Lean certificate includes the <code>I12</code> theorems if this number does not exceed 12 (Appendix C).</p>
 
@@ -958,7 +962,7 @@ references and links: all resolve</pre>
   <tr><td><code>I9</code></td><td>Reporting channels</td><td>no reporting channel; no handling body; not bound to a process; no confidentiality guarantee (lint); handler is not the process owner (warning)</td><td>Yes</td><td>Complete the channel.</td></tr>
   <tr><td><code>I10</code></td><td>Ladder</td><td>no tiers; tiers share a rank; durations decrease; permanent tier below a non-permanent one; no base tier; implications admit no incident; tier unreachable (warning); ranks do not start at 0 (warning)</td><td>No</td><td>Correct ranks and durations; add rules that reach every tier.</td></tr>
   <tr><td><code>I11</code></td><td>Capture resistance</td><td>members sharing an employer can form a quorum; self-perpetuating appointment (warning)</td><td>Yes</td><td>Lower <code>max_per_employer</code> below the quorum.</td></tr>
-  <tr><td><code>I12</code></td><td>Jurisdiction</td><td>a case has no handling body; case routed to a body involved in it; route never applies (warning)</td><td>Yes</td><td>Add a default or a route; add a route for the conflicted case.</td></tr>
+  <tr><td><code>I12</code></td><td>Jurisdiction</td><td>a case has no handling body; case routed to a body involved in it; no <code>jurisdiction</code> block, so a deciding body judges cases about itself; route never applies (warning)</td><td>Yes</td><td>Add a default or a route; route the conflicted case to another body, ultimately an external one.</td></tr>
   <tr><td><code>I13</code></td><td>Accountability</td><td>actor is not accountable and no accountable actor answers for it</td><td>Yes</td><td>Add <code>answerable</code> links that end at an accountable actor.</td></tr>
   <tr><td><code>I14</code></td><td>Neutral factors</td><td>neutral factor changes the response (with witness)</td><td>No</td><td>Remove the neutral factor from conditions.</td></tr>
   <tr><td><code>I15</code></td><td>Agent responses</td><td>tier does not say what it means for an automated agent</td><td>Yes</td><td>Add <code>agent_action</code> to punitive tiers.</td></tr>
